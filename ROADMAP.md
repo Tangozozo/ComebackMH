@@ -72,14 +72,13 @@ Cibles exactes : `skulltastic-survival`, `food-fright`, `fear-a-mid` (`qbert`), 
 
 ---
 
-## Phase 3 — Extraction automatisée depuis BlueMaxima's Flashpoint Archive *(Outil prêt — en attente d'installation Flashpoint Infinity)*
-**Objectif** : récupérer d'un seul coup tous les vrais SWF officiels de `monsterhigh.com` qui manquent sur Wayback (jeux, activités, pages, et potentiellement bios/Fearbook).
+## Phase 3 — Extraction automatisée depuis BlueMaxima's Flashpoint Archive *(Terminée)*
+**Objectif** : récupérer d'un seul coup tous les vrais SWF officiels de `monsterhigh.com` qui manquent sur Wayback.
 
-- [x] `tools/import-flashpoint.mjs` créé et validé (`--self-test` OK, zéro dépendance via `node:sqlite` + `tar.exe`) :
-  1. Lit la base SQLite locale de Flashpoint (`Data/flashpoint.sqlite`) et liste **toutes** les entrées contenant `monsterhigh.com` ou `Monster High`.
-  2. Extrait les `.zip` téléchargés (`Data/Games/<id>-*.zip`) et `Legacy/htdocs/www.monsterhigh.com/` directement dans `site/` (`/assets/en-US/...`, `/files/...`, `/games-swf/<slug>/` + mise à jour `manifest.json`) avec validation *magic bytes*.
-- [ ] Installer **Flashpoint Infinity** sur Windows (`https://flashpointarchive.org/downloads`, ex. dans `C:\Flashpoint`), lancer les jeux Monster High souhaités une fois pour télécharger leurs ZIP, puis exécuter `node tools/import-flashpoint.mjs --dir "C:\Flashpoint"`.
-- [ ] Tester immédiatement chaque nouvelle page/bio/jeu importé sur `http://localhost:2013/`.
+- [x] `tools/import-flashpoint.mjs` créé, validé (`--self-test`) et enrichi avec `--official --download` (téléchargement direct depuis `https://download.flashpointarchive.org/gib-roms/Games/` lu dans `C:\Flashpoint\preferences.json`).
+- [x] **20 bundles officiels (~460 Mo)** téléchargés et extraits automatiquement en 27s depuis `C:\Flashpoint` : *Skulltastic Survival* (197 fichiers), *Catacombs* (162), *Who's That Ghoul?* (104), *Froggie Dash* (81), *Clawdeen's Cram Fest* (43), *Creepateria Food Fright* (43), *Driver's Dread!* (43), *Freaky Footwork* (43), *Scary Sun* (43), *Monster Freakout* (41), *Pom-Pom Panic!* (36), *Fear-A-Mid* (7), *Dawn of the Dance* (4), etc.
+- [x] **18 vrais jeux officiels Monster High G1** branchés dans `site/play-game.html` + `server.mjs` ; `skulltastic-survival` et `fear-a-mid` vérifiés en live (**0 404 local, 0 erreur console**).
+- [x] Confirmé que les 23 bios SWF manquantes (`mh_*.swf`), le Fearbook et les pages menu (`lounge`, `arts`, `registration`, `academics`, `athletics`) ne sont pas dans `flashpoint.sqlite` → **Phase 4 (Lost Media)**.
 
 **Critère de fin** : tous les assets `monsterhigh.com` présents dans Flashpoint sont automatiquement importés et actifs dans `site/`.
 

@@ -196,16 +196,7 @@ const PLAY_GAME_HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
         <a href="/home">Home</a>
         <a href="/bios">Students</a>
       </div>
-      <div id="game-links">
-        <a href="/games/photoshoot" data-slug="photoshoot">Photo Shoot</a>
-        <a href="/games/monster-freakout" data-slug="monster-freakout">Monster Freakout</a>
-        <a href="/games/casketball-queen" data-slug="casketball-queen">Casketball Queen</a>
-        <a href="/games/ghoul-juice" data-slug="ghoul-juice">Ghoul Juice</a>
-        <a href="/games/drivers-dread" data-slug="drivers-dread">Driver's Dread</a>
-        <a href="/catacombs/" data-slug="catacombs">Catacombs</a>
-        <a href="/games/sweet-1600" data-slug="sweet-1600">Sweet 1600</a>
-        <a href="/games/scavenger-hunt" data-slug="scavenger-hunt">Scavenger Hunt</a>
-      </div>
+      <div id="game-links"></div>
     </div>
     <div id="flash_game"></div>
     <div id="footer">&copy;2013 Mattel, Inc. All Rights Reserved.</div>
@@ -215,11 +206,8 @@ const PLAY_GAME_HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
       var p = window.location.pathname.replace(/\\/+$/, "");
       var slug = "photoshoot";
       if (p === "/catacombs" || p === "/node/5445") slug = "catacombs";
+      else if (p === "/dawn-of-dance-game") slug = "dawn-of-dance-game";
       else if (p.startsWith("/games/")) slug = p.slice("/games/".length);
-
-      document.querySelectorAll("#game-links a").forEach(function (a) {
-        if (a.getAttribute("data-slug") === slug) a.classList.add("active");
-      });
 
       var ruffle = window.RufflePlayer.newest();
       var player = ruffle.createPlayer();
@@ -230,6 +218,23 @@ const PLAY_GAME_HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
       fetch("/games-swf/manifest.json")
         .then(function (r) { return r.json(); })
         .then(function (manifest) {
+          var linksBox = document.getElementById("game-links");
+          var OFFICIAL_ORDER = [
+            "photoshoot", "catacombs", "drivers-dread", "skulltastic-survival",
+            "food-fright", "fear-a-mid", "scary-sun", "freaky-footwork",
+            "ghoul-juice", "casketball-queen", "cram-fest", "pom-pom-panic",
+            "dawn-of-dance-game", "froggie-dash", "monster-freakout",
+            "monster-high-who-s-that-ghoul", "sweet-1600", "scavenger-hunt"
+          ];
+          OFFICIAL_ORDER.forEach(function (k) {
+            if (!manifest[k]) return;
+            var a = document.createElement("a");
+            a.href = k === "catacombs" ? "/catacombs/" : (k === "dawn-of-dance-game" ? "/dawn-of-dance-game" : "/games/" + k);
+            a.textContent = manifest[k].title.replace(/^Monster High:\s*/i, "");
+            if (k === slug) a.className = "active";
+            linksBox.appendChild(a);
+          });
+
           var g = manifest[slug] || manifest.photoshoot;
           if (!g) return;
           document.title = g.title + " | Monster High";

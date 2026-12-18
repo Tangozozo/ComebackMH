@@ -76,19 +76,29 @@ async function detectFlashpointDir(cliDir) {
   return null;
 }
 
-function queryMonsterHighGames(dbPath) {
+function queryMonsterHighGames(dbPath, officialOnly = false) {
   const db = new DatabaseSync(dbPath, { readOnly: true });
   try {
-    // Compatible avec le schéma Flashpoint 11+ (table `game`)
-    const rows = db.prepare(`
-      SELECT id, title, launchCommand, releaseDate, platformName
-      FROM game
-      WHERE lower(title) LIKE '%monster high%'
-         OR lower(launchCommand) LIKE '%monsterhigh.com%'
-         OR lower(source) LIKE '%monsterhigh.com%'
-      ORDER BY releaseDate ASC, title ASC
+    const where = officialOnly
+      ? `lower(g.launchCommand) LIKE '%monsterhigh%'
+         OR lower(g.source) LIKE '%monsterhigh%'
+         OR (lower(g.title) LIKE '%monster high%' AND lower(g.publisher) LIKE '%mattel%')
+         OR g.title LIKE '%Skulltastic%' OR g.title LIKE '%Food Fright%' OR g.title LIKE '%Fear-A-Mid%'
+         OR g.title LIKE '%Scary Sun%' OR g.title LIKE '%Freaky Footwork%' OR g.title LIKE '%Cram Fest%'
+         OR g.title LIKE '%Pom-Pom%' OR g.title LIKE '%Dawn of the Dance%' OR g.title LIKE '%Froggie Dash%'
+         OR g.title LIKE '%Locker Decorator%' OR g.title LIKE '%Student ID%' OR g.title LIKE '%Fearbook%'
+         OR g.title = 'Monster High'`
+      : `lower(g.title) LIKE '%monster high%'
+         OR lower(g.launchCommand) LIKE '%monsterhigh.com%'
+         OR lower(g.source) LIKE '%monsterhigh.com%'`;
+    return db.prepare(`
+      SELECT g.id, g.title, g.launchCommand, g.releaseDate, g.platformName, g.publisher, g.source,
+             gd.dateAdded AS dataDateAdded, gd.path AS dataPath, gd.parameters AS dataParams
+      FROM game g
+      LEFT JOIN game_data gd ON gd.gameId = g.id
+      WHERE ${where}
+      ORDER BY g.releaseDate ASC, g.title ASC
     `).all();
-    return rows;
   } finally {
     db.close();
   }
@@ -190,6 +200,8 @@ async function main() {
   const dirIdx = args.indexOf('--dir');
   const cliDir = dirIdx >= 0 ? args[dirIdx + 1] : null;
   const listOnly = args.includes('--list');
+  const officialOnly = args.includes('--official');
+  const autoDownload = args.includes('--download');
 
   const fpDir = await detectFlashpointDir(cliDir);
   if (!fpDir) {
@@ -201,12 +213,15 @@ async function main() {
   }
 
   const dbPath = path.join(fpDir, 'Data', 'flashpoint.sqlite');
-  const games = queryMonsterHighGames(dbPath);
+  const prefs = JSON.parse(await fs.readFile(path.join(fpDir, 'preferences.json'), 'utf8').catch(() => '{}'));
+  const cdnBase = prefs?.gameDataSources?.[0]?.arguments?.[0] || 'https://download.flashpointarchive.org/gib-roms/Games/';
+  const games = queryMonsterHighGames(dbPath, officialOnly);
   console.log(`Flashpoint détecté : ${fpDir}`);
-  console.log(`${games.length} entrées Monster High trouvées dans flashpoint.sqlite :\n`);
+  console.log(`${games.length} entrées Monster High${officialOnly ? ' (OFFICIELLES)' : ''} trouvées dans flashpoint.sqlite :\n`);
 
   const gamesZipDir = path.join(fpDir, 'Data', 'Games');
-  const zipEntries = await fs.readdir(gamesZipDir).catch(() => []);
+  await fs.mkdir(gamesZipDir, { recursive: true });
+  let zipEntries = await fs.readdir(gamesZipDir).catch(() => []);
 
   let totalSiteAssets = 0;
   let totalGameBundles = 0;
@@ -214,9 +229,28 @@ async function main() {
   const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8').catch(() => '{}'));
 
   for (const g of games) {
-    const zipName = zipEntries.find((z) => z.startsWith(g.id) && z.endsWith('.zip'));
+    let zipName = zipEntries.find((z) => z.startsWith(g.id) && z.endsWith('.zip'));
+    if (!zipName && autoDownload && g.dataDateAdded) {
+      const tsMs = new Date(g.dataDateAdded).getTime();
+      const expectedZip = `${g.id}-${tsMs}.zip`;
+      const dlUrl = `${cdnBase}${expectedZip}`;
+      try {
+        const res = await fetch(dlUrl, { signal: AbortSignal.timeout(60000) });
+        if (res.ok) {
+          const buf = Buffer.from(await res.arrayBuffer());
+          await fs.writeFile(path.join(gamesZipDir, expectedZip), buf);
+          zipName = expectedZip;
+          console.log(`  [DL OK] ${expectedZip} (${Math.round(buf.length / 1024)} Ko) | ${g.title}`);
+        } else {
+          console.log(`  [DL ${res.status}] ${expectedZip} | ${g.title}`);
+        }
+      } catch (e) {
+        console.log(`  [DL ERR] ${g.title}: ${e.message}`);
+      }
+    }
+
     const status = zipName ? '[ZIP LOCAL]' : '[NON TÉLÉCHARGÉ]';
-    console.log(`  ${status} ${g.releaseDate || '????'} | ${g.title} -> slug: ${slugify(g.title)}`);
+    console.log(`  ${status} ${g.releaseDate || '????'} | ${g.title} | ${g.launchCommand || ''}`);
     if (listOnly || !zipName) continue;
 
     const tmpExtract = await fs.mkdtemp(path.join(os.tmpdir(), 'cbmh-fp-zip-'));

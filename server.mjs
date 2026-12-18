@@ -157,7 +157,7 @@ const server = http.createServer(async (req, res) => {
     '/sweet1600', '/codeentry', '/videos', '/teen_scream', '/teen_scream_volume2',
   ]);
   // Routes des vrais mini-jeux SWF officiels (cliqués depuis /games ou /home)
-  if (/^\/games\/[a-z0-9_-]+$/i.test(urlPath) || urlPath === '/catacombs' || urlPath === '/catacombs/' || urlPath === '/node/5445') {
+  if (/^\/games\/[a-z0-9_-]+$/i.test(urlPath) || urlPath === '/catacombs' || urlPath === '/catacombs/' || urlPath === '/node/5445' || urlPath === '/dawn-of-dance-game') {
     urlPath = '/play-game.html';
   } else if (FLASH_ROUTES.has(urlPath) || /^\/bios(?:\/|_)[a-z0-9_]+$/i.test(urlPath)) {
     urlPath = '/index.html';
