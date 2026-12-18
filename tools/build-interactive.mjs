@@ -323,9 +323,10 @@ const CODE = `(function () {
       btn.setAttribute("data-ch", t.chapter);
       btn.innerHTML = t.html;
       btn.style.cssText =
-        "position:absolute;left:" + t.left + "%;bottom:0;width:" + t.w + "%;height:68px;pointer-events:auto;cursor:pointer;" +
-        "border:none;border-top:2px solid #ff74c4;padding:6px 4px 16px;color:#ffffff;" +
-        "font-family:'Franklin Gothic Demi Cond','Arial Narrow',Impact,sans-serif;font-size:15px;font-weight:900;line-height:1.05;letter-spacing:0.3px;" +
+        "position:absolute;left:" + t.left + "%;bottom:0;width:" + t.w + "%;height:61px;pointer-events:auto;cursor:pointer;" +
+        "border:none;padding:9px 4px 14px;color:#ffffff;" +
+        "box-shadow:inset 0 10px 10px -3px rgba(38,0,22,0.82),inset 2px 0 0 rgba(255,165,215,0.3),inset -2px 0 0 rgba(110,0,60,0.45);" +
+        "font-family:'Franklin Gothic Demi Cond','Arial Narrow',Impact,sans-serif;font-size:14.5px;font-weight:900;line-height:1.05;letter-spacing:0.3px;" +
         "text-align:center;display:flex;align-items:center;justify-content:center;" +
         "text-shadow:-1.5px -1.5px 0 #111,1.5px -1.5px 0 #111,-1.5px 1.5px 0 #111,1.5px 1.5px 0 #111,0 2px 3px #000;" +
         "clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transition:transform 0.12s ease,filter 0.12s ease;";
