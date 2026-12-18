@@ -82,6 +82,21 @@ async function resolveFile(urlPath) {
     }
   }
 
+  // Miniatures officielles réelles issues de nos bundles Archive.org (quand /files/* est absent de Wayback)
+  const GAME_THUMBS = {
+    '/files/mh_promo_image.jpg': 'games-swf/photoshoot/00_A_thumb.jpg',
+    '/files/sweet_1.jpg': 'games-swf/catacombs/00_A_thumb.jpg',
+    '/files/135x85_trick-or-trance.jpg': 'games-swf/catacombs/00_B_thumb.jpg',
+    '/files/driversdread.png': 'games-swf/drivers-dread/00_A_thumb.jpg',
+    '/files/GhoulJuice_Thumbnail_0.jpg': 'games-swf/ghoul-juice/00_A_thumb.jpg',
+    '/files/game_casketball-Queen135x85_g.jpg': 'games-swf/casketball-queen/00_A_thumb.jpg',
+    '/files/promo_monsterFreakout_3.jpg': 'games-swf/monster-freakout/00_A_thumb.jpg',
+  };
+  if (GAME_THUMBS[urlPath]) {
+    const thumbFull = path.join(SITE_DIR, GAME_THUMBS[urlPath]);
+    if (await fileExists(thumbFull)) return { full: thumbFull, servedPath: urlPath };
+  }
+
   // Fallback malin pour les doublons Drupal /files/icon_twitter_<perso>_*.png
   const avatarMatch = urlPath.match(/^\/files\/icon_twitter_([a-z]+).*\.png$/i);
   if (avatarMatch) {

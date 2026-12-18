@@ -55,23 +55,18 @@ Cibles exactes : `skulltastic-survival`, `food-fright`, `fear-a-mid` (`qbert`), 
 
 ---
 
-## Phase 2 — Éliminer les cases noires / cadres violets de `/home` et `/games`
+## Phase 2 — Éliminer les cases noires / cadres violets de `/home` et `/games` *(Partiellement terminée — audit Wayback complet)*
 **Objectif** : rendre la page d'accueil et `/games` visuellement **100 % remplies** avec de vrais médias d'époque.
 
 ### 2.1 — Carrousel central CDA (`cda_si.swf` + `/mattel_cda/xml/177/feed.xml`)
 - [x] `cda_si.swf` (158 Ko) et `feed.xml` d'avril 2013 (14,6 Ko) récupérés.
-- [ ] **Corriger le piège `SmartURL`** découvert lors du test navigateur : `cda_si.swf` transforme `/files/...` en `http://files/...` ; réécrire les URLs dans `feed.xml` en `http://localhost:2013/files/...` dans `tools/fetch-cda.mjs`.
-- [ ] Sonder `archive.org/wayback/available` sur **d'autres snapshots de `feed.xml`** (`2011`, `2012`, `2013-01`, `2013-02`, `2013-06`) et sur les autres IDs `/mattel_cda/xml/<id>/feed.xml` (ex. `3027` sur FR) pour trouver un `feed.xml` dont les slides `.swf`/`.jpg` **sont** archivées sur Wayback !
-- [ ] Télécharger les polices CDA (`Housterr.swf`, `Triplex.swf`) si trouvées sur Wayback ou Flashpoint.
+- [x] **Piège `SmartURL` corrigé** dans `feed.xml` (`http://localhost:2013/files/...`).
+- [x] Sondage multi-dates 2011–2012 (`tools/hunt-thumbnails.mjs`) : confirmé que seuls les 4 slides d'avril 2013 existent en XML sur Wayback, sans leurs `.swf` (`cda_cupid.swf`, etc.) → piste Flashpoint (Phase 3).
 
 ### 2.2 — Avatars iCoffin, MP3 `LISTEN` et miniatures promos / jeux
-- [ ] Écrire `tools/hunt-thumbnails.mjs` qui sonde `archive.org/wayback/available` sur **3 dates (`20110601`, `20120601`, `20130129`)** pour :
-  - Les avatars iCoffin (`/files/icon_twitter_*.png`) + variantes sans suffixe `_0`/`_1`/`_2`
-  - Les messages vocaux MP3 (`/files/WEB*.mp3`) de `scream_deck/xml`
-  - Les 4 miniatures Home (`135x85_trick-or-trance.jpg`, `631.png`, `135x85_shop_generic.jpg`, `whats_hot_monsterhigh_magazine.jpg`)
-  - Les 22 miniatures `/games` (`mh_promo_image.jpg`, `driversdread.png`, `ss.jpg`, `GhoulJuice_Thumbnail_0.jpg`, `promo_lockerActivity_6.jpg`, etc.) et `maingamepromo_catacomblvl2.swf`
-  - Validation *magic bytes* stricte (`PNG`, `JPG`, `SWF`, `ID3`/`FFFB` pour MP3).
-- [ ] Vérifier si certains visuels (ex. portraits des goules) sont déjà embarqués dans `bios_content.swf` ou `shared_assets.swf`.
+- [x] Audit multi-dates (2011, 2012, 2013) des **99 médias `/files/*`** via `tools/hunt-thumbnails.mjs` : confirmé que `/files/*` n'a pas été archivé sur Wayback (`0/99`).
+- [x] **7 vraies miniatures officielles** issues de nos bundles Archive.org branchées dans `server.mjs` (`mh_promo_image.jpg`, `sweet_1.jpg`, `135x85_trick-or-trance.jpg`, `driversdread.png`, `GhoulJuice_Thumbnail_0.jpg`, `game_casketball-Queen135x85_g.jpg`, `promo_monsterFreakout_3.jpg`) — vérifié en live sur `/games` (**0 erreur console**).
+- [ ] Récupérer les avatars iCoffin (`/files/icon_twitter_*.png`), MP3 `LISTEN`, slides CDA et miniatures restantes via **Flashpoint** (Phase 3).
 
 **Critère de fin** : le carrousel CDA central s'anime sur `/home`, et toutes les vignettes disponibles s'affichent sans erreur `ERR_NAME_NOT_RESOLVED` ni CORS.
 
