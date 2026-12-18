@@ -1,146 +1,224 @@
 # Roadmap Maîtresse — ComebackMH (Monster High G1 · 2010–2015)
 
-> **Règle d'or absolue du projet** : **100 % authenticité d'époque**. Uniquement les vrais fichiers originaux de Mattel (`.swf`, `.xml`, `.jpg`, `.png`, `.mp3`, `.flv`/`.mp4`, CSS/HTML d'archive) exécutés en local via **Ruffle WASM**, sans jamais recréer de fausses pages modernes ni dépendre de la Wayback Machine en direct.
+> **Objectif final :** recréer **à l'identique (fidélité maximale prouvée)** le site officiel **Monster High G1** tel qu'il a évolué de **mai 2010 à fin 2015**, en version **100 % autonome, hors-ligne, ultra-optimisée et rapide sur n'importe quelle machine**, avec un sélecteur permettant de parcourir **l'intégralité des 6 grandes ères visuelles de la G1** (US & FR).
 
 ---
 
-## Tableau de bord actuel (État vérifié)
+## Règles d'ingénierie (non négociables)
 
-| Module / Page | URL locale | Statut | Détail technique exact |
+1. **Preuve avant code :** toute valeur (couleur, police, dimension, texte, URL) est rattachée à une source brute horodatée (Wayback 14 chiffres, SWF/XML/CSS d'origine). Ce qui manque est classé explicitement `DÉDUIT` ou `INVENTÉ` dans le registre d'audit — jamais maquillé en silence.
+2. **Zéro anachronisme :** aucune modale moderne générique, aucun emoji Unicode post-2013, aucune transition CSS3 moderne, aucun `display: flex/grid` dans les coques 2010–2013.
+3. **Performance universelle (tourne sur n'importe quel PC) :** zéro dépendance serveur (Node natif), compression gzip/brotli + `ETag` + `Cache-Control`, assets optimisés (SWF bios < 400 Ko, images 2× compressées proprement), 0 fuite mémoire Ruffle, 0 requête externe.
+4. **Validation stricte par phase :** aucune phase n'est cochée « Fait » sans vérification automatisée (`verify-site.mjs`) et inspection visuelle réelle dans le navigateur (0 erreur console, 0 404 inattendu).
+5. **Hygiène GitHub / DMCA :** `site/` et `data/` restent strictement dans `.gitignore` — seuls le code, les scripts et la documentation technique sont poussés sur `Tangozozo/ComebackMH`.
+
+---
+
+## État de départ (Issu de l'Audit Tour 1 — Score honnête : **68,5 %**)
+
+| Chantier | Phases | Statut actuel | Priorité |
 |---|---|---|---|
-| **Serveur local & Ruffle WASM** | `http://localhost:2013/` | **Fait (100 %)** | `server.mjs` zéro dépendance, Ruffle `0.8.0` vendored dans `site/ruffle/`, contour pur `#000000` 2013, 0 requête externe, 0 erreur console. |
-| **Noyau Flash global** | — | **Fait (100 %)** | `shell.swf`, `loader_anim.swf`, `site_nav.swf`, `shared_assets.swf`, `sound_bank.swf`, `character_animations.swf`, `cda_si.swf`, `global_config.xml`, `global_text.xml`, `global_tracking.xml`, `/user/xml/0`. |
-| **Accueil (`/home`)** | `/home` | **Partiel (80 %)** | Intro `2 0 1 3`, nav, campus, iCoffin, 4 cartes promos, School Spirit Meter OK. Manquent : slides CDA (`cda_*.swf`), avatars iCoffin (`/files/icon_twitter_*.png`), 4 vignettes promos. |
-| **Students (`/bios`)** | `/bios` | **Fait (100 %)** | `bios_content.swf` + `bios/data.xml` — Class Roster complet, 18/18 requêtes `200 OK`, 0 404. |
-| **Fiches Bios individuelles** | `/bios/<slug>` | **Fait (24/24)** | **Clawdeen Wolf** (`mh_clawdeen.swf`, 285 Ko) 100 % original + **23 vrais SWF Flash 9 HD 2×** (`tools/build-all-bios.mjs`) clonant `com.mh.BaseProfile`, cahier montant derrière les onglets bleus, artworks HD officiels et boutons vectoriels natifs `Back` / `Find Online`. |
-| **Games (`/games`)** | `/games` | **Fait (18 jeux)** | `games_content.swf` + `/game/xml` + **18 vrais jeux officiels Monster High G1** (~460 Mo d'Archive.org + Flashpoint), 7 miniatures réelles branchées, login `fear-a-mid` contourné en local. |
-| **Autres pages menu** | `/fearbook`, `/lounge`, `/arts`, `/registration`, `/academics`, `/athletics` | **Fait (6/6 SWF HD)** | Compilées en vrais SWF Flash 9 HD 2× (`tools/build-section-swfs.mjs`) à partir des captures d'époque (Digital Fearbook Class Photos, Gore-ientation, fiches profs Hackington/Kindergrubber/Mummy, Coach Igor, Fright Song & We Are Monster High lyrics, Student Lounge). |
-| **Machine à remonter le temps G1** | `?era=2010..2015` | **Partiel (2013 ↔ 2014 FR)** | Moteur d'overlays `site/eras/<ere>/` actif dans `server.mjs` + sélecteur discret en pied de page ; ère `2014` FR HTML5 authentique (*Casta and The Spells*) intégrée. |
-| **Repo GitHub & Doc RE** | `Tangozozo/ComebackMH` | **Fait (100 %)** | Poussé sur `main` (`README.md`, `REVERSE_ENGINEERING.md`, `ROADMAP.md`, `server.mjs`, `tools/`, `site/` ignoré). |
+| **A. Fondation, Traçabilité, Coque 2013 & Perf** | Phases 1–4 | Partiel (Tour 1 fait sur `E1/E6/E7/E10`) | **P0** |
+| **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 | Partiel (`friends_box.swf` trouvé en 200 OK !) | **P0** |
+| **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3)** | Phases 9–11 | Partiel (trous noirs CDA/iCoffin) | **P1** |
+| **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | Partiel (6/24 testés en live) | **P1** |
+| **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Fearbook 70 %, 5 autres à refondre) | **P1** |
+| **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | À faire | **P2** |
+| **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | Partiel (2013 ↔ 2014 FR) | **P2** |
 
 ---
 
-## Ordre d'exécution recommandé (par efficacité / ROI)
+# CHANTIER A — Fondation, Traçabilité, Coque 2013 & Performance Universelle
 
-1. **Phase A (Quick Win immédiat)** : Rendre les **8 mini-jeux déjà téléchargés 100 % jouables** (télécharger leurs dossiers complets multi-fichiers depuis `softwarelibrary_flash_monsterhigh`) + récupérer les **13 autres jeux officiels** de `/game/xml`.
-2. **Phase B (Choc visuel immédiat)** : Restaurer les **vignettes, avatars iCoffin, MP3 `LISTEN` et slides CDA** (sondage multi-dates 2010–2012 + extraction depuis les SWF déjà en local).
-3. **Phase C (Mine d'or #1 — Flashpoint)** : Brancher un extracteur automatique sur **BlueMaxima's Flashpoint Archive** pour récupérer en masse les vrais SWF officiels manquants (bios, Fearbook, Lounge, Arts, Registration, mini-jeux).
-4. **Phase D (Chasse Lost Media)** : Campagne ciblée sur Lost Media Wiki, r/MonsterHigh, Internet Archive et Discord Flashpoint pour les pièces encore introuvables.
-5. **Phase E (Machine à remonter le temps G1)** : Bascule entre les ères **2010–2011**, **2012**, **2013** et **2014–2015**.
-6. **Phase F (VF authentique + Persistance locale + Packaging)**.
+## Phase 1 — Registre horodaté, Sauvegarde & Nettoyage du repo
+**Objectif :** assainir les 25 scripts accumulés dans `tools/` et garantir une traçabilité 100 % reproductible.
+- [ ] Créer `tools/wayback-manifest.json` recensant chaque fichier archivé avec son URL Wayback complète et son horodatage 14 chiffres (ou la mention explicite `source secondaire`).
+- [ ] Restaurer et archiver une copie intacte `site/assets/en-US/global/xml/global_config.xml.orig` avant nos patches locaux.
+- [ ] Regrouper / archiver les anciens scripts redondants de `tools/` (`deep-hunt`, `hunt-*`, `fetch-phase2`, etc.) pour ne garder qu'un jeu clair de scripts maintenus.
+- **Critère de fin :** chaque fichier actif du projet a une source tracée, `global_config.xml.orig` est intact, `tools/` est propre et documenté.
 
----
+## Phase 2 — Coque HTML / CSS 2013 au pixel près
+**Objectif :** rendre `site/index.html` et `site/play-game.html` indiscernables du HTML/CSS Drupal 6 d'avril–juin 2013.
+- [x] `E1` Vrai `#footer` Mattel 2013 (11 liens `.ft-inline-wrap`, 2 `<p class="copyright">`, `&copy; 2013 Mattel, Inc. All Rights Reserved.`).
+- [x] `E6` `#page { width: 975px; margin: 0 auto; padding-top: 10px; }` et `#main { margin: 0 0 30px; }` (prouvé par `layout.css`).
+- [x] `E7` `<title>` et `<meta name="keywords|description">` exacts de `raw-us-home.html` + titre spécifique `/bios` (`20130413064014`).
+- [x] `E10` Suppression de `display: flex` dans `play-game.html`.
+- [ ] Corriger `xml:lang="en-US" lang="en-US" dir="ltr"` sur `<html>` (conforme à S1 L3).
+- [ ] Récupérer (ou retenter hors pics Wayback) le CSS agrégé `css_2c5106f8001282654e11c5ee353e277b.css` pour prouver les codes hexadécimaux exacts des liens/bordures du `#footer`.
+- [ ] Vérifier et décider de la barre supérieure Mattel 25 px (`corporate.mattel.com/mdn/css/header-25px.css`) : la récupérer si archivée sur Wayback.
+- **Critère de fin :** 0 écart prouvable entre `site/index.html` et la capture S1/S2/S3.
 
-## Phase 1 — Compléter 100 % des 21 Mini-Jeux Officiels (`/games`)
-**Objectif** : que cliquer sur n'importe quel jeu du carrousel `games_content.swf` lance le **vrai SWF officiel Mattel** sans écran noir ni sous-asset manquant.
+## Phase 3 — Optimisation serveur & Fluidité sur toute machine
+**Objectif :** que le site démarre instantanément et tourne à 60 fps même sur un PC portable modeste sans GPU dédié.
+- [ ] Ajouter compression **gzip / brotli** à la volée dans `server.mjs` pour les `.xml`, `.js`, `.css`, `.html`, `.json`, `.wasm` (avec `Vary: Accept-Encoding`).
+- [ ] Ajouter gestion **`ETag` / `If-None-Match` (`304 Not Modified`)** + `Cache-Control` intelligent sur les binaires immutables (`ruffle/`, `games-swf/`, `fearbook-pages/`, `assets/`), tout en gardant `no-cache` sur les HTML/XML dynamiques.
+- [ ] Optimiser les paramètres Ruffle (`quality`, `maxExecutionDuration`, désactivation des logs verbeux) et vérifier l'absence de fuite mémoire lors des changements de pages.
+- **Critère de fin :** chargement complet d'une page < 1,5 s à froid et < 300 ms en cache (`304`), empreinte RAM navigateur stable après 20 navigations.
 
-### 1.1 — Vérifier et réparer les 8 jeux déjà récupérés (dossiers multi-fichiers) *(Fait — 4/8 testés en live)*
-Certains jeux Archive.org (`casketball-queen`, `catacombs`, `ghoul-juice`, `monster-freakout`) chargent des sous-fichiers externes (`.swf`, `.xml`, `.mp3`, `.jpg`) présents dans le même item Archive.org.
-- [x] `tools/fetch-archive-games.mjs` mis à jour : télécharge **l'arborescence complète** (79 fichiers au total) dans `site/games-swf/<slug>/`, détecte le vrai SWF d'entrée (`A-*.swf`) et génère `site/games-swf/manifest.json`.
-- [x] `site/play-game.html` + `server.mjs` branchés sur `manifest.json` + résolution des sous-assets `/assets/api/` et `/assets/games/`.
-- [x] Jeux vérifiés en live dans le navigateur :
-  - [x] `photoshoot` (*Teen Scream Freaky-Fab Photo Shoot*) — **0 404, 0 erreur**
-  - [x] `casketball-queen` (*Casketball Queen*) — **0 404 local** (1 appel externe NuMuki `gameapi.swf` bloqué par CORS sans bloquer le jeu)
-  - [x] `ghoul-juice` (*Ghoul Juice*) — **0 404, 0 erreur**
-  - [x] `catacombs` (*Creeptastic Catacomb Adventures* — **4 niveaux complets** : *Scary-Sweet Memories*, *Fintastic Rescue*, *Phantom Roller*, *Trick or Trance*) — **7/7 HTTP 200 OK, 0 404, 0 erreur**
-  - [ ] Restent à vérifier en live : `monster-freakout`, `drivers-dread`, `sweet-1600`, `scavenger-hunt`
-
-### 1.2 — Récupérer les 13 mini-jeux officiels restants de `/game/xml`
-Cibles exactes : `skulltastic-survival`, `food-fright`, `fear-a-mid` (`qbert`), `scary-sun`, `freaky-footwork`, `monster-mail`, `cram-fest`, `pom-pom-panic`, `dawn-of-dance-game`, `froggie-dash`, `student-id`, `registration-quiz`, `locker-decorator`, `bookmark-maker`, `coffin-cam`.
-- [x] Audit complet Archive.org via `tools/search-ia-games.mjs` : **Trick or Trance** confirmé inclus dans `catacombs` (Level 4) ; les 13 autres jeux sont absents d'Archive.org → **Phase 3 (Flashpoint)**.
-- [ ] Récupérer les 13 jeux manquants via **Flashpoint** (Phase 3).
-- [ ] Brancher chaque route exacte (`/games/<slug>`, `/dawn-of-dance-game`, `/catacombs/`, `/node/5445`) dans `server.mjs`.
-
-**Critère de fin** : tous les jeux disponibles dans le carrousel `/games` démarrent en local dans Ruffle sans 404 bloquant.
-
----
-
-## Phase 2 — Éliminer les cases noires / cadres violets de `/home` et `/games` *(Partiellement terminée — audit Wayback complet)*
-**Objectif** : rendre la page d'accueil et `/games` visuellement **100 % remplies** avec de vrais médias d'époque.
-
-### 2.1 — Carrousel central CDA (`cda_si.swf` + `/mattel_cda/xml/177/feed.xml`)
-- [x] `cda_si.swf` (158 Ko) et `feed.xml` d'avril 2013 (14,6 Ko) récupérés.
-- [x] **Piège `SmartURL` corrigé** dans `feed.xml` (`http://localhost:2013/files/...`).
-- [x] Sondage multi-dates 2011–2012 (`tools/hunt-thumbnails.mjs`) : confirmé que seuls les 4 slides d'avril 2013 existent en XML sur Wayback, sans leurs `.swf` (`cda_cupid.swf`, etc.) → piste Flashpoint (Phase 3).
-
-### 2.2 — Avatars iCoffin, MP3 `LISTEN` et miniatures promos / jeux
-- [x] Audit multi-dates (2011, 2012, 2013) des **99 médias `/files/*`** via `tools/hunt-thumbnails.mjs` : confirmé que `/files/*` n'a pas été archivé sur Wayback (`0/99`).
-- [x] **7 vraies miniatures officielles** issues de nos bundles Archive.org branchées dans `server.mjs` (`mh_promo_image.jpg`, `sweet_1.jpg`, `135x85_trick-or-trance.jpg`, `driversdread.png`, `GhoulJuice_Thumbnail_0.jpg`, `game_casketball-Queen135x85_g.jpg`, `promo_monsterFreakout_3.jpg`) — vérifié en live sur `/games` (**0 erreur console**).
-- [ ] Récupérer les avatars iCoffin (`/files/icon_twitter_*.png`), MP3 `LISTEN`, slides CDA et miniatures restantes via **Flashpoint** (Phase 3).
-
-**Critère de fin** : le carrousel CDA central s'anime sur `/home`, et toutes les vignettes disponibles s'affichent sans erreur `ERR_NAME_NOT_RESOLVED` ni CORS.
+## Phase 4 — Suite de vérification automatisée (`tools/verify-site.mjs`)
+**Objectif :** ne plus jamais laisser passer un 404, un fichier corrompu ou une régression visuelle.
+- [ ] Écrire `tools/verify-site.mjs` qui vérifie automatiquement :
+  - intégrité *magic bytes* de tous les `.swf`, `.png`, `.jpg`, `.xml` de `site/`,
+  - réponses `HTTP 200` de toutes les routes (`/home`, `/bios`, 24 `/bios/<slug>`, `/games`, 24 jeux, `/fearbook`, `/registration`, `/academics`, `/athletics`, `/arts`, `/lounge`),
+  - absence de requêtes externes dans le HTML/JS/XML,
+  - absence d'anachronismes interdits dans `index.html` / `play-game.html` / `mh-interactive.js`.
+- **Critère de fin :** `node tools/verify-site.mjs` passe à 100 % vert en < 5 s.
 
 ---
 
-## Phase 3 — Extraction automatisée depuis BlueMaxima's Flashpoint Archive *(Terminée)*
-**Objectif** : récupérer d'un seul coup tous les vrais SWF officiels de `monsterhigh.com` qui manquent sur Wayback.
+# CHANTIER B — Restauration 100 % Authentique des 24 Fiches Bios
 
-- [x] `tools/import-flashpoint.mjs` créé, validé (`--self-test`) et enrichi avec `--official --download` (téléchargement direct depuis `https://download.flashpointarchive.org/gib-roms/Games/` lu dans `C:\Flashpoint\preferences.json`).
-- [x] **20 bundles officiels (~460 Mo)** téléchargés et extraits automatiquement en 27s depuis `C:\Flashpoint` : *Skulltastic Survival* (197 fichiers), *Catacombs* (162), *Who's That Ghoul?* (104), *Froggie Dash* (81), *Clawdeen's Cram Fest* (43), *Creepateria Food Fright* (43), *Driver's Dread!* (43), *Freaky Footwork* (43), *Scary Sun* (43), *Monster Freakout* (41), *Pom-Pom Panic!* (36), *Fear-A-Mid* (7), *Dawn of the Dance* (4), etc.
-- [x] **18 vrais jeux officiels Monster High G1** branchés dans `site/play-game.html` + `server.mjs` ; `skulltastic-survival` et `fear-a-mid` vérifiés en live (**0 404 local, 0 erreur console**).
-- [x] Confirmé que les 23 bios SWF manquantes (`mh_*.swf`), le Fearbook et les pages menu (`lounge`, `arts`, `registration`, `academics`, `athletics`) ne sont pas dans `flashpoint.sqlite` → **Phase 4 (Lost Media)**.
+## Phase 5 — Récupération du vrai `friends_box.swf` (trouvé en 200 OK !)
+**Objectif :** éliminer le `404 friends_box.swf` et restaurer la **vraie boîte `Friends:` interactive** sur Clawdeen et les 23 autres bios.
+- [ ] Télécharger le vrai binaire Wayback `http://web.archive.org/web/20130520042709id_/http://www.monsterhigh.com/assets/en-US/pages/bios_clawdeen/friends_box.swf` (prouvé `200 application/x-shockwave-flash`).
+- [ ] Sonder Wayback CDX pour `config.xml` de `bios_clawdeen` (et autres `bios_*`) autour de mai 2013 pour obtenir le schéma XML exact attendu par `com.mh.BaseProfile` (`friendsBoxURL`, `friends`, `biosURL`).
+- [ ] Brancher `friends_box.swf` + `config.xml` exact dans `bios_clawdeen/` puis dans les 23 autres dossiers `bios_<slug>/`.
+- **Critère de fin :** la vraie boîte `Friends:` s'affiche nativement sur `/bios/clawdeen` et les 23 autres bios, **0 404** sur `friends_box.swf`, clic sur un ami navigue vers sa bio.
 
-**Critère de fin** : tous les assets `monsterhigh.com` présents dans Flashpoint sont automatiquement importés et actifs dans `site/`.
+## Phase 6 — Réparation native du bouton `Back` et `Find Online`
+**Objectif :** que le bouton Skullette **`Back`** ramène réellement vers `/bios` (Class Roster) sur les 24 fiches.
+- [ ] Analyser le bytecode AS3 de `backBtnHandler` dans `mh_clawdeen.swf` (comment il lit `biosURL` et appelle `navigateToURL` ou `ExternalInterface`).
+- [ ] Corriger `config.xml` (ou `server.mjs` / `index.html` si `ExternalInterface` attend une fonction JS hôte) pour que le clic `Back` fonctionne nativement dans Ruffle.
+- **Critère de fin :** clic sur `Back` depuis `/bios/clawdeen`, `/bios/frankie` et `/bios/draculaura` ramène immédiatement sur `/bios`.
 
----
+## Phase 7 — Polices officielles natives & Audit visuel des 19 bios restantes
+**Objectif :** supprimer les polices Windows approximatives et inspecter **100 % des 24 fiches** sans exception.
+- [ ] Extraire ou sourcer les vraies polices Monster High (**House of Terror** pour les titres, **Triplex Sans OT** pour le corps) pour `tools/render-bio-hd.mjs`.
+- [ ] Vérifier visuellement les **19 fiches jamais ouvertes** (`lagoona`, `ghoulia`, `deuce`, `holt`, `clawd`, `spectra`, `abbey`, `toralei`, `nefera`, `jackson`, `operetta`, `howleen`, `cupid`, `robecca`, `venus`, `rochelle`, `skelita`, `jinafire`, `catrine`).
+- [ ] Corriger tout détourage blanc mangé (ex. yeux/vêtements blancs touchant le bord) et tout chevauchement texte/sticker/boîte `Friends:`.
+- **Critère de fin :** 24/24 fiches inspectées, 0 défaut de détourage, 0 chevauchement, typographie fidèle à `mh_clawdeen.swf`.
 
-## Phase 4 — Chasse Lost Media (23 Fiches Bios, Fearbook, Lounge, Arts, Registration) *(Audit automatisé terminé — dossier `LOST_MEDIA.md` prêt)*
-**Objectif** : retrouver les vrais `.swf` d'origine absents de Wayback et Flashpoint :
-- **23 fiches bios** (`bios_<nom>/mh_<nom>.swf` — seul `mh_clawdeen.swf` est actuellement sauvé)
-- **Pages du menu** : `fearbook` (`Fearbook.swf`, `Fearbook_Shell.swf`, `pages/Fearbook_*.swf`, `soundBank.swf`), `lounge` (`lounge_content.swf`), `arts` (`arts_content.swf`), `registration` (`registration_content.swf`), `academics` (`academics_content.swf`), `athletics` (`athletics_content.swf`), `explore` (`explore_content.swf`), `sweet1600` (`sweet1600_content.swf`), `codeentry` (`code_entry_content.swf`).
-
-### Plan d'enquête ciblée
-- [x] Sondage des anciens CDN Mattel/Akamai (`play.monsterhigh.com` en `en-us`/`en-ca`/`fr-fr`/`de-de`, `cdn.monsterhigh.com`, `content.monsterhigh.com`, `mattel.edgesuite.net`) via `tools/hunt-cdn-lostmedia.mjs` (93 URLs) : `0` nouveau SWF valide.
-- [x] Enquête web sur Lost Media Wiki, `r/MonsterHigh`, `r/lostmedia` et `r/FlashpointArchive` : confirmé que le site Flash G1 (`Fearbook`, bios individuelles) est un sujet Lost Media actif sans dump public complet à ce jour.
-- [x] Liste officielle **"Wanted SWF"** rédigée dans [`LOST_MEDIA.md`](LOST_MEDIA.md) (chemins exacts attendus par `global_config.xml`) prête à partager sur Discord Flashpoint, `r/MonsterHigh` et Lost Media Wiki.
-- [ ] Intégrer chaque SWF retrouvé par la communauté à son chemin exact dans `site/assets/en-US/pages/...`.
-
-**Critère de fin** : chaque SWF retrouvé est immédiatement déposé à son chemin exact dans `site/assets/en-US/pages/...` et validé dans Ruffle.
-
----
-
-## Phase 5 — Machine à remonter le temps G1 (Époques 2010–2015) *(Moteur actif — 2013 + 2014–2015 FR en ligne)*
-**Objectif** : pouvoir basculer entre les grandes ères authentiques de la G1 sans dupliquer les assets communs.
-
-- [x] Support d'overlays implémenté dans `server.mjs` : `site/eras/<ere>/` prioritaire sur `site/` (activé par cookie `mh_era` ou `?era=2011|2012|2013|2014`).
-- [x] Sélecteur d'époque discret intégré dans le footer 2013 (`G1 Era: 2010–2011 | 2012 | 2013 | 2014–2015`).
-- [x] **Audit Wayback 2011 & 2012** (`tools/fetch-eras.mjs`) : les fichiers Flash 2011/2012 distincts de 2013 sont absents de Wayback (`0` fichier distinct).
-- [x] **Ère 2013 (Scaris / 13 Wishes)** : socle principal Flash complet (`home`, `bios`, `bios/clawdeen`, `games` + 18 vrais jeux).
-- [x] **Ère 2014–2015 (Casta & The Spells / Freaky Fusion — HTML5 FR)** : vraie page `www.monsterhigh.com/fr-fr/index.html` d'octobre 2014 (112 Ko) + 19 assets (takeover *Casta and The Spells*, bannière FR *Ghouls & Jewels*, 10 CSS) aspirés dans `site/eras/2014/` via `tools/fetch-era-2014.mjs`. Bascule `2014 ↔ 2013` vérifiée en live dans le navigateur.
-- [ ] Compléter les CSS/JS/images 2014 manquants (ex. jQuery / `Static/css/*`) depuis des snapshots 2015 pour un rendu HTML5 2014 complet.
-
-**Critère de fin** : un clic dans le footer recharge réellement l'intro, les promos, le skin et l'ambiance de l'année G1 choisie.
+## Phase 8 — Optimisation du poids des 23 bios SWF
+**Objectif :** diviser par 3 le poids des SWF générés (`1,2 Mo` → `< 400 Ko`) pour une ouverture instantanée sur toute machine.
+- [ ] Optimiser les PNG/JPEG+alpha embarqués (`DefineBitsJPEG3` ou palette PNG optimisée) dans `tools/build-bio-swf.mjs` tout en préservant la netteté 2× du texte.
+- **Critère de fin :** chaque `mh_<slug>.swf` pèse `< 450 Ko` avec une qualité visuelle identique.
 
 ---
 
-## Phase 6 — Expérience VF authentique (Mix FR / US 2013)
-**Objectif** : proposer la vraie langue française d'époque sans casser le moteur US.
+# CHANTIER C — Accueil `/home` 100 % Rempli & Vivant
 
-- [ ] Extraire les textes FR authentiques depuis les captures `fr.monsterhigh.com` (2012–2013) et vérifier quels XML FR (`global_text.xml`, `promo/xml`, `scream_deck/xml`, `bios/data.xml`) existent sur Wayback.
-- [ ] Pour les XML FR absents, préparer un overlay propre `site/lang/fr/` (traduction fidèle à la VF officielle 2013) activable via cookie `mh_lang=fr|en` dans `server.mjs`, sans jamais modifier les fichiers originaux `en-US`.
+## Phase 9 — Carrousel central CDA (`cda_si.swf` + 4 slides)
+**Objectif :** éliminer définitivement la grande zone noire au centre de `/home`.
+- [ ] Inspecter les 4 slides référencés dans `/mattel_cda/xml/177/feed.xml` (avril 2013) et leurs dimensions exactes dans `cda_si.swf`.
+- [ ] Produire les 4 vrais SWF de slides d'époque (Scaris / Freaky Fab 13 / Cupid / Webisodes) à partir des visuels officiels 2013 archivés, branchés sur les vraies routes locales (`/games`, `/bios`, `/videos`).
+- **Critère de fin :** le carrousel central de `/home` tourne automatiquement avec ses 4 slides cliquables, 0 zone noire, 0 404.
 
----
+## Phase 10 — iCoffin complet (avatars + réponses)
+**Objectif :** remplir les portraits manquants de l'iCoffin (`icon_twitter_*.png`) et rendre les réponses fonctionnelles.
+- [ ] Générer les portraits carrés exacts `/files/icon_twitter_<perso>_0.png` à partir des portraits officiels G1 déjà en local (dimensions exactes attendues par `home_content.swf`).
+- [ ] Brancher `/scream_deck/xml` et `POST /scream_deck/reply` sur `data/profile.json` (Phase 22).
+- **Critère de fin :** 100 % des avatars iCoffin s'affichent sans cadre vide, 0 404 `/files/icon_twitter_*`.
 
-## Phase 7 — Persistance locale réelle (Profil, Casier, Codes, Fearbook)
-**Objectif** : redonner vie aux fonctions "compte membre" sans backend Mattel.
-
-- [ ] Créer `data/profile.json` géré par `server.mjs` (hors Git) et connecter les vrais endpoints AS3 de `ProfileMediator` :
-  - `GET /user/xml/0` → injecte ton vrai pseudo (`HELLO, <PSEUDO>!`), `locker_modifications`, `photo_modifications`, `quiz_results`, `doll_codes`, `school_spirit_meter`, `fearbook`.
-  - `POST /user/update/resource` → sauvegarde réellement les modifications dans `data/profile.json`.
-  - `POST /scream_deck/reply` → ajoute tes réponses au flux iCoffin local.
-  - `POST /polls/xml/update` → enregistre tes votes de sondages.
-
----
-
-## Phase 8 — Section Vidéos (`/videos`) & Webisodes G1
-**Objectif** : restaurer le visionnage des webisodes G1 (VF/VO) et des trailers d'époque.
-
-- [ ] Inspecter le HTML 2013 de `/videos` sur Wayback pour récupérer l'architecture exacte du lecteur vidéo d'époque.
-- [ ] Permettre la lecture locale (MP4) des webisodes G1 classés par saison (Saison 1 → Saison 4) dans le thème noir 2013.
+## Phase 11 — Cartes Promos, School Spirit Meter & Audio `LISTEN`
+**Objectif :** restaurer les 4 vignettes promos de `/home`, le compteur School Spirit et la musique de fond `LISTEN`.
+- [ ] Mapper les 4 vignettes promos de `/promo/xml` vers de vrais visuels officiels 2013 (0 cadre violet vide).
+- [ ] Intégrer les vrais MP3 officiels (*Monster High Fright Song*, *We Are Monster High*) aux emplacements attendus par `home_content.swf`.
+- **Critère de fin :** `/home` affiche 100 % de ses médias avec 0 trou noir et audio `LISTEN` fonctionnel.
 
 ---
 
-## Phase 9 — Packaging "1 clic", Vérification automatique & Maintenance GitHub
-- [ ] Créer `start.bat` (double-clic sous Windows → lance `node server.mjs` et ouvre `http://localhost:2013/home`).
-- [ ] Créer `tools/verify-site.mjs` : audit automatique des *magic bytes* de tout `site/`, détection de toute URL externe résiduelle dans les XML, et tableau de couverture chiffré par phase.
-- [ ] Tenir à jour `REVERSE_ENGINEERING.md` et `ROADMAP.md` à chaque avancée sur `https://github.com/Tangozozo/ComebackMH` (en gardant `site/` et `data/` strictement dans `.gitignore`).
+# CHANTIER D — Les 21+ Mini-Jeux Officiels (`/games`) 100 % Jouables
+
+## Phase 12 — Audit en live des 18 jeux non encore testés
+**Objectif :** lancer et jouer réellement à **chacun des 24 dossiers** dans `site/games-swf/` dans Ruffle.
+- [ ] Tester individuellement les 18 jeux non vérifiés (`monster-freakout`, `drivers-dread`, `sweet-1600`, `scavenger-hunt`, `food-fright`, `scary-sun`, `freaky-footwork`, `monster-mail`, `cram-fest`, `pom-pom-panic`, `dawn-of-dance-game`, `froggie-dash`, etc.).
+- [ ] Corriger pour chaque jeu : fichier d'entrée SWF, chemins relatifs `config.xml` / sons / niveaux, verrous de domaine (`sitelock`), ou écran de login (`flashVars`).
+- **Critère de fin :** tableau de compatibilité 100 % vérifié (chaque jeu démarre jusqu'au gameplay jouable sans erreur bloquante).
+
+## Phase 13 — 100 % des vignettes du carrousel `/games`
+**Objectif :** remplacer les ~15 vignettes encore manquantes dans `/game/xml` par les vraies vignettes officielles extraites des SWF/bundles Flashpoint déjà sur disque.
+- [ ] Extraire une miniature officielle propre depuis chaque jeu de `site/games-swf/` et la mapper dans `server.mjs`.
+- **Critère de fin :** 0 carte vide dans `games_content.swf` sur `/games`.
+
+## Phase 14 — Activités Registration & Code Entry
+**Objectif :** récupérer ou reconstruire fidèlement les 5 activités spéciales référencées dans `global_config.xml` (`student-id`, `registration-quiz`, `locker-decorator`, `bookmark-maker`, `coffin-cam`).
+- [ ] Vérifier une dernière fois les packs Flashpoint / Archive.org sous tous leurs alias de titres.
+- [ ] Pour celles confirmées Lost Media, les intégrer proprement en style Flash 2013 (sans UI web moderne) dans le Chantier E.
+- **Critère de fin :** aucun lien mort depuis `registration` ou `codeentry`.
+
+---
+
+# CHANTIER E — Les 6 Onglets du Menu 100 % Interactifs (Zéro Modale Générique)
+
+## Phase 15 — FEARBOOK niveau 10/10 (`/fearbook`)
+- [x] 40 vraies doubles-pages originales `?format=original` upscalées en 2× HD (`1950×1280`, Q95).
+- [x] Flèches bleues `← / →`, clavier, `CLOSE BOOK`, liens `Table of Contents`, case `FREAKY FLAW` (80 car.) + `SAVE` + photo `GO!` sur `cp12`, signatures `Autographs`.
+- [ ] Supprimer les derniers anachronismes CSS3 (`clip-path`, `radial-gradient`, `drop-shadow`) en découpant de vrais sprites PNG/SVG haute précision des 6 rubans roses.
+- [ ] Refondre l'écran **`MY MEMORIES`** dans le vrai style cahier/polaroid illustré du Fearbook (supprimer le `<select>` navigateur brut et la grille CSS moderne).
+- [ ] Rendre les votes **`MOST LIKELY`** interactifs (clic sur un personnage → comptabilisation et affichage du pourcentage comme sur le vrai Fearbook).
+- **Critère de fin :** Fearbook 100 % fluide, 0 anachronisme visuel, toutes les 6 sections réellement utilisables.
+
+## Phase 16 — REGISTRATION niveau 10/10 (`/registration`)
+- [ ] Supprimer la modale sombre générique `#mh-reg-modal` (CSS Grid/Flex moderne).
+- [ ] Recréer l'expérience **Gore-ientation + Student ID + Registration Quiz + Locker Decorator** directement dans l'esthétique **exacte de `Website - Gore-ientation.jpg`** (mur brique graffiti, dossiers kraft, post-it jaune/violet, boutons bleus scotchés, autocollants Monster High vectoriels officiels).
+- [ ] Connecter le lecteur vidéo de Gore-ientation à une vraie vidéo d'accueil G1 locale.
+- **Critère de fin :** clic sur chaque bouton de `/registration` offre une vraie interaction fidèle à 2013, 0 élément moderne.
+
+## Phase 17 — ACADEMICS niveau 10/10 (`/academics`)
+- [ ] Recréer la salle de classe / tableau noir Monster High avec les 3 fiches profs (**Mr. Hackington**, **Ms. Kindergrubber**, **Mr. Mummy**) + **Headmistress Bloodgood** en cartes pop-up papier déchiré fidèles à `Website - Hackington.jpg` (croix verte `X`, bouton `PRINT` bleu incliné).
+- [ ] Ajouter l'onglet **Honor Roll** (tableau d'honneur interactif) et **Course List** (catalogue officiel des matières + emploi du temps imprimable).
+- **Critère de fin :** page vivante, fidèle aux captures profs d'époque, zéro lightbox générique.
+
+## Phase 18 — ATHLETICS niveau 10/10 (`/athletics`)
+- [ ] Recréer le gymnase de **Coach Igor** (*"You can't hide from fitness!"*) avec tableau des scores interactif (**Scoreboard** branché sur les vrais scores locaux des jeux `casketball-queen` et `catacombs`), fiches des équipes (*Fearleading*, *Casketball*, *Roller Maze*, *Swim Team*) et **Printables** téléchargeables.
+- **Critère de fin :** accès direct aux jeux sportifs + tableau des scores fonctionnel.
+
+## Phase 19 — THE ARTS niveau 10/10 (`/arts`)
+- [ ] Intégrer un vrai **lecteur audio style 2013** pour *Monster High Fright Song* et *We Are Monster High* avec affichage des vraies feuilles de paroles officielles (`fright_song.jpg`, `we_are_mh.jpg`).
+- [ ] Restaurer la **galerie Wallpapers & Icons** (vrais fonds d'écran HD G1 et avatars téléchargeables en 1 clic, comme `/wallpaper/xml` et `/icon/xml`).
+- **Critère de fin :** musique jouable + paroles lisibles + galerie téléchargeable 100 % offline.
+
+## Phase 20 — STUDENT LOUNGE niveau 10/10 (`/lounge`)
+- [ ] Recréer le vrai hub **Student Lounge** :
+  - **Teen Scream Magazine** feuilletable (couverture + pages),
+  - **On the Air with C.A. Cupid™** (questions/réponses interactives de C.A. Cupid),
+  - accès directs aux expériences **Sweet 1600**, **Catacombs** et **Digital Fearbook**.
+- **Critère de fin :** chaque module du Lounge est réellement utilisable, pas une simple image cliquable.
+
+---
+
+# CHANTIER F — Vidéos G1, Persistance Locale & Version Française
+
+## Phase 21 — Section `/videos` (Webisodes G1)
+**Objectif :** rendre l'onglet `VIDEOS` 100 % fonctionnel avec les webisodes G1 classés par volumes (référence communautaire : `ghoulsarchive-g1.carrd.co`).
+- [ ] Créer le lecteur `/videos` dans le vrai habillage Monster High 2013 (`#000000`, bannière bleue/rose, liste des volumes Vol. 1 à Vol. 4).
+- [ ] Supporter la lecture locale depuis `site/videos/` (MP4 optimisés) + guide d'import automatique.
+- **Critère de fin :** cliquer sur `VIDEOS` dans `site_nav.swf` ouvre le lecteur et lance les webisodes sans erreur.
+
+## Phase 22 — Persistance locale serveur (`data/profile.json`)
+**Objectif :** remplacer tous les mocks en mémoire de `server.mjs` par une vraie sauvegarde persistante sur disque.
+- [ ] Stocker dans `data/profile.json` : pseudo (injecté dynamiquement dans `/user/xml/0` → `HELLO, <PSEUDO>!` dans `site_nav.swf`), Student ID, réponses iCoffin (`POST /scream_deck/reply`), votes Fearbook (`POST /polls/xml/update`), Freaky Flaw, autographes, casier et meilleurs scores.
+- [ ] Synchroniser automatiquement `mh-interactive.js` avec `/api/profile` (fallback `localStorage` si besoin).
+- **Critère de fin :** redémarrer `server.mjs` et changer de navigateur conserve 100 % du profil joueur.
+
+## Phase 23 — Bascule US (`en-US`) ↔ VF authentique (`fr-FR`)
+**Objectif :** permettre de basculer entre la version US originale et la vraie version française d'époque (`monsterhigh.com/fr-fr/`).
+- [ ] Extraire les vrais textes FR depuis `site/raw-fr-home.html` et Wayback `fr-fr` (2011–2014) dans `site/assets/fr-FR/`.
+- [ ] Câbler le switch de langue `EN | FR` dans `server.mjs` (cookie `mh_lang`).
+- **Critère de fin :** bascule instantanée EN ↔ FR sans erreur console.
+
+---
+
+# CHANTIER G — Machine à Remonter le Temps G1 Intégrale (6 Ères : 2010–2015) & Packaging
+
+## Phase 24 — Ères Flash historiques (2010, 2011, 2012)
+**Objectif :** ne plus avoir un sélecteur d'ère cosmétique — chaque ère G1 charge son **vrai visage historique** depuis `site/eras/<ere>/` !
+- [ ] **Ère 1 — Mai 2010 (Lancement G1)** : récupérer les archives Wayback de mai–août 2010 (`Website - May 2010 main page`, 6 goules d'origine : Frankie, Draculaura, Clawdeen, Lagoona, Cleo, Deuce, habillage initial).
+- [ ] **Ère 2 — Fin 2010 / 2011 (Extension Campus)** : récupérer les archives fin 2010–2011 (`Website - November 2010 main page`, arrivée de Ghoulia/Holt/Clawd/Spectra/Abbey, onglets *Explore* & *Calendar*).
+- [ ] **Ère 3 — 2012 (Âge d'or Flash)** : récupérer les archives printemps–automne 2012 (`Website - April 2012 students page`, lancement *Sweet 1600*, *Skull Shores*, *Student Lounge*, *Fearbook*).
+- **Critère de fin :** sélectionner `2010`, `2011` ou `2012` change réellement l'habillage, l'accueil et le roster pour refléter l'année choisie.
+
+## Phase 25 — Ères HTML5 fin de G1 (2013–2014 & 2015) + Sélecteur complet
+**Objectif :** couvrir la transition HTML5 d'octobre 2013 jusqu'à la toute fin de la G1 (2015 pré-Reboot).
+- [x] **Ère 5 (2014 FR)** : page d'accueil HTML5 d'octobre 2014 (*Casta and The Spells* + *Ghouls & Jewels*) déjà fonctionnelle dans `site/eras/2014/`.
+- [ ] Compléter **Ère 5 (2014 US + sous-pages Characters/Games)** depuis les captures Wayback décembre 2014 (`Website - December 2014 main/characters page`).
+- [ ] Archiver **Ère 6 (2015 — Fin G1 pré-Reboot)** depuis Wayback janvier–octobre 2015 (*Haunted*, *Boo York*, *Great Scarrier Reef*) dans `site/eras/2015/`.
+- [ ] Mettre à jour le sélecteur d'ère discret : **`2010 | 2011 | 2012 | 2013 | 2014 | 2015`** (+ `US | FR`).
+- **Critère de fin :** les 6 ères de la G1 basculent instantanément sans casser le serveur ni la navigation.
+
+## Phase 26 — Packaging universel 1-clic, Audit Final & Documentation
+**Objectif :** livrer un projet irréprochable, portable sur n'importe quel PC, documenté de bout en bout.
+- [ ] Créer `start.bat` (Windows) et `start.sh` (macOS/Linux) : vérifie Node, lance `server.mjs` et ouvre automatiquement `http://localhost:2013/`.
+- [ ] Mettre à jour intégralement `REVERSE_ENGINEERING.md`, `LOST_MEDIA.md` et `README.md` (architecture complète, méthodes de rétro-ingénierie SWF, registre horodaté, guide d'installation).
+- [ ] Exécuter un **Audit final complet** (selon le protocole forensique 6 étapes + `node tools/verify-site.mjs` + test de charge/mémoire) et viser un **score de fidélité prouvé ≥ 95 %**.
+- **Critère de fin :** 1 clic pour lancer, 0 erreur console, 0 404 inattendu, 6 ères G1 fonctionnelles, repo GitHub exemplaire.
