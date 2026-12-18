@@ -67,11 +67,9 @@ const COMMON_CSS = `
 function buildPageHtml(id) {
   if (id === 'fearbook') {
     return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${COMMON_CSS}
-      .fb-wrap { position: absolute; left: 10px; top: 200px; width: 954px; height: 634px; display: flex; align-items: center; justify-content: center; }
-      .fb-img { width: 954px; height: 634px; object-fit: cover; border: 3px solid #000; box-shadow: 0 8px 24px rgba(0,0,0,0.8); }
-    </style></head><body><div class="canvas"><div class="bricks"></div>
-      <div class="fb-wrap"><img class="fb-img" src="${uri('fb_cp56.jpg')}"></div>
-    </div></body></html>`;
+      .fb-wrap { position: absolute; left: 10px; top: 222px; width: 954px; height: 622px; display: flex; align-items: center; justify-content: center; }
+      .fb-img { width: 954px; height: 622px; object-fit: cover; border: 3px solid #000; box-shadow: 0 8px 24px rgba(0,0,0,0.8); }
+    </style></head><body><div class="canvas" style="background:#000"><div class="fb-wrap"><img class="fb-img" src="${uri('fb_cp56.jpg')}"></div></div></body></html>`;
   }
 
   if (id === 'registration') {
