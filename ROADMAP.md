@@ -99,16 +99,15 @@ Cibles exactes : `skulltastic-survival`, `food-fright`, `fear-a-mid` (`qbert`), 
 
 ---
 
-## Phase 5 — Machine à remonter le temps G1 (Époques 2010–2015)
+## Phase 5 — Machine à remonter le temps G1 (Époques 2010–2015) *(Moteur actif — 2013 + 2014–2015 FR en ligne)*
 **Objectif** : pouvoir basculer entre les grandes ères authentiques de la G1 sans dupliquer les assets communs.
 
-- [ ] Ajouter le support d'overlays dans `server.mjs` : `site/eras/<ere>/` prioritaire sur `site/` (activé par cookie `mh_era` ou `?era=2011`).
-- [ ] Capturer les vrais fichiers propres à chaque époque depuis Wayback :
-  - **2010–2011 (Lancement G1 / Classic)** : `home_intro.swf` 2010/2011, `global_config.xml`, `promo/xml`, `scream_deck/xml` d'époque.
-  - **2012 (Sweet 1600 / Ghouls Rule / Skull Shores)** : `home_intro.swf` 2012, promos 2012, skin 2012.
-  - **2013 (Scaris / 13 Wishes)** : *(socle actuel)* intro `2 0 1 3`, skin Scaris, `feed.xml` avril 2013.
-  - **2014–2015 (Freaky Fusion / Boo York / fin G1 HTML5)** : capture autonome de la refonte HTML5/responsive (avant le reboot G2 de 2016) dans `site/eras/2014-15/`.
-- [ ] Ajouter un sélecteur d'époque discret dans le footer (pour préserver 100 % l'esthétique 2013 autour du stage Flash).
+- [x] Support d'overlays implémenté dans `server.mjs` : `site/eras/<ere>/` prioritaire sur `site/` (activé par cookie `mh_era` ou `?era=2011|2012|2013|2014`).
+- [x] Sélecteur d'époque discret intégré dans le footer 2013 (`G1 Era: 2010–2011 | 2012 | 2013 | 2014–2015`).
+- [x] **Audit Wayback 2011 & 2012** (`tools/fetch-eras.mjs`) : les fichiers Flash 2011/2012 distincts de 2013 sont absents de Wayback (`0` fichier distinct).
+- [x] **Ère 2013 (Scaris / 13 Wishes)** : socle principal Flash complet (`home`, `bios`, `bios/clawdeen`, `games` + 18 vrais jeux).
+- [x] **Ère 2014–2015 (Casta & The Spells / Freaky Fusion — HTML5 FR)** : vraie page `www.monsterhigh.com/fr-fr/index.html` d'octobre 2014 (112 Ko) + 19 assets (takeover *Casta and The Spells*, bannière FR *Ghouls & Jewels*, 10 CSS) aspirés dans `site/eras/2014/` via `tools/fetch-era-2014.mjs`. Bascule `2014 ↔ 2013` vérifiée en live dans le navigateur.
+- [ ] Compléter les CSS/JS/images 2014 manquants (ex. jQuery / `Static/css/*`) depuis des snapshots 2015 pour un rendu HTML5 2014 complet.
 
 **Critère de fin** : un clic dans le footer recharge réellement l'intro, les promos, le skin et l'ambiance de l'année G1 choisie.
 

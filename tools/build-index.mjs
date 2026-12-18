@@ -77,12 +77,27 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
         <a href="/games">Games</a> |
         <a href="/bios/clawdeen">Clawdeen Bio</a>
       </div>
+      <div id="era-bar" style="margin-top:4px;">
+        G1 Era:
+        <a href="/home?era=2011" data-era="2011">2010–2011</a> |
+        <a href="/home?era=2012" data-era="2012">2012</a> |
+        <a href="/home?era=2013" data-era="2013">2013</a> |
+        <a href="/home?era=2014" data-era="2014">2014–2015</a>
+      </div>
       <div>&copy;2013 Mattel, Inc. All Rights Reserved.</div>
     </div>
   </div>
   <script type="text/javascript">
     window.addEventListener("DOMContentLoaded", function () {
       var params = new URLSearchParams(window.location.search);
+      var mEra = document.cookie.match(/(?:^|;\s*)mh_era=([a-z0-9_-]+)/i);
+      var activeEra = params.get("era") || (mEra ? mEra[1] : "2013");
+      document.querySelectorAll("#era-bar a").forEach(function (a) {
+        if (a.getAttribute("data-era") === activeEra) {
+          a.style.color = "#ec008c";
+          a.style.fontWeight = "bold";
+        }
+      });
       var segments = window.location.pathname.split("/").filter(Boolean);
       var pathPage = segments[0] === "bios" && segments[1]
         ? "bios_" + segments[1]

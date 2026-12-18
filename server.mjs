@@ -58,12 +58,35 @@ async function logMissing(urlPath) {
   await fs.appendFile(MISSING_LOG, `${urlPath}\n`).catch(() => {});
 }
 
-async function resolveFile(urlPath) {
+const VALID_ERAS = new Set(['2011', '2012', '2013', '2014']);
+
+function parseEra(req, parsedUrl) {
+  const qEra = parsedUrl.searchParams.get('era');
+  if (qEra && VALID_ERAS.has(qEra)) return { era: qEra, setCookie: true };
+  const cookieHeader = req.headers.cookie || '';
+  const m = cookieHeader.match(/(?:^|;\s*)mh_era=([a-z0-9_-]+)/i);
+  if (m && VALID_ERAS.has(m[1])) return { era: m[1], setCookie: false };
+  return { era: '2013', setCookie: false };
+}
+
+async function resolveFile(urlPath, era = '2013') {
   const candidates = [urlPath];
   if (!path.extname(urlPath)) candidates.push(`${urlPath}.xml`);
   // Mix FR -> US automatique pour les assets Flash manquants en VF
   if (urlPath.startsWith('/assets/fr/')) {
     candidates.push(urlPath.replace('/assets/fr/', '/assets/en-US/'));
+  }
+
+  // 1) Priorité absolue à l'overlay d'époque (site/eras/<era>/...) si ère != 2013
+  if (era && era !== '2013') {
+    const eraDir = path.join(SITE_DIR, 'eras', era);
+    for (const cand of candidates) {
+      const rel = decodeURIComponent(cand).replace(/^\/+/, '');
+      const full = path.resolve(eraDir, rel);
+      if (full.startsWith(eraDir) && await fileExists(full)) {
+        return { full, servedPath: cand, fromEra: era };
+      }
+    }
   }
 
   for (const cand of candidates) {
@@ -122,6 +145,8 @@ async function resolveFile(urlPath) {
 const server = http.createServer(async (req, res) => {
   const parsed = new URL(req.url, `http://localhost:${PORT}`);
   let urlPath = parsed.pathname;
+  const { era, setCookie } = parseEra(req, parsed);
+  const extraHeaders = setCookie ? { 'Set-Cookie': `mh_era=${era}; Path=/; SameSite=Lax` } : {};
 
   // Mocks des endpoints Mattel morts
   if (urlPath === '/sites/all/modules/custom/monsterhigh_intl_redirect_js/intl-redir.php') {
@@ -163,10 +188,10 @@ const server = http.createServer(async (req, res) => {
     urlPath = '/index.html';
   }
 
-  const found = await resolveFile(urlPath);
+  const found = await resolveFile(urlPath, era);
   if (!found) {
     await logMissing(urlPath);
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...extraHeaders });
     res.end(`Not found: ${urlPath}`);
     return;
   }
@@ -178,6 +203,7 @@ const server = http.createServer(async (req, res) => {
     'Content-Type': contentType,
     'Access-Control-Allow-Origin': '*',
     'Cache-Control': 'no-cache',
+    ...extraHeaders,
   });
   res.end(data);
 });
