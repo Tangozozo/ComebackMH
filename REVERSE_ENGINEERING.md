@@ -76,6 +76,8 @@ Les fichiers `.swf` Monster High utilisent l'en-tête `CWS` (8 octets d'en-tête
 - [`tools/deep-hunt.mjs`](tools/deep-hunt.mjs) — Chasse exhaustive sur les 18 miroirs internationaux + extraction des pages HTML des 19 mini-jeux officiels.
 - [`tools/fetch-archive-games.mjs`](tools/fetch-archive-games.mjs) — Télécharge et valide les 8 vrais SWF officiels de mini-jeux depuis `archive.org/details/softwarelibrary_flash_monsterhigh`.
 - [`tools/fetch-cda.mjs`](tools/fetch-cda.mjs) — Réécrit `mattel_cda/xml/177/feed.xml` et vérifie les slides/polices CDA sur Wayback.
+- [`tools/hunt-thumbnails.mjs`](tools/hunt-thumbnails.mjs) — Audit multi-dates (2011–2013) des 99 médias `/files/*` et fix `SmartURL`.
+- [`tools/import-flashpoint.mjs`](tools/import-flashpoint.mjs) — Importateur automatique zéro dépendance (`node:sqlite` + `tar.exe`) depuis BlueMaxima's Flashpoint (`Data/flashpoint.sqlite`, `Data/Games/*.zip`, `Legacy/htdocs`) vers `site/`.
 
 ---
 

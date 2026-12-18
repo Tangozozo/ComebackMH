@@ -72,14 +72,13 @@ Cibles exactes : `skulltastic-survival`, `food-fright`, `fear-a-mid` (`qbert`), 
 
 ---
 
-## Phase 3 — Extraction automatisée depuis BlueMaxima's Flashpoint Archive
+## Phase 3 — Extraction automatisée depuis BlueMaxima's Flashpoint Archive *(Outil prêt — en attente d'installation Flashpoint Infinity)*
 **Objectif** : récupérer d'un seul coup tous les vrais SWF officiels de `monsterhigh.com` qui manquent sur Wayback (jeux, activités, pages, et potentiellement bios/Fearbook).
 
-- [ ] Installer **Flashpoint Infinity** sur Windows (gratuit, léger, télécharge les jeux à la demande).
-- [ ] Écrire `tools/import-flashpoint.mjs` qui :
-  1. Lit la base SQLite locale de Flashpoint (`Data/flashpoint.sqlite`) et liste **toutes** les entrées contenant `monsterhigh.com` ou `Monster High` (ID, titre, `launchCommand`, date, plateforme Flash).
-  2. Extrait les fichiers `.zip` / `Legacy/htdocs/www.monsterhigh.com/...` correspondants directement dans `site/` en respectant exactement l'arborescence d'origine (`/assets/en-US/pages/...`, `/files/...`, `/games/...`).
-  3. Valide chaque fichier importé par *magic bytes* et génère un rapport de couverture avant/après.
+- [x] `tools/import-flashpoint.mjs` créé et validé (`--self-test` OK, zéro dépendance via `node:sqlite` + `tar.exe`) :
+  1. Lit la base SQLite locale de Flashpoint (`Data/flashpoint.sqlite`) et liste **toutes** les entrées contenant `monsterhigh.com` ou `Monster High`.
+  2. Extrait les `.zip` téléchargés (`Data/Games/<id>-*.zip`) et `Legacy/htdocs/www.monsterhigh.com/` directement dans `site/` (`/assets/en-US/...`, `/files/...`, `/games-swf/<slug>/` + mise à jour `manifest.json`) avec validation *magic bytes*.
+- [ ] Installer **Flashpoint Infinity** sur Windows (`https://flashpointarchive.org/downloads`, ex. dans `C:\Flashpoint`), lancer les jeux Monster High souhaités une fois pour télécharger leurs ZIP, puis exécuter `node tools/import-flashpoint.mjs --dir "C:\Flashpoint"`.
 - [ ] Tester immédiatement chaque nouvelle page/bio/jeu importé sur `http://localhost:2013/`.
 
 **Critère de fin** : tous les assets `monsterhigh.com` présents dans Flashpoint sont automatiquement importés et actifs dans `site/`.
