@@ -72,11 +72,11 @@ const CODE = `(function () {
     pageOverlay.style.cssText = "position:absolute;inset:0;pointer-events:none;";
     layer.appendChild(pageOverlay);
 
-    // Barre vectorielle ultra-nette des 6 onglets roses (remplace les rubans basse-résolution rognés en bas)
+    // Barre vectorielle ultra-nette des 6 onglets roses (couvre 100 % des anciens rubans jusqu'au bord du livre)
     var tabBar = document.createElement("div");
     tabBar.id = "fb-ribbon-bar";
     tabBar.style.cssText =
-      "position:absolute;left:0;right:0;bottom:0;height:70px;z-index:25;pointer-events:none;";
+      "position:absolute;left:0;right:0;bottom:0;height:78px;z-index:25;pointer-events:none;";
     layer.appendChild(tabBar);
 
     var pages = [];
@@ -253,13 +253,14 @@ const CODE = `(function () {
 
     function updateRibbonTabs() {
       var activeChapter = inMemories ? "my_memories" : (pages[idx] ? pages[idx].chapter : "class_photos");
+      var topFold = "linear-gradient(to bottom, rgba(30,0,15,0.55) 0px, rgba(255,215,240,0.28) 4px, rgba(35,0,20,0.45) 9px, transparent 17px)";
       tabBar.querySelectorAll("button[data-ch]").forEach(function (btn) {
         var isAct = btn.getAttribute("data-ch") === activeChapter;
         btn.style.background = isAct
-          ? "radial-gradient(ellipse at 50% 45%, #fff9c4 0%, #ff85c0 42%, #ec008c 78%, #b8006b 100%)"
-          : "repeating-linear-gradient(135deg, #f21c97 0px, #f21c97 3px, #d90b82 3px, #d90b82 6px)";
-        btn.style.filter = isAct ? "drop-shadow(0 0 6px rgba(255,240,150,0.85))" : "drop-shadow(0 2px 3px rgba(0,0,0,0.8))";
-        btn.style.transform = isAct ? "translateY(-2px)" : "translateY(0)";
+          ? topFold + ", radial-gradient(ellipse at 50% 48%, #fff9c4 0%, #ff85c0 44%, #ec008c 78%, #b8006b 100%)"
+          : topFold + ", repeating-linear-gradient(135deg, #f21c97 0px, #f21c97 3px, #d90b82 3px, #d90b82 6px)";
+        btn.style.filter = isAct ? "drop-shadow(0 0 5px rgba(255,240,150,0.8))" : "drop-shadow(0 2px 3px rgba(0,0,0,0.8))";
+        btn.style.transform = "translateY(0)";
       });
     }
 
@@ -306,14 +307,14 @@ const CODE = `(function () {
       show(chapters.toc !== undefined ? chapters.toc : 0, 0);
     });
 
-    // Les 6 onglets roses vectoriels haute définition en bas du Fearbook
+    // Les 6 onglets roses vectoriels haute définition alignés au pixel sur les 6 rubans du livre
     var tabDefs = [
-      { left: 6.1,  w: 13.4, label: "Table of Contents", html: "TABLE OF<br>CONTENTS", chapter: "toc" },
-      { left: 20.6, w: 13.4, label: "Class Photos",      html: "CLASS<br>PHOTOS",     chapter: "class_photos" },
-      { left: 35.1, w: 13.4, label: "My Memories",       html: "MY MEMORIES",         chapter: "my_memories" },
-      { left: 49.6, w: 13.4, label: "Most Likely",       html: "MOST<br>LIKELY",      chapter: "most_likely" },
-      { left: 64.1, w: 13.4, label: "Sports and Clubs",  html: "SPORTS AND<br>CLUBS", chapter: "sports_and_clubs" },
-      { left: 78.6, w: 13.8, label: "Autographs",        html: "AUTOGRAPHS",          chapter: "autographs" }
+      { left: 6.1,  w: 13.7, label: "Table of Contents", html: "TABLE OF<br>CONTENTS", chapter: "toc" },
+      { left: 20.3, w: 13.8, label: "Class Photos",      html: "CLASS<br>PHOTOS",     chapter: "class_photos" },
+      { left: 34.7, w: 14.0, label: "My Memories",       html: "MY MEMORIES",         chapter: "my_memories" },
+      { left: 49.2, w: 14.0, label: "Most Likely",       html: "MOST<br>LIKELY",      chapter: "most_likely" },
+      { left: 63.6, w: 14.1, label: "Sports and Clubs",  html: "SPORTS AND<br>CLUBS", chapter: "sports_and_clubs" },
+      { left: 78.2, w: 14.3, label: "Autographs",        html: "AUTOGRAPHS",          chapter: "autographs" }
     ];
     tabDefs.forEach(function (t) {
       var btn = document.createElement("button");
@@ -323,13 +324,13 @@ const CODE = `(function () {
       btn.setAttribute("data-ch", t.chapter);
       btn.innerHTML = t.html;
       btn.style.cssText =
-        "position:absolute;left:" + t.left + "%;bottom:0;width:" + t.w + "%;height:61px;pointer-events:auto;cursor:pointer;" +
-        "border:none;padding:9px 4px 14px;color:#ffffff;" +
-        "box-shadow:inset 0 10px 10px -3px rgba(38,0,22,0.82),inset 2px 0 0 rgba(255,165,215,0.3),inset -2px 0 0 rgba(110,0,60,0.45);" +
+        "position:absolute;left:" + t.left + "%;bottom:0;width:" + t.w + "%;height:75px;pointer-events:auto;cursor:pointer;" +
+        "border:none;padding:14px 4px 16px;color:#ffffff;" +
+        "box-shadow:inset 2px 0 0 rgba(255,165,215,0.28),inset -2px 0 0 rgba(100,0,55,0.48);" +
         "font-family:'Franklin Gothic Demi Cond','Arial Narrow',Impact,sans-serif;font-size:14.5px;font-weight:900;line-height:1.05;letter-spacing:0.3px;" +
         "text-align:center;display:flex;align-items:center;justify-content:center;" +
         "text-shadow:-1.5px -1.5px 0 #111,1.5px -1.5px 0 #111,-1.5px 1.5px 0 #111,1.5px 1.5px 0 #111,0 2px 3px #000;" +
-        "clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transition:transform 0.12s ease,filter 0.12s ease;";
+        "clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transition:filter 0.12s ease;";
       btn.addEventListener("mouseenter", function () { btn.style.filter = "brightness(1.15) drop-shadow(0 0 6px #ff74c4)"; });
       btn.addEventListener("mouseleave", function () { updateRibbonTabs(); });
       btn.addEventListener("click", function () {
