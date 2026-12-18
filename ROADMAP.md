@@ -19,8 +19,8 @@
 | Chantier | Phases | Statut actuel | Priorité |
 |---|---|---|---|
 | **A. Fondation, Traçabilité, Coque 2013 & Perf** | Phases 1–4 | **Fait (4/4 — 100 %)** | **P0** |
-| **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 | **Fait (4/4 — 100 %)** | **P0** |
-| **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3)** | Phases 9–11 | Partiel (trous noirs CDA/iCoffin) | **P1** |
+| **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 + 8 bis | **Fait (4/4) · Polish 1:1 (8 bis) planifié** | **P0** |
+| **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3)** | Phases 9–11 | En cours (Phase 9 faite : carrousel CDA 4 slides) | **P1** |
 | **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | Partiel (6/24 testés en live) | **P1** |
 | **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Fearbook 70 %, 5 autres à refondre) | **P1** |
 | **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | À faire | **P2** |
@@ -95,14 +95,22 @@
 - [x] Vérifié en live dans Ruffle (`/bios/abbey` `413 160 o` chargés, `HouseofTerrorRegular` 2× net, alpha intact, bottes 100 % opaques, `Friends:` OK, `0` erreur console/réseau) + `verify-site.mjs` **100 % vert** (`1 066` fichiers, `136` routes, `6` pages Chromium).
 - **Critère de fin :** chaque `mh_<slug>.swf` pèse `< 450 Ko` avec une qualité visuelle identique.
 
+## Phase 8 bis — Polissage 1:1 ultime des 23 bios *(À retravailler)*
+**Objectif :** passer de ~88 % à **98–100 % de fidélité 1:1** par rapport aux captures d'écran officielles 2010–2013 (textes verbatim, 23 Skullettes officielles et détourages déjà faits).
+- [ ] Remplacer les fonds gauches SVG par les vraies textures illustrées d'époque (extraites/upscalées des captures haute résolution 2010–2013 : engrenages 3D Robecca, flocons cristallins Abbey, ruban cyan/cœur Frankie, dentelle + cadre chauve-souris Draculaura, halo doré Hissette, hibiscus/hippocampe Lagoona, flammes Crossfade Holt).
+- [ ] Compléter et ombrer les **23/23 icônes `Favorite Food:`** (manquantes sur 8 bios : Frankie, Deuce, Nefera, Jackson, Jumelles, Skelita, Jinafire, Catrine).
+- [ ] Aligner la structure exacte des bios 2011–2013 (`Parents:`, `Pet Peeve:`, ligne `CFFs:` / `BFF's:` au-dessus de `Favorite Subject:`) et les bords organiques du cahier à spirales.
+- **Critère de fin :** comparaison côte à côte indiscernable avec les captures 2010–2013, 23/23 SWF toujours `< 450 Ko`.
+
 ---
 
 # CHANTIER C — Accueil `/home` 100 % Rempli & Vivant
 
-## Phase 9 — Carrousel central CDA (`cda_si.swf` + 4 slides)
+## Phase 9 — Carrousel central CDA (`cda_si.swf` + 4 slides) *(Fait)*
 **Objectif :** éliminer définitivement la grande zone noire au centre de `/home`.
-- [ ] Inspecter les 4 slides référencés dans `/mattel_cda/xml/177/feed.xml` (avril 2013) et leurs dimensions exactes dans `cda_si.swf`.
-- [ ] Produire les 4 vrais SWF de slides d'époque (Scaris / Freaky Fab 13 / Cupid / Webisodes) à partir des visuels officiels 2013 archivés, branchés sur les vraies routes locales (`/games`, `/bios`, `/videos`).
+- [x] Inspecté les 4 slides officiels d'avril 2013 dans `/mattel_cda/xml/177/feed.xml` (sauvegardé en `.orig`) et les dimensions exactes de `cda_si.swf` (`974×340`, Flash 10).
+- [x] Créé `tools/build-cda-slides.mjs` qui génère les 4 slides HD (`cda_slide_1..4.jpg` + `cda_cupid.swf`, `cda_mh-magazine_issue_02.swf`, `cda_pro-social.swf`, `cda_books2013_974x340.swf` AS3) + 4 vignettes `96×54` (`cda_thumb_1..4.jpg`), branchés sur `/bios/cupid`, `/fearbook`, `/lounge`, `/academics`.
+- [x] Monté le carrousel 2013 piloté par `feed.xml` dans `site/js/mh-interactive.js` (contournant le bug `fl.transitions.Tween` de `cda_si.swf` sous Ruffle `0.8.0`) : rotation auto 6 s, 4 vignettes cliquables avec bordure rose `#e40a77`, 0 chevauchement avec `site_nav.swf` / `School Spirit Meter` / couloir, vérifié en live dans le navigateur (`0` erreur console, `0` 404 CDA) + ajouté à `verify-site.mjs`.
 - **Critère de fin :** le carrousel central de `/home` tourne automatiquement avec ses 4 slides cliquables, 0 zone noire, 0 404.
 
 ## Phase 10 — iCoffin complet (avatars + réponses)
