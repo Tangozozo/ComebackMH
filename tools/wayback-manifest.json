@@ -1,0 +1,199 @@
+{
+  "generatedAt": "2026-12-18T15:55:01.077Z",
+  "targetEra": "2013 (Avril-Juin 2013, www.monsterhigh.com en-US)",
+  "waybackAssets": [
+    {
+      "localPath": "site/raw-us-home.html",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130601072526",
+      "waybackUrl": "https://web.archive.org/web/20130601072526id_/http://www.monsterhigh.com/",
+      "originalUrl": "http://www.monsterhigh.com/",
+      "mime": null,
+      "bytes": 65170
+    },
+    {
+      "localPath": "site/sites/all/themes/monsterhigh/css/layout.css",
+      "sourceType": "wayback_2013_unresolved",
+      "timestamp": null,
+      "waybackUrl": null,
+      "originalUrl": "http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/layout.css",
+      "mime": null,
+      "bytes": 2226
+    },
+    {
+      "localPath": "site/sites/all/themes/monsterhigh/favicon.ico",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130121112617",
+      "waybackUrl": "https://web.archive.org/web/20130121112617id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/favicon.ico",
+      "originalUrl": "http://www.monsterhigh.com/sites/all/themes/monsterhigh/favicon.ico",
+      "mime": "text/plain",
+      "bytes": 1150
+    },
+    {
+      "localPath": "site/assets/en-US/global/swf/shell.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130120112622",
+      "waybackUrl": "https://web.archive.org/web/20130120112622id_/http://www.monsterhigh.com/assets/en-US/global/swf/shell.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/global/swf/shell.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 30248
+    },
+    {
+      "localPath": "site/assets/en-US/global/swf/loader_anim.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130129233939",
+      "waybackUrl": "https://web.archive.org/web/20130129233939id_/http://www.monsterhigh.com/assets/en-US/global/swf/loader_anim.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/global/swf/loader_anim.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 66808
+    },
+    {
+      "localPath": "site/assets/en-US/global/swf/site_nav.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130129233945",
+      "waybackUrl": "https://web.archive.org/web/20130129233945id_/http://www.monsterhigh.com/assets/en-US/global/swf/site_nav.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/global/swf/site_nav.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 332315
+    },
+    {
+      "localPath": "site/assets/en-US/global/swf/shared_assets.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130129233944",
+      "waybackUrl": "https://web.archive.org/web/20130129233944id_/http://www.monsterhigh.com/assets/en-US/global/swf/shared_assets.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/global/swf/shared_assets.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 413383
+    },
+    {
+      "localPath": "site/assets/en-US/global/swf/sound_bank.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130129233943",
+      "waybackUrl": "https://web.archive.org/web/20130129233943id_/http://www.monsterhigh.com/assets/en-US/global/swf/sound_bank.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/global/swf/sound_bank.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 163792
+    },
+    {
+      "localPath": "site/assets/en-US/global/swf/character_animations.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130129233946",
+      "waybackUrl": "https://web.archive.org/web/20130129233946id_/http://www.monsterhigh.com/assets/en-US/global/swf/character_animations.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/global/swf/character_animations.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 908988
+    },
+    {
+      "localPath": "site/assets/en-US/global/swf/cda_si.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130129233951",
+      "waybackUrl": "https://web.archive.org/web/20130129233951id_/http://www.monsterhigh.com/assets/en-US/global/swf/cda_si.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/global/swf/cda_si.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 157839
+    },
+    {
+      "localPath": "site/assets/en-US/global/xml/global_config.xml.orig",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130129233939",
+      "waybackUrl": "https://web.archive.org/web/20130129233939id_/http://www.monsterhigh.com/assets/en-US/global/xml/global_config.xml",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/global/xml/global_config.xml",
+      "mime": "text/xml",
+      "bytes": 19334
+    },
+    {
+      "localPath": "site/assets/en-US/global/xml/global_text.xml",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130129233940",
+      "waybackUrl": "https://web.archive.org/web/20130129233940id_/http://www.monsterhigh.com/assets/en-US/global/xml/global_text.xml",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/global/xml/global_text.xml",
+      "mime": "text/xml",
+      "bytes": 12575
+    },
+    {
+      "localPath": "site/assets/en-US/global/xml/global_tracking.xml",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130129233940",
+      "waybackUrl": "https://web.archive.org/web/20130129233940id_/http://www.monsterhigh.com/assets/en-US/global/xml/global_tracking.xml",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/global/xml/global_tracking.xml",
+      "mime": "text/xml",
+      "bytes": 24905
+    },
+    {
+      "localPath": "site/assets/en-US/pages/home/home_content.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130129233950",
+      "waybackUrl": "https://web.archive.org/web/20130129233950id_/http://www.monsterhigh.com/assets/en-US/pages/home/home_content.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/pages/home/home_content.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 576316
+    },
+    {
+      "localPath": "site/assets/en-US/pages/bios/bios_content.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130331103135",
+      "waybackUrl": "https://web.archive.org/web/20130331103135id_/http://www.monsterhigh.com/assets/en-US/pages/bios/bios_content.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/pages/bios/bios_content.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 433810
+    },
+    {
+      "localPath": "site/assets/en-US/pages/bios/data.xml",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130331103157",
+      "waybackUrl": "https://web.archive.org/web/20130331103157id_/http://www.monsterhigh.com/assets/en-US/pages/bios/data.xml",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/pages/bios/data.xml",
+      "mime": "text/xml",
+      "bytes": 210
+    },
+    {
+      "localPath": "site/assets/en-US/pages/bios_clawdeen/mh_clawdeen.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130520042704",
+      "waybackUrl": "https://web.archive.org/web/20130520042704id_/http://www.monsterhigh.com/assets/en-US/pages/bios_clawdeen/mh_clawdeen.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/pages/bios_clawdeen/mh_clawdeen.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 284507
+    },
+    {
+      "localPath": "site/assets/en-US/pages/games/games_content.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130516230405",
+      "waybackUrl": "https://web.archive.org/web/20130516230405id_/http://www.monsterhigh.com/assets/en-US/pages/games/games_content.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/pages/games/games_content.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 292955
+    }
+  ],
+  "secondarySources": [
+    {
+      "localPath": "site/assets/en-US/pages/bios_<slug>/mh_<slug>.swf (23 fiches hors clawdeen)",
+      "sourceType": "source secondaire",
+      "origin": "Monster High Wiki API (Profile_art_-_* HD) + monsterhigharchive.neocities.org/image/frankiep.png + template mh_clawdeen.swf",
+      "generator": "tools/build-all-bios.mjs"
+    },
+    {
+      "localPath": "site/assets/fearbook-pages/*.jpg (40 doubles-pages)",
+      "sourceType": "source secondaire",
+      "origin": "Monster High Wiki API (File:Digital_fearbook_-_*.jpg ?format=original, 975x640 -> upscale 2x 1950x1280)",
+      "generator": "tools/fetch-fearbook.mjs + tools/upscale-fearbook.py"
+    },
+    {
+      "localPath": "site/assets/section-art/*.jpg (captures sections menu)",
+      "sourceType": "source secondaire",
+      "origin": "Monster High Wiki API (File:Website_-_*.jpg)",
+      "generator": "tools/build-section-swfs.mjs"
+    },
+    {
+      "localPath": "site/games-swf/* (24 dossiers de mini-jeux officiels)",
+      "sourceType": "source secondaire",
+      "origin": "Internet Archive (softwarelibrary_flash_monsterhigh) + BlueMaxima Flashpoint (C:\\Flashpoint\\Data\\flashpoint.sqlite)",
+      "generator": "tools/fetch-archive-games.mjs + tools/import-flashpoint.mjs"
+    },
+    {
+      "localPath": "site/ruffle/*",
+      "sourceType": "source secondaire",
+      "origin": "Ruffle WebAssembly 0.8.0 (émulateur Flash open-source vendored en local)"
+    }
+  ]
+}

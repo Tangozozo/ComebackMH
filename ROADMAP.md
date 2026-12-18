@@ -30,11 +30,11 @@
 
 # CHANTIER A — Fondation, Traçabilité, Coque 2013 & Performance Universelle
 
-## Phase 1 — Registre horodaté, Sauvegarde & Nettoyage du repo
+## Phase 1 — Registre horodaté, Sauvegarde & Nettoyage du repo *(Fait)*
 **Objectif :** assainir les 25 scripts accumulés dans `tools/` et garantir une traçabilité 100 % reproductible.
-- [ ] Créer `tools/wayback-manifest.json` recensant chaque fichier archivé avec son URL Wayback complète et son horodatage 14 chiffres (ou la mention explicite `source secondaire`).
-- [ ] Restaurer et archiver une copie intacte `site/assets/en-US/global/xml/global_config.xml.orig` avant nos patches locaux.
-- [ ] Regrouper / archiver les anciens scripts redondants de `tools/` (`deep-hunt`, `hunt-*`, `fetch-phase2`, etc.) pour ne garder qu'un jeu clair de scripts maintenus.
+- [x] Créer `tools/wayback-manifest.json` recensant chaque fichier archivé avec son URL Wayback complète et son horodatage 14 chiffres (`17/18` résolus sur CDX + mention explicite `source secondaire` sur les autres).
+- [x] Restaurer et archiver une copie intacte `site/assets/en-US/global/xml/global_config.xml.orig` (`19 334 o`, XML valide d'origine 2013) avant nos patches locaux.
+- [x] Regrouper / archiver les 13 anciens scripts redondants de `tools/` dans `tools/archive/` pour ne garder que 12 scripts maintenus à la racine.
 - **Critère de fin :** chaque fichier actif du projet a une source tracée, `global_config.xml.orig` est intact, `tools/` est propre et documenté.
 
 ## Phase 2 — Coque HTML / CSS 2013 au pixel près
