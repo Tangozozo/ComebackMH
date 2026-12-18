@@ -60,18 +60,22 @@ Les fichiers `.swf` Monster High utilisent l'en-tête `CWS` (8 octets d'en-tête
 | 5 | **Écran noir sur `/bios`** malgré `bios_content.swf` en `200 OK` | `bios_content.swf` charge `/assets/en-US/pages/bios/data.xml` en dur au démarrage. | Récupération de `data.xml` (210 o) → affichage complet du Class Roster avec 0 404. |
 | 6 | **Collision NTFS `/game/xml` vs `/game/xml/featured`** | Sur Windows, impossible d'avoir un fichier `site/game/xml` et un dossier `site/game/xml/`. | Stockage des endpoints sans extension en `*.xml` (`site/game/xml.xml` + `site/game/xml/featured.xml`) et résolution transparente dans `server.mjs`. |
 | 7 | **Erreurs CORS sur les images iCoffin / promos** | Les XML d'origine contenaient des URLs absolues `http://www.monsterhigh.com/files/...`. | Réécriture automatique vers `/files/...` lors de l'aspiration + vendoring local de Ruffle (`0` requête externe). |
-| 8 | **23 fiches bios (`mh_*.swf`) et plusieurs pages (`fearbook`, `lounge`, `arts`) absentes de Wayback** | Les crawlers Wayback de 2010–2014 n'ont jamais suivi tous les chargements dynamiques AS3 ; même les captures 2014–2015 de `mh_frankie.swf` / `mh_draculaura.swf` sont des redirections HTML. | Traque multi-miroirs internationaux (`tools/deep-hunt.mjs`) + piste **BlueMaxima's Flashpoint Archive** pour les vrais SWF officiels non présents sur Wayback. |
-| 9 | **Mauvaise piste : reconstruction HTML5 des bios** | Tentative initiale de compenser les 23 SWF absents par un gabarit HTML5 recréé — rejetée par exigence d'authenticité 100 % d'époque. | Suppression complète des pages recréées ; retour strict au 100 % fichiers d'origine. |
+| 8 | **23 fiches bios (`mh_*.swf`) et plusieurs pages (`fearbook`, `lounge`, `arts`) absentes de Wayback** | Audit complet US + UK + FR + **18 miroirs internationaux** (`de`, `es`, `it`, `mx`, `br`, `nl`, `pl`, `ru`, `se`, `dk`, `no`, `fi`, `cz`, `hu`, `pt`, `gr`, `au`, `ca`) et timestamps 2011–2013 : `0` nouveau SWF valide. | Pistes **BlueMaxima's Flashpoint Archive** (base locale `flashpoint.sqlite`) et communautés **Lost Media**. |
+| 9 | **Mauvaise piste : reconstruction HTML5 des bios** | Tentative initiale de compenser les 23 SWF absents par un gabarit HTML5 recréé — rejetée par exigence d'authenticité 100 % d'époque. | Suppression complète des pages recréées ; retour strict au 100 % fichiers d'origine + contour pur `#000000` de 2013 (suppression du contour moderne AI-slop). |
+| 10 | **Case noire centrale (`cda_si.swf`) sur `/home`** | `feed.xml` (avril 2013, 14,6 Ko) a été retrouvé sur Wayback, mais : (a) `SmartURL` dans `cda_si.swf` exige des URLs absolues (`http://localhost:2013/files/...`, sinon `/files/...` devient `http://files/...` → `ERR_NAME_NOT_RESOLVED`) ; (b) ses 4 sous-SWF de slides (`cda_cupid.swf`, `cda_books2013_974x340.swf`, etc.) sont absents de Wayback. | Correction `SmartURL` prévue + chasse multi-dates (2011–2012) pour trouver un `feed.xml` dont les slides SWF/JPG sont archivées. |
+| 11 | **Mini-jeux officiels absents de Wayback** | Les 19 pages `/games/<slug>` sur Wayback ne donnaient aucun SWF de jeu valide. | Découverte de la collection Internet Archive **`softwarelibrary_flash_monsterhigh`** (619 items) → **8 vrais SWF officiels** téléchargés (`28,7 Mo`, `photoshoot.swf` vérifié jouable dans Ruffle, 0 erreur). |
 
 ---
 
 ## 4. Outils développés dans `tools/`
 
-- [`server.mjs`](server.mjs) — Serveur HTTP local zéro dépendance (port `2013`), routage Flash, fallback FR → US, mocks des endpoints POST morts (`/user/update/resource`, `/scream_deck/reply`), journal `missing.log`.
-- [`tools/build-index.mjs`](tools/build-index.mjs) — Génère `site/index.html` avec Ruffle WASM local et résolution automatique de `pageId` / `pagebasepath`.
+- [`server.mjs`](server.mjs) — Serveur HTTP local zéro dépendance (port `2013`), routage Flash (`/home`, `/bios`, `/bios/<slug>`, `/games`, `/games/<slug>`, `/catacombs/`), fallback FR → US, mocks des endpoints POST morts (`/user/update/resource`, `/scream_deck/reply`), journal `missing.log`.
+- [`tools/build-index.mjs`](tools/build-index.mjs) — Génère `site/index.html` et `site/play-game.html` dans le vrai habillage sobre `#000000` 2013 avec Ruffle WASM local et résolution automatique de `pageId` / `pagebasepath`.
 - [`tools/fetch-home-flash.mjs`](tools/fetch-home-flash.mjs) — Aspirateur séquentiel poli pour le noyau Flash + Home 2013.
 - [`tools/hunt-multisource.mjs`](tools/hunt-multisource.mjs) — Scanner parallèle via `archive.org/wayback/available` avec validation *magic bytes*.
-- [`tools/deep-hunt.mjs`](tools/deep-hunt.mjs) — Chasse exhaustive sur les 18 miroirs internationaux + extraction des vrais SWF des 20+ mini-jeux officiels depuis `game/xml.xml`.
+- [`tools/deep-hunt.mjs`](tools/deep-hunt.mjs) — Chasse exhaustive sur les 18 miroirs internationaux + extraction des pages HTML des 19 mini-jeux officiels.
+- [`tools/fetch-archive-games.mjs`](tools/fetch-archive-games.mjs) — Télécharge et valide les 8 vrais SWF officiels de mini-jeux depuis `archive.org/details/softwarelibrary_flash_monsterhigh`.
+- [`tools/fetch-cda.mjs`](tools/fetch-cda.mjs) — Réécrit `mattel_cda/xml/177/feed.xml` et vérifie les slides/polices CDA sur Wayback.
 
 ---
 
@@ -80,8 +84,8 @@ Les fichiers `.swf` Monster High utilisent l'en-tête `CWS` (8 octets d'en-tête
 | Page / Module | Statut | Fichiers d'origine validés |
 |---|---|---|
 | **Moteur global** | Opérationnel (0 erreur) | `shell.swf`, `loader_anim.swf`, `site_nav.swf`, `shared_assets.swf`, `sound_bank.swf`, `character_animations.swf`, `cda_si.swf`, `global_config.xml`, `global_text.xml`, `global_tracking.xml`, `/user/xml/0` |
-| **`/home` (Accueil 2013)** | Opérationnel (0 erreur) | `home_intro.swf` (694 Ko), `home_content.swf` (576 Ko), `/scream_deck/xml`, `/promo/xml`, `/prize/xml`, `/spirit-meter/xml`, `video_schedule.xml`, `icoffin_replies.xml` |
+| **`/home` (Accueil 2013)** | Opérationnel (0 erreur) | `home_intro.swf` (694 Ko), `home_content.swf` (576 Ko), `/scream_deck/xml`, `/promo/xml`, `/prize/xml`, `/spirit-meter/xml`, `video_schedule.xml`, `icoffin_replies.xml`, `/mattel_cda/xml/177/feed.xml` (slides SWF manquantes) |
 | **`/bios` (Class Roster)** | Opérationnel (0 404) | `bios_content.swf` (434 Ko), `bios/data.xml` |
-| **`/bios/clawdeen`** | Opérationnel (0 erreur) | `bios_clawdeen/mh_clawdeen.swf` (285 Ko) |
-| **`/games` (Jeux)** | Opérationnel (0 erreur) | `games_content.swf` (293 Ko), `/game/xml`, `/game/xml/featured`, `featured_game.xml` |
-| **Autres bios / pages / mini-jeux** | En cours de traque | `tools/deep-hunt.mjs` (18 miroirs internationaux + pages jeux) + Flashpoint Archive |
+| **`/bios/clawdeen`** | Opérationnel (0 erreur) | `bios_clawdeen/mh_clawdeen.swf` (285 Ko) — *23 autres bios en Lost Media / Flashpoint* |
+| **`/games` + 8 mini-jeux** | Opérationnel (`photoshoot` vérifié) | `games_content.swf` (293 Ko), `/game/xml`, `/game/xml/featured`, `featured_game.xml` + 8 vrais SWF (`photoshoot`, `monster-freakout`, `casketball-queen`, `ghoul-juice`, `drivers-dread`, `catacombs`, `sweet-1600`, `scavenger-hunt`) |
+| **Autres pages menu** | Absentes de Wayback | Pistes **Flashpoint Archive** (`flashpoint.sqlite`) et communautés **Lost Media** |
