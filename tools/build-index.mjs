@@ -55,6 +55,7 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
       warnOnUnsupportedContent: false,
       letterbox: "off",
       quality: "high",
+      maxExecutionDuration: 15,
       allowScriptAccess: true,
       logLevel: "error"
     };

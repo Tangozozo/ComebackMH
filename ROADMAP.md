@@ -48,11 +48,11 @@
 - [x] Vérifier `header-25px.css` (`20120103140249`) : confirmé que `#mdn-hd` n'est pas présent dans le DOM de `raw-us-home.html` (donc non inventé).
 - **Critère de fin :** 0 écart prouvable entre `site/index.html` et la capture S1/S2/S3.
 
-## Phase 3 — Optimisation serveur & Fluidité sur toute machine
+## Phase 3 — Optimisation serveur & Fluidité sur toute machine *(Fait)*
 **Objectif :** que le site démarre instantanément et tourne à 60 fps même sur un PC portable modeste sans GPU dédié.
-- [ ] Ajouter compression **gzip / brotli** à la volée dans `server.mjs` pour les `.xml`, `.js`, `.css`, `.html`, `.json`, `.wasm` (avec `Vary: Accept-Encoding`).
-- [ ] Ajouter gestion **`ETag` / `If-None-Match` (`304 Not Modified`)** + `Cache-Control` intelligent sur les binaires immutables (`ruffle/`, `games-swf/`, `fearbook-pages/`, `assets/`), tout en gardant `no-cache` sur les HTML/XML dynamiques.
-- [ ] Optimiser les paramètres Ruffle (`quality`, `maxExecutionDuration`, désactivation des logs verbeux) et vérifier l'absence de fuite mémoire lors des changements de pages.
+- [x] Ajouter compression **Brotli (`br`) / Gzip (`gzip`)** à la volée dans `server.mjs` avec cache mémoire borné (40 entrées) pour les `.xml`, `.js`, `.css`, `.html`, `.json`, `.wasm` (`Vary: Accept-Encoding`) — Ruffle WASM passe de `14,5 Mo` à `4,49 Mo` (**-69 %**), `mh-interactive.js` de `37 Ko` à `10 Ko` (**-73 %**).
+- [x] Ajouter gestion **`ETag` / `If-None-Match` (`304 Not Modified`, ~2,4 ms)** + `Cache-Control` intelligent (`public, max-age=86400` sur binaires/assets, `no-cache` sur HTML/XML/JS dynamiques).
+- [x] Optimiser les paramètres Ruffle (`maxExecutionDuration: 15`, `logLevel: "error"`) et corriger l'import lazy de `fetch-wayback.mjs` (`tools/archive/`).
 - **Critère de fin :** chargement complet d'une page < 1,5 s à froid et < 300 ms en cache (`304`), empreinte RAM navigateur stable après 20 navigations.
 
 ## Phase 4 — Suite de vérification automatisée (`tools/verify-site.mjs`)

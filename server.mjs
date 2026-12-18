@@ -3,8 +3,13 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import zlib from 'node:zlib';
+import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { fetchFromWayback } from './tools/fetch-wayback.mjs';
+
+const brotliCompress = promisify(zlib.brotliCompress);
+const gzipCompress = promisify(zlib.gzip);
+let fetchFromWaybackFn = null;
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = path.join(ROOT, 'site');
@@ -58,7 +63,31 @@ async function logMissing(urlPath) {
   await fs.appendFile(MISSING_LOG, `${urlPath}\n`).catch(() => {});
 }
 
-const VALID_ERAS = new Set(['2011', '2012', '2013', '2014']);
+const COMPRESSIBLE_EXT = new Set(['.html', '.htm', '.css', '.js', '.json', '.xml', '.svg', '.wasm', '.txt']);
+// Cache mémoire borné (max 40 entrées) pour les réponses compressées chaudes (ex: ruffle/*.wasm, CSS, JS)
+const compressedCache = new Map();
+const MAX_COMPRESSED_CACHE = 40;
+
+function cacheSet(key, buf) {
+  if (compressedCache.size >= MAX_COMPRESSED_CACHE) {
+    compressedCache.delete(compressedCache.keys().next().value);
+  }
+  compressedCache.set(key, buf);
+}
+
+function isLongCachePath(urlPath, ext) {
+  if (ext === '.html' || ext === '.htm' || ext === '.xml' || ext === '.json' || urlPath.endsWith('/mh-interactive.js')) {
+    return false;
+  }
+  return (
+    urlPath.startsWith('/ruffle/') ||
+    urlPath.startsWith('/games-swf/') ||
+    urlPath.startsWith('/assets/') ||
+    urlPath.startsWith('/sites/all/themes/')
+  );
+}
+
+const VALID_ERAS = new Set(['2010', '2011', '2012', '2013', '2014', '2015']);
 
 function parseEra(req, parsedUrl) {
   const qEra = parsedUrl.searchParams.get('era');
@@ -131,8 +160,11 @@ async function resolveFile(urlPath, era = '2013') {
   }
 
   if (AUTOFETCH && !knownMissing.has(urlPath)) {
+    if (!fetchFromWaybackFn) {
+      ({ fetchFromWayback: fetchFromWaybackFn } = await import('./tools/archive/fetch-wayback.mjs'));
+    }
     for (const cand of candidates) {
-      const r = await fetchFromWayback(cand);
+      const r = await fetchFromWaybackFn(cand);
       if (r?.status === 'downloaded' || r?.status === 'cached') {
         console.log(`[AUTOFETCH OK] ${urlPath} -> ${cand}`);
         return { full: r.dest, servedPath: cand };
@@ -198,14 +230,58 @@ const server = http.createServer(async (req, res) => {
 
   const ext = path.extname(found.full).toLowerCase();
   const contentType = MIME[ext] || (urlPath.endsWith('/xml') || urlPath.includes('/xml/') ? 'application/xml; charset=utf-8' : 'application/octet-stream');
-  const data = await fs.readFile(found.full);
-  res.writeHead(200, {
+  const st = await fs.stat(found.full);
+  const etag = `W/"${st.size.toString(16)}-${Math.trunc(st.mtimeMs).toString(16)}"`;
+  const cacheControl = isLongCachePath(urlPath, ext) ? 'public, max-age=86400' : 'no-cache';
+
+  if (req.headers['if-none-match'] === etag) {
+    res.writeHead(304, {
+      'ETag': etag,
+      'Cache-Control': cacheControl,
+      'Access-Control-Allow-Origin': '*',
+      ...extraHeaders,
+    });
+    res.end();
+    return;
+  }
+
+  const acceptEnc = String(req.headers['accept-encoding'] || '');
+  const canCompress = st.size >= 1024 && (COMPRESSIBLE_EXT.has(ext) || contentType.startsWith('application/xml'));
+  let enc = null;
+  if (canCompress) {
+    if (acceptEnc.includes('br')) enc = 'br';
+    else if (acceptEnc.includes('gzip')) enc = 'gzip';
+  }
+
+  let body;
+  if (enc) {
+    const cacheKey = `${etag}:${enc}`;
+    body = compressedCache.get(cacheKey);
+    if (!body) {
+      const raw = await fs.readFile(found.full);
+      body = enc === 'br'
+        ? await brotliCompress(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } })
+        : await gzipCompress(raw, { level: 6 });
+      cacheSet(cacheKey, body);
+    }
+  } else {
+    body = await fs.readFile(found.full);
+  }
+
+  const headers = {
     'Content-Type': contentType,
+    'Content-Length': body.length,
+    'ETag': etag,
+    'Cache-Control': cacheControl,
     'Access-Control-Allow-Origin': '*',
-    'Cache-Control': 'no-cache',
     ...extraHeaders,
-  });
-  res.end(data);
+  };
+  if (enc) {
+    headers['Content-Encoding'] = enc;
+    headers['Vary'] = 'Accept-Encoding';
+  }
+  res.writeHead(200, headers);
+  res.end(req.method === 'HEAD' ? undefined : body);
 });
 
 server.listen(PORT, '127.0.0.1', () => {
