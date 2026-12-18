@@ -14,12 +14,12 @@ Objectif : recréer une version **100 % autonome, hors-ligne et fidèle** du sit
 
 ---
 
-## Phase 1 — Les 24 fiches bios individuelles des goules *(Terminé)*
-Rendre chaque portrait cliquable dans `/bios` (Class Roster) avec sa fiche d'époque :
+## Phase 1 — Les 24 fiches bios individuelles des goules *(Partiellement terminée — 1/24 SWF)*
+Rendre chaque portrait cliquable dans `/bios` (Class Roster) avec sa **vraie fiche Flash SWF d'origine** (aucune page HTML recréée) :
 - [x] Décompiler `bios_content.swf` + `/bios/frankie` (2013-01-28) et brancher le routage exact `/bios/<nom>` → `bios_<nom>/mh_<nom>.swf` dans `server.mjs` et `site/index.html`.
 - [x] **Clawdeen Wolf** (`bios_clawdeen/mh_clawdeen.swf`, 285 Ko) : vrai SWF récupéré, validé et testé dans Ruffle (`http://localhost:2013/bios/clawdeen`, 0 erreur).
-- [x] Audit Wayback multi-sources (`www`/`uk`/`fr`, 98 fichiers via `archive.org/wayback/available`) : confirmé que les **23 autres `mh_*.swf`** ne sont plus archivés en SWF valides sur Wayback (absents ou redirections HTML post-refonte 2014).
-- [x] **Reconstruction fidèle "carnet à spirales 2013"** (`site/bio-viewer.html` + `site/data/bios-g1.json`) pour les 23 autres goules avec switch `FR / EN`, BFFs cliquables et motifs d'époque, vérifié sur `/bios/frankie` et `/bios/draculaura` (0 erreur console).
+- [x] Audit Wayback exhaustif (US + UK + FR + 18 miroirs internationaux + timestamps 2011–2013) : confirmé que les **23 autres `mh_*.swf`** sont absents de la Wayback Machine.
+- [ ] **Lost Media / Flashpoint** : traquer les 23 vrais SWF manquants dans **BlueMaxima's Flashpoint** (base locale) et les communautés Lost Media (Lost Media Wiki, r/MonsterHigh, serveurs Discord Flash).
 
 ---
 
