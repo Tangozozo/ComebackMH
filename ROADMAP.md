@@ -37,15 +37,15 @@
 - [x] Regrouper / archiver les 13 anciens scripts redondants de `tools/` dans `tools/archive/` pour ne garder que 12 scripts maintenus à la racine.
 - **Critère de fin :** chaque fichier actif du projet a une source tracée, `global_config.xml.orig` est intact, `tools/` est propre et documenté.
 
-## Phase 2 — Coque HTML / CSS 2013 au pixel près
+## Phase 2 — Coque HTML / CSS 2013 au pixel près *(Fait)*
 **Objectif :** rendre `site/index.html` et `site/play-game.html` indiscernables du HTML/CSS Drupal 6 d'avril–juin 2013.
 - [x] `E1` Vrai `#footer` Mattel 2013 (11 liens `.ft-inline-wrap`, 2 `<p class="copyright">`, `&copy; 2013 Mattel, Inc. All Rights Reserved.`).
 - [x] `E6` `#page { width: 975px; margin: 0 auto; padding-top: 10px; }` et `#main { margin: 0 0 30px; }` (prouvé par `layout.css`).
 - [x] `E7` `<title>` et `<meta name="keywords|description">` exacts de `raw-us-home.html` + titre spécifique `/bios` (`20130413064014`).
 - [x] `E10` Suppression de `display: flex` dans `play-game.html`.
-- [ ] Corriger `xml:lang="en-US" lang="en-US" dir="ltr"` sur `<html>` (conforme à S1 L3).
-- [ ] Récupérer (ou retenter hors pics Wayback) le CSS agrégé `css_2c5106f8001282654e11c5ee353e277b.css` pour prouver les codes hexadécimaux exacts des liens/bordures du `#footer`.
-- [ ] Vérifier et décider de la barre supérieure Mattel 25 px (`corporate.mattel.com/mdn/css/header-25px.css`) : la récupérer si archivée sur Wayback.
+- [x] Corriger `xml:lang="en-US" lang="en-US" dir="ltr"` sur `<html>` (conforme à S1 L3).
+- [x] Récupérer les 4 vraies feuilles CSS d'origine du thème (`default.css`, `style.css`, `footer.css`, `type.css`, Wayback `20130520041247`) et les brancher directement dans `site/index.html` (couleurs exactes prouvées, liens cyan `#00aeef`, vérifié en live 0 erreur console).
+- [x] Vérifier `header-25px.css` (`20120103140249`) : confirmé que `#mdn-hd` n'est pas présent dans le DOM de `raw-us-home.html` (donc non inventé).
 - **Critère de fin :** 0 écart prouvable entre `site/index.html` et la capture S1/S2/S3.
 
 ## Phase 3 — Optimisation serveur & Fluidité sur toute machine

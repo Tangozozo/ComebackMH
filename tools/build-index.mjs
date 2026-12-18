@@ -9,29 +9,21 @@ const SITE_DIR = path.join(ROOT, 'site');
 
 const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US" dir="ltr">
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta name="keywords" content="monster high, school, videos, monster games, ghost, activities, kids, girls, dolls" />
   <meta name="description" content="Explore the world of Monster High, where scary cool ghouls and guys hang out. Watch our creeperific Monster High videos for kids and play fun monster games featuring your favorite student bodies!" />
   <title>Monster High - Play Games, Watch Videos for Kids | Monster High</title>
   <link rel="shortcut icon" href="/sites/all/themes/monsterhigh/favicon.ico" type="image/x-icon" />
+  <link type="text/css" rel="stylesheet" media="all" href="/sites/all/themes/monsterhigh/css/default.css" />
+  <link type="text/css" rel="stylesheet" media="all" href="/sites/all/themes/monsterhigh/css/layout.css" />
+  <link type="text/css" rel="stylesheet" media="all" href="/sites/all/themes/monsterhigh/css/style.css" />
+  <link type="text/css" rel="stylesheet" media="all" href="/sites/all/themes/monsterhigh/css/footer.css" />
   <style type="text/css">
     html, body {
-      margin: 0;
-      padding: 0;
       background-color: #000000;
-      color: #666666;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 11px;
-    }
-    #page {
-      width: 975px;
-      margin: 0 auto;
-      padding-top: 10px;
-    }
-    #main {
-      margin: 0 0 30px;
+      color: #cccccc;
     }
     #flash_content {
       width: 974px;
@@ -39,44 +31,19 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
       margin: 0 auto;
       background-color: #000000;
     }
-    #footer {
-      float: none;
-      clear: both;
-      width: 975px;
-      margin: 10px auto 24px;
-      padding-top: 8px;
-      border-top: 1px solid #1a1a1a;
-      text-align: center;
-      color: #666666;
-      font-size: 10px;
-      line-height: 1.7;
-    }
-    #footer ul.ft-inline-wrap {
-      list-style: none;
-      margin: 0 0 6px 0;
-      padding: 0;
-    }
-    #footer ul.ft-inline-wrap li {
-      display: inline;
-      color: #444444;
-    }
-    #footer a {
-      color: #888888;
-      text-decoration: none;
-      margin: 0 5px;
-    }
-    #footer a:hover {
-      color: #ffffff;
-      text-decoration: underline;
-    }
     #footer p.copyright {
-      margin: 3px 0;
-      color: #666666;
+      font-size: 10px;
+      color: #888888;
+      margin: 4px 0;
     }
     #era-bar {
       margin-top: 8px;
       color: #444444;
       font-size: 9px;
+    }
+    #era-bar a {
+      color: #666666;
+      margin: 0 4px;
     }
   </style>
   <script type="text/javascript">
