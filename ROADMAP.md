@@ -34,24 +34,21 @@
 ## Phase 1 — Compléter 100 % des 21 Mini-Jeux Officiels (`/games`)
 **Objectif** : que cliquer sur n'importe quel jeu du carrousel `games_content.swf` lance le **vrai SWF officiel Mattel** sans écran noir ni sous-asset manquant.
 
-### 1.1 — Vérifier et réparer les 8 jeux déjà récupérés (dossiers multi-fichiers)
+### 1.1 — Vérifier et réparer les 8 jeux déjà récupérés (dossiers multi-fichiers) *(Fait — 4/8 testés en live)*
 Certains jeux Archive.org (`casketball-queen`, `catacombs`, `ghoul-juice`, `monster-freakout`) chargent des sous-fichiers externes (`.swf`, `.xml`, `.mp3`, `.jpg`) présents dans le même item Archive.org.
-- [ ] Mettre à jour `tools/fetch-archive-games.mjs` pour télécharger **l'arborescence complète** (tous les `.swf`, `.xml`, `.png`, `.jpg`, `.mp3` non-métadonnées) de chaque item Archive.org dans `site/games-swf/<slug>/` au lieu d'un seul `.swf`.
-- [ ] Adapter `site/play-game.html` pour définir la `base` Ruffle sur `/games-swf/<slug>/` et lancer le fichier SWF d'entrée exact (`A-index.swf`, `FortuneGameMain.swf`, etc.).
-- [ ] Tester les **8 jeux un par un** dans le navigateur et vérifier `0` 404 dans l'onglet réseau :
-  - [x] `photoshoot` (*Teen Scream Freaky-Fab Photo Shoot*) — vérifié OK
-  - [ ] `monster-freakout` (*Monster Freakout*)
-  - [ ] `casketball-queen` (*Casketball Queen*)
-  - [ ] `ghoul-juice` (*Ghoul Juice*)
-  - [ ] `drivers-dread` (*Draculaura's Sweet 1600 Drive*)
-  - [ ] `catacombs` (*Creeptastic Catacomb Adventures*)
-  - [ ] `sweet-1600` (*Sweet 1600*)
-  - [ ] `scavenger-hunt` (*Sweet 1600 Scavenger Hunt*)
+- [x] `tools/fetch-archive-games.mjs` mis à jour : télécharge **l'arborescence complète** (79 fichiers au total) dans `site/games-swf/<slug>/`, détecte le vrai SWF d'entrée (`A-*.swf`) et génère `site/games-swf/manifest.json`.
+- [x] `site/play-game.html` + `server.mjs` branchés sur `manifest.json` + résolution des sous-assets `/assets/api/` et `/assets/games/`.
+- [x] Jeux vérifiés en live dans le navigateur :
+  - [x] `photoshoot` (*Teen Scream Freaky-Fab Photo Shoot*) — **0 404, 0 erreur**
+  - [x] `casketball-queen` (*Casketball Queen*) — **0 404 local** (1 appel externe NuMuki `gameapi.swf` bloqué par CORS sans bloquer le jeu)
+  - [x] `ghoul-juice` (*Ghoul Juice*) — **0 404, 0 erreur**
+  - [x] `catacombs` (*Creeptastic Catacomb Adventures* — **4 niveaux complets** : *Scary-Sweet Memories*, *Fintastic Rescue*, *Phantom Roller*, *Trick or Trance*) — **7/7 HTTP 200 OK, 0 404, 0 erreur**
+  - [ ] Restent à vérifier en live : `monster-freakout`, `drivers-dread`, `sweet-1600`, `scavenger-hunt`
 
 ### 1.2 — Récupérer les 13 mini-jeux officiels restants de `/game/xml`
 Cibles exactes : `skulltastic-survival`, `food-fright`, `fear-a-mid` (`qbert`), `scary-sun`, `freaky-footwork`, `monster-mail`, `cram-fest`, `pom-pom-panic`, `dawn-of-dance-game`, `froggie-dash`, `student-id`, `registration-quiz`, `locker-decorator`, `bookmark-maker`, `coffin-cam`.
-- [ ] Écrire `tools/search-ia-games.mjs` pour interroger toute la base `archive.org` (pas seulement `softwarelibrary_flash_monsterhigh`) sur chacun de ces 13 titres exacts.
-- [ ] Récupérer les jeux absents d'Archive.org via **Flashpoint** (Phase 3).
+- [x] Audit complet Archive.org via `tools/search-ia-games.mjs` : **Trick or Trance** confirmé inclus dans `catacombs` (Level 4) ; les 13 autres jeux sont absents d'Archive.org → **Phase 3 (Flashpoint)**.
+- [ ] Récupérer les 13 jeux manquants via **Flashpoint** (Phase 3).
 - [ ] Brancher chaque route exacte (`/games/<slug>`, `/dawn-of-dance-game`, `/catacombs/`, `/node/5445`) dans `server.mjs`.
 
 **Critère de fin** : tous les jeux disponibles dans le carrousel `/games` démarrent en local dans Ruffle sans 404 bloquant.

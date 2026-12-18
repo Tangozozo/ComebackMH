@@ -226,7 +226,20 @@ const PLAY_GAME_HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
       player.style.width = "974px";
       player.style.height = "680px";
       document.getElementById("flash_game").appendChild(player);
-      player.load({ url: "/games-swf/" + slug + ".swf", backgroundColor: "#000000" });
+
+      fetch("/games-swf/manifest.json")
+        .then(function (r) { return r.json(); })
+        .then(function (manifest) {
+          var g = manifest[slug] || manifest.photoshoot;
+          if (!g) return;
+          document.title = g.title + " | Monster High";
+          player.load({
+            url: g.entry,
+            base: g.base,
+            backgroundColor: "#000000",
+            allowScriptAccess: true
+          });
+        });
     });
   </script>
 </body>

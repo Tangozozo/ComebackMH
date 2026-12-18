@@ -71,6 +71,17 @@ async function resolveFile(urlPath) {
     if (full && await fileExists(full)) return { full, servedPath: cand };
   }
 
+  // Fallback pour les sous-assets racine demandés par les jeux multi-SWF (/assets/api/..., /assets/games/...)
+  if (urlPath.startsWith('/assets/api/') || urlPath.startsWith('/assets/games/')) {
+    const gamesRoot = path.join(SITE_DIR, 'games-swf');
+    const dirs = await fs.readdir(gamesRoot, { withFileTypes: true }).catch(() => []);
+    for (const d of dirs) {
+      if (!d.isDirectory()) continue;
+      const cand = path.join(gamesRoot, d.name, urlPath.slice(1));
+      if (await fileExists(cand)) return { full: cand, servedPath: urlPath };
+    }
+  }
+
   // Fallback malin pour les doublons Drupal /files/icon_twitter_<perso>_*.png
   const avatarMatch = urlPath.match(/^\/files\/icon_twitter_([a-z]+).*\.png$/i);
   if (avatarMatch) {
