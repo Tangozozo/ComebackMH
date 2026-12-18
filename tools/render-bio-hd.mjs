@@ -107,7 +107,7 @@ function stickerSvg(type, accent) {
 }
 
 function buildHtml(bio, charDataUri, petDataUri) {
-  const showHeaderSticker = bio.name.length <= 16;
+  const showHeaderSticker = bio.name.length <= 14;
   const titleSize = bio.name.length > 20 ? 20 : bio.name.length > 16 ? 22 : 24;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -339,8 +339,9 @@ function processArt(canvasId, dataUri, addWhiteOutline) {
         if (y < ch - 1 && !visited[idx + cw]) stack.push(idx + cw);
       }
 
-      // 2e passe : détecter et vider les grandes poches blanches fermées (ex: entre deux jambes ou sous un bras)
-      // Seuil strict (R,G,B > 248 et aire >= 650 px) pour ne jamais toucher les yeux, dents ou bouts de chaussures
+      // 2e passe : détecter et vider les grandes poches blanches fermées (entre jambes/bras)
+      // UNIQUEMENT si >= 65 % du périmètre touche un trait d'encre noir (lum < 115) — préserve ainsi
+      // à 100 % les vêtements/fourrures blanches ombrées en pastel (ex: bottes d'Abbey, fourrure de Catrine).
       if (addWhiteOutline) {
         const isPureWhite = (i) => d[i + 3] > 200 && d[i] > 248 && d[i + 1] > 248 && d[i + 2] > 248;
         const seen = new Uint8Array(cw * ch);
@@ -348,6 +349,8 @@ function processArt(canvasId, dataUri, addWhiteOutline) {
           if (seen[start] || !isPureWhite(start * 4)) continue;
           const comp = [];
           const q = [start];
+          let borderTotal = 0;
+          let borderDark = 0;
           seen[start] = 1;
           while (q.length) {
             const cur = q.pop();
@@ -361,13 +364,18 @@ function processArt(canvasId, dataUri, addWhiteOutline) {
             ];
             for (let k = 0; k < 4; k++) {
               const nb = nbs[k];
-              if (nb >= 0 && !seen[nb] && isPureWhite(nb * 4)) {
-                seen[nb] = 1;
-                q.push(nb);
+              if (nb < 0) continue;
+              const np = nb * 4;
+              if (isPureWhite(np)) {
+                if (!seen[nb]) { seen[nb] = 1; q.push(nb); }
+              } else if (d[np + 3] > 200) {
+                borderTotal++;
+                const lum = 0.299 * d[np] + 0.587 * d[np + 1] + 0.114 * d[np + 2];
+                if (lum < 115) borderDark++;
               }
             }
           }
-          if (comp.length >= 650) {
+          if (comp.length >= 650 && borderTotal > 0 && (borderDark / borderTotal) >= 0.65) {
             for (let k = 0; k < comp.length; k++) d[comp[k] * 4 + 3] = 0;
           }
         }
