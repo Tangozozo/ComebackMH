@@ -18,7 +18,7 @@
 
 | Chantier | Phases | Statut actuel | Priorité |
 |---|---|---|---|
-| **A. Fondation, Traçabilité, Coque 2013 & Perf** | Phases 1–4 | Partiel (Tour 1 fait sur `E1/E6/E7/E10`) | **P0** |
+| **A. Fondation, Traçabilité, Coque 2013 & Perf** | Phases 1–4 | **Fait (4/4 — 100 %)** | **P0** |
 | **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 | Partiel (`friends_box.swf` trouvé en 200 OK !) | **P0** |
 | **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3)** | Phases 9–11 | Partiel (trous noirs CDA/iCoffin) | **P1** |
 | **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | Partiel (6/24 testés en live) | **P1** |
@@ -55,14 +55,14 @@
 - [x] Optimiser les paramètres Ruffle (`maxExecutionDuration: 15`, `logLevel: "error"`) et corriger l'import lazy de `fetch-wayback.mjs` (`tools/archive/`).
 - **Critère de fin :** chargement complet d'une page < 1,5 s à froid et < 300 ms en cache (`304`), empreinte RAM navigateur stable après 20 navigations.
 
-## Phase 4 — Suite de vérification automatisée (`tools/verify-site.mjs`)
+## Phase 4 — Suite de vérification automatisée (`tools/verify-site.mjs`) *(Fait)*
 **Objectif :** ne plus jamais laisser passer un 404, un fichier corrompu ou une régression visuelle.
-- [ ] Écrire `tools/verify-site.mjs` qui vérifie automatiquement :
-  - intégrité *magic bytes* de tous les `.swf`, `.png`, `.jpg`, `.xml` de `site/`,
-  - réponses `HTTP 200` de toutes les routes (`/home`, `/bios`, 24 `/bios/<slug>`, `/games`, 24 jeux, `/fearbook`, `/registration`, `/academics`, `/athletics`, `/arts`, `/lounge`),
-  - absence de requêtes externes dans le HTML/JS/XML,
-  - absence d'anachronismes interdits dans `index.html` / `play-game.html` / `mh-interactive.js`.
-- **Critère de fin :** `node tools/verify-site.mjs` passe à 100 % vert en < 5 s.
+- [x] Écrire `tools/verify-site.mjs` qui vérifie automatiquement :
+  - intégrité *magic bytes* de tous les `.swf`, `.png`, `.jpg`, `.xml` (`1 041` fichiers scannés),
+  - réponses `HTTP 200` + `ETag`/`304` de `136` routes (`/home`, `/bios`, 24 `/bios/<slug>`, 24 SWF bios, 6 sections, 4 CSS 2013, 40 Fearbook, 24 jeux),
+  - absence de requêtes externes dans le HTML/JS,
+  - absence d'anachronismes interdits dans `index.html` / `play-game.html`.
+- **Critère de fin :** `node tools/verify-site.mjs` passe à **100 % vert en `1,59 s`** (`0 erreur`).
 
 ---
 

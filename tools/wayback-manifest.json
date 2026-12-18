@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:55:01.077Z",
+  "generatedAt": "2026-12-18T16:08:44.643Z",
   "targetEra": "2013 (Avril-Juin 2013, www.monsterhigh.com en-US)",
   "waybackAssets": [
     {
@@ -13,11 +13,11 @@
     },
     {
       "localPath": "site/sites/all/themes/monsterhigh/css/layout.css",
-      "sourceType": "wayback_2013_unresolved",
-      "timestamp": null,
-      "waybackUrl": null,
-      "originalUrl": "http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/layout.css",
-      "mime": null,
+      "sourceType": "wayback_2013",
+      "timestamp": "20130520041247",
+      "waybackUrl": "https://web.archive.org/web/20130520041247id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/layout.css?x",
+      "originalUrl": "http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/layout.css?x",
+      "mime": "text/css",
       "bytes": 2226
     },
     {
@@ -163,6 +163,42 @@
       "originalUrl": "http://www.monsterhigh.com/assets/en-US/pages/games/games_content.swf",
       "mime": "application/x-shockwave-flash",
       "bytes": 292955
+    },
+    {
+      "localPath": "site/sites/all/themes/monsterhigh/css/default.css",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130520041247",
+      "waybackUrl": "https://web.archive.org/web/20130520041247id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/default.css?x",
+      "originalUrl": "http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/default.css?x",
+      "mime": "text/css",
+      "bytes": 2292
+    },
+    {
+      "localPath": "site/sites/all/themes/monsterhigh/css/style.css",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130520041247",
+      "waybackUrl": "https://web.archive.org/web/20130520041247id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/style.css?x",
+      "originalUrl": "http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/style.css?x",
+      "mime": "text/css",
+      "bytes": 14028
+    },
+    {
+      "localPath": "site/sites/all/themes/monsterhigh/css/footer.css",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130520041247",
+      "waybackUrl": "https://web.archive.org/web/20130520041247id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/footer.css?x",
+      "originalUrl": "http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/footer.css?x",
+      "mime": "text/css",
+      "bytes": 2004
+    },
+    {
+      "localPath": "site/sites/all/themes/monsterhigh/css/type.css",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130520041247",
+      "waybackUrl": "https://web.archive.org/web/20130520041247id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/type.css?x",
+      "originalUrl": "http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/type.css?x",
+      "mime": "text/css",
+      "bytes": 676
     }
   ],
   "secondarySources": [
