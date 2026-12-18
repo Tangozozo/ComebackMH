@@ -303,13 +303,20 @@ function patchProfileSwf(baseSwfPath, pngPath, outSwfPath, { yOffset = 214, targ
   fs.mkdirSync(path.dirname(outSwfPath), { recursive: true });
   fs.writeFileSync(outSwfPath, Buffer.concat([swfHdr, compressed]));
 
-  // Write local config.xml so com.mh.BaseProfile gets HTTP 200 without 404
+  // Preserve existing native Mattel <data><settings> config.xml + friends_box.swf if present
   const configPath = path.join(path.dirname(outSwfPath), 'config.xml');
-  fs.writeFileSync(
-    configPath,
-    `<?xml version="1.0" encoding="UTF-8"?>\n<config biosURL="/bios" findOnlineURL="/games">\n\t<biosURL>/bios</biosURL>\n\t<findOnlineURL>/games</findOnlineURL>\n</config>\n`,
-    'utf8'
-  );
+  if (!fs.existsSync(configPath)) {
+    fs.writeFileSync(
+      configPath,
+      `<?xml version="1.0" encoding="utf-8" ?>\n<data>\n\t<settings>\n\t\t<findOnlineURL>/games</findOnlineURL>\n\t\t<biosURL>/bios</biosURL>\n\t\t<friendsBoxURL>friends_box.swf</friendsBoxURL>\n\t\t<friendsBoxPosition x="0" y="0" />\n\t\t<friends />\n\t</settings>\n</data>\n`,
+      'utf8'
+    );
+  }
+  const fbSrc = path.join(path.dirname(baseSwfPath), 'friends_box.swf');
+  const fbDst = path.join(path.dirname(outSwfPath), 'friends_box.swf');
+  if (!clean && fs.existsSync(fbSrc) && !fs.existsSync(fbDst)) {
+    fs.copyFileSync(fbSrc, fbDst);
+  }
 
   return {
     outSwfPath,

@@ -79,6 +79,8 @@ function isLongCachePath(urlPath, ext) {
   if (ext === '.html' || ext === '.htm' || ext === '.xml' || ext === '.json' || urlPath.endsWith('/mh-interactive.js')) {
     return false;
   }
+  // Les SWF générés dans assets/en-US/pages/ revalident via ETag (304 en ~2 ms) pour refléter immédiatement les recompilations
+  if (urlPath.startsWith('/assets/en-US/pages/') && ext === '.swf') return false;
   return (
     urlPath.startsWith('/ruffle/') ||
     urlPath.startsWith('/games-swf/') ||

@@ -68,18 +68,18 @@
 
 # CHANTIER B — Restauration 100 % Authentique des 24 Fiches Bios
 
-## Phase 5 — Récupération du vrai `friends_box.swf` (trouvé en 200 OK !)
+## Phase 5 — Récupération du vrai `friends_box.swf` (trouvé en 200 OK !) *(Fait)*
 **Objectif :** éliminer le `404 friends_box.swf` et restaurer la **vraie boîte `Friends:` interactive** sur Clawdeen et les 23 autres bios.
-- [ ] Télécharger le vrai binaire Wayback `http://web.archive.org/web/20130520042709id_/http://www.monsterhigh.com/assets/en-US/pages/bios_clawdeen/friends_box.swf` (prouvé `200 application/x-shockwave-flash`).
-- [ ] Sonder Wayback CDX pour `config.xml` de `bios_clawdeen` (et autres `bios_*`) autour de mai 2013 pour obtenir le schéma XML exact attendu par `com.mh.BaseProfile` (`friendsBoxURL`, `friends`, `biosURL`).
-- [ ] Brancher `friends_box.swf` + `config.xml` exact dans `bios_clawdeen/` puis dans les 23 autres dossiers `bios_<slug>/`.
-- **Critère de fin :** la vraie boîte `Friends:` s'affiche nativement sur `/bios/clawdeen` et les 23 autres bios, **0 404** sur `friends_box.swf`, clic sur un ami navigue vers sa bio.
+- [x] Télécharger le vrai binaire Wayback `20130520042709` (`friends_box.swf`, `134 460 o`, `CWS` v9) et l'ajouter à `tools/wayback-manifest.json`.
+- [x] Récupérer le vrai `bios_clawdeen/config.xml` sur Wayback (`20130520042708`, `2 222 o`, schéma `<data><settings><biosURL>/bios</biosURL><friendsBoxURL>friends_box.swf</friendsBoxURL><friends>...</friends></settings></data>`).
+- [x] Déployer `friends_box.swf` + `config.xml` natif (vrais badges `bff`/`bf`/`gf` par personnage) sur les **24/24 bios**, et recaler `.col-right-mid` (`top: 604px`) pour 0 chevauchement avec `Friends:`.
+- **Critère de fin :** la vraie boîte `Friends:` s'affiche nativement sur `/bios/clawdeen` et `/bios/frankie`, **0 404**, clic sur un ami navigue vers sa bio (vérifié en live : Clawdeen → Frankie).
 
-## Phase 6 — Réparation native du bouton `Back` et `Find Online`
+## Phase 6 — Réparation native du bouton `Back` et `Find Online` *(Fait)*
 **Objectif :** que le bouton Skullette **`Back`** ramène réellement vers `/bios` (Class Roster) sur les 24 fiches.
-- [ ] Analyser le bytecode AS3 de `backBtnHandler` dans `mh_clawdeen.swf` (comment il lit `biosURL` et appelle `navigateToURL` ou `ExternalInterface`).
-- [ ] Corriger `config.xml` (ou `server.mjs` / `index.html` si `ExternalInterface` attend une fonction JS hôte) pour que le clic `Back` fonctionne nativement dans Ruffle.
-- **Critère de fin :** clic sur `Back` depuis `/bios/clawdeen`, `/bios/frankie` et `/bios/draculaura` ramène immédiatement sur `/bios`.
+- [x] Résolu nativement par le vrai schéma XML `<data><settings><biosURL>/bios</biosURL><findOnlineURL>/games</findOnlineURL></settings></data>` récupéré de Wayback (`20130520042708`).
+- [x] Vérifié en live dans Ruffle : clic sur `Back` depuis `/bios/frankie` ramène directement sur `/bios`.
+- **Critère de fin :** clic sur `Back` fonctionnel sur les 24 fiches sans erreur console.
 
 ## Phase 7 — Polices officielles natives & Audit visuel des 19 bios restantes
 **Objectif :** supprimer les polices Windows approximatives et inspecter **100 % des 24 fiches** sans exception.

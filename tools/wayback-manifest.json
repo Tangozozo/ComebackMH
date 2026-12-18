@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T16:08:44.643Z",
+  "generatedAt": "2026-12-18T16:15:11.107Z",
   "targetEra": "2013 (Avril-Juin 2013, www.monsterhigh.com en-US)",
   "waybackAssets": [
     {
@@ -199,6 +199,24 @@
       "originalUrl": "http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/type.css?x",
       "mime": "text/css",
       "bytes": 676
+    },
+    {
+      "localPath": "site/assets/en-US/pages/bios_clawdeen/friends_box.swf",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130520042709",
+      "waybackUrl": "https://web.archive.org/web/20130520042709id_/http://www.monsterhigh.com/assets/en-US/pages/bios_clawdeen/friends_box.swf",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/pages/bios_clawdeen/friends_box.swf",
+      "mime": "application/x-shockwave-flash",
+      "bytes": 134460
+    },
+    {
+      "localPath": "site/assets/en-US/pages/bios_clawdeen/config.xml",
+      "sourceType": "wayback_2013",
+      "timestamp": "20130520042708",
+      "waybackUrl": "https://web.archive.org/web/20130520042708id_/http://www.monsterhigh.com/assets/en-US/pages/bios_clawdeen/config.xml",
+      "originalUrl": "http://www.monsterhigh.com/assets/en-US/pages/bios_clawdeen/config.xml",
+      "mime": "application/xml",
+      "bytes": 1375
     }
   ],
   "secondarySources": [

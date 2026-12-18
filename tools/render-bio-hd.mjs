@@ -161,7 +161,7 @@ function buildHtml(bio, charDataUri, petDataUri) {
   #petCanvas { position: absolute; left: 556px; top: 200px; width: 108px; height: 122px; z-index: 6; }
   .col-center { position: absolute; left: 315px; top: 242px; width: 248px; z-index: 6; }
   .col-right-top { position: absolute; left: 682px; top: 242px; width: 236px; z-index: 6; }
-  .col-right-mid { position: absolute; left: 576px; top: 536px; width: 348px; z-index: 6; }
+  .col-right-mid { position: absolute; left: 576px; top: 656px; width: 348px; z-index: 6; }
   .title-main {
     font-family: 'Franklin Gothic Demi Cond', 'Arial Narrow', Impact, sans-serif;
     font-size: ${titleSize}px; font-weight: 900; line-height: 1.05; letter-spacing: -0.3px;
