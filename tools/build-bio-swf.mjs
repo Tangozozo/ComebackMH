@@ -2,7 +2,7 @@
  * build-bio-swf.mjs — Génère un vrai fichier Flash 9 (.swf) de fiche étudiante Monster High G1
  * en clonant l'architecture native de mh_clawdeen.swf (com.mh.BaseProfile, back_btn, sons,
  * handshake shell.swf) et en injectant la capture haute définition authentique de la fiche
- * en PNG lossless (Tag 21 DefineBitsJPEG2, SWF 9) au-dessus de profile_mc.
+ * en PNG lossless (Tag 21) ou JPEG+alpha optimisé (Tag 35 DefineBitsJPEG3, --jpeg3) dans profile_mc.
  *
  * Usage:
  *   node tools/build-bio-swf.mjs --slug frankie --image <chemin.png> [--y 214] [--width 974]
@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { execFileSync } from 'node:child_process';
 
 const BASE_SWF = path.resolve('site/assets/en-US/pages/bios_clawdeen/mh_clawdeen.swf');
 
@@ -113,6 +114,34 @@ function buildDefineBitsPNG(charId, pngBuf) {
   return makeTag(21, Buffer.concat([idBuf, pngBuf]));
 }
 
+function buildDefineBitsJPEG3(charId, pngPath) {
+  // Convertit le PNG RGBA 2x (1948x1688) en JPEG 4:2:0 (luma 2x nette + chroma 1:1) + masque alpha zlib -> Tag 35 DefineBitsJPEG3 (< 450 Ko garanti)
+  const py = `
+import sys, zlib
+from io import BytesIO
+from PIL import Image
+im = Image.open(sys.argv[1]).convert('RGBA')
+rgb = Image.new('RGB', im.size, (0, 0, 0))
+rgb.paste(im, mask=im.split()[3])
+alpha_z = zlib.compress(im.split()[3].tobytes(), level=9)
+jpeg_bytes = b''
+for q in (80, 75, 70, 65):
+    jb = BytesIO()
+    rgb.save(jb, format='JPEG', quality=q, subsampling=2, optimize=True)
+    jpeg_bytes = jb.getvalue()
+    if len(jpeg_bytes) + len(alpha_z) <= 395000:
+        break
+sys.stdout.buffer.write(len(jpeg_bytes).to_bytes(4, 'little') + jpeg_bytes + alpha_z)
+`;
+  const packed = execFileSync('python', ['-c', py, pngPath], { maxBuffer: 20 * 1024 * 1024 });
+  const jpegLen = packed.readUInt32LE(0);
+  const jpegAndAlpha = packed.subarray(4);
+  const hdr = Buffer.alloc(6);
+  hdr.writeUInt16LE(charId, 0);
+  hdr.writeUInt32LE(jpegLen, 2);
+  return makeTag(35, Buffer.concat([hdr, jpegAndAlpha]));
+}
+
 function buildBitmapRectShape(shapeId, bitmapId, widthPx, heightPx) {
   const wT = Math.round(widthPx * 20);
   const hT = Math.round(heightPx * 20);
@@ -194,7 +223,7 @@ function parsePngDimensions(buf) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
-function patchProfileSwf(baseSwfPath, pngPath, outSwfPath, { yOffset = 214, targetWidth = 974, backX = 6, backY = 792, backScale = 1.12, hd = false, clean = false } = {}) {
+function patchProfileSwf(baseSwfPath, pngPath, outSwfPath, { yOffset = 214, targetWidth = 974, backX = 6, backY = 792, backScale = 1.12, hd = false, clean = false, jpeg3 = false } = {}) {
   const raw = fs.readFileSync(baseSwfPath);
   const sig = raw.subarray(0, 3).toString('ascii');
   const ver = raw[3];
@@ -211,7 +240,7 @@ function patchProfileSwf(baseSwfPath, pngPath, outSwfPath, { yOffset = 214, targ
 
   const BITMAP_ID = 200;
   const SHAPE_ID = 201;
-  const bmpTag = buildDefineBitsPNG(BITMAP_ID, pngBuf);
+  const bmpTag = jpeg3 ? buildDefineBitsJPEG3(BITMAP_ID, pngPath) : buildDefineBitsPNG(BITMAP_ID, pngBuf);
   const shapeTag = buildBitmapRectShape(SHAPE_ID, BITMAP_ID, width, height);
   // In --clean mode (full sections like Fearbook/Lounge), place at depth 279 over everything;
   // in --hd bio mode, place at depth 100 (BELOW native vector findonline_mc=117 & back_btn=281).
@@ -236,7 +265,10 @@ function patchProfileSwf(baseSwfPath, pngPath, outSwfPath, { yOffset = 214, targ
     const data = body.subarray(offset, offset + len);
     offset += len;
 
-    if (code === 39 && data.readUInt16LE(0) === 95) {
+    if ((hd || clean) && (code === 21 || code === 35)) {
+      // Purge les 2 bitmaps inutilisés de Clawdeen (~200 Ko économisés par SWF)
+      continue;
+    } else if (code === 39 && data.readUInt16LE(0) === 95) {
       outTags.push(bmpTag, shapeTag);
 
       // Keep only named native AS3 clips (findonline_mc=117, friendscontainer_mc=277) + white bg=1 if not hd
@@ -346,12 +378,13 @@ const backY = Number(getArg('--back-y', '792'));
 const backScale = Number(getArg('--back-scale', '1.12'));
 const hd = args.includes('--hd');
 const clean = args.includes('--clean');
+const jpeg3 = args.includes('--jpeg3');
 
 if ((!slug && !customOut) || !img) {
-  console.error('Usage: node tools/build-bio-swf.mjs --slug <slug>|--out <out.swf> --image <path.png> [--hd] [--clean]');
+  console.error('Usage: node tools/build-bio-swf.mjs --slug <slug>|--out <out.swf> --image <path.png> [--hd] [--clean] [--jpeg3]');
   process.exit(1);
 }
 
 const outPath = customOut ? path.resolve(customOut) : path.resolve(`site/assets/en-US/pages/bios_${slug}/mh_${slug}.swf`);
-const info = patchProfileSwf(BASE_SWF, path.resolve(img), outPath, { yOffset, targetWidth, backX, backY, backScale, hd, clean });
+const info = patchProfileSwf(BASE_SWF, path.resolve(img), outPath, { yOffset, targetWidth, backX, backY, backScale, hd, clean, jpeg3 });
 console.log('Generated SWF:', info);

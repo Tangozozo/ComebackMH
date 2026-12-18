@@ -69,6 +69,7 @@ for (const bio of targets) {
       '--slug', bio.slug,
       '--image', tmpPng,
       '--hd',
+      '--jpeg3',
       '--width', '974',
     ], { stdio: 'pipe' });
 

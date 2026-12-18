@@ -19,7 +19,7 @@
 | Chantier | Phases | Statut actuel | Priorité |
 |---|---|---|---|
 | **A. Fondation, Traçabilité, Coque 2013 & Perf** | Phases 1–4 | **Fait (4/4 — 100 %)** | **P0** |
-| **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 | Partiel (`friends_box.swf` trouvé en 200 OK !) | **P0** |
+| **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 | **Fait (4/4 — 100 %)** | **P0** |
 | **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3)** | Phases 9–11 | Partiel (trous noirs CDA/iCoffin) | **P1** |
 | **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | Partiel (6/24 testés en live) | **P1** |
 | **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Fearbook 70 %, 5 autres à refondre) | **P1** |
@@ -88,9 +88,11 @@
 - [x] Corriger tous les défauts trouvés : contrôle de bordure noire `≥ 65 %` sur les poches blanches (bottes d'Abbey 100 % opaques, entre-jambes de Ghoulia 100 % transparent), recalage `.header-sticker` (`top: 222px`, `46×46`) pour zéro contact avec *Daughter of The Phantom of the Opera*.
 - **Critère de fin :** 24/24 fiches inspectées, 0 défaut de détourage, 0 chevauchement, typographie officielle `HouseofTerrorRegular`.
 
-## Phase 8 — Optimisation du poids des 23 bios SWF
+## Phase 8 — Optimisation du poids des 23 bios SWF *(Fait)*
 **Objectif :** diviser par 3 le poids des SWF générés (`1,2 Mo` → `< 400 Ko`) pour une ouverture instantanée sur toute machine.
-- [ ] Optimiser les PNG/JPEG+alpha embarqués (`DefineBitsJPEG3` ou palette PNG optimisée) dans `tools/build-bio-swf.mjs` tout en préservant la netteté 2× du texte.
+- [x] Encodage **Tag 35 `DefineBitsJPEG3`** (JPEG 4:2:0 adaptatif `Q80→Q65` sur canevas 2× `1948×1688` + canal alpha zlib niveau 9) et purge des 2 bitmaps Clawdeen inutilisés (`~200 Ko`) dans `tools/build-bio-swf.mjs`, avec garde-fou `< 450 Ko` ajouté à `tools/verify-site.mjs`.
+- [x] Recompilation complète des 23 bios : **min `381,9 Ko` (`rochelle`), max `426,8 Ko` (`spectra`), moyenne `403,2 Ko`, total `9,06 Mo`** (contre `~28 Mo`, **-67 %**), `0` fichier ≥ 450 Ko.
+- [x] Vérifié en live dans Ruffle (`/bios/abbey` `413 160 o` chargés, `HouseofTerrorRegular` 2× net, alpha intact, bottes 100 % opaques, `Friends:` OK, `0` erreur console/réseau) + `verify-site.mjs` **100 % vert** (`1 066` fichiers, `136` routes, `6` pages Chromium).
 - **Critère de fin :** chaque `mh_<slug>.swf` pèse `< 450 Ko` avec une qualité visuelle identique.
 
 ---

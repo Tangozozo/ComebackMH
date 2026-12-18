@@ -69,6 +69,14 @@ for (const root of ['site/assets', 'site/games-swf']) {
   for (const f of walk(path.resolve(root))) checkMagic(f);
 }
 
+// 1b. Poids max des 24 fiches bios SWF (< 450 Ko garanti — Phase 8)
+for (const b of BIOS_CATALOG) {
+  const p = path.resolve(`site/assets/en-US/pages/bios_${b.slug}/mh_${b.slug}.swf`);
+  if (fs.existsSync(p) && fs.statSync(p).size >= 450 * 1024) {
+    errors.push(`[SIZE > 450KB] mh_${b.slug}.swf (${Math.round(fs.statSync(p).size / 1024)} Ko)`);
+  }
+}
+
 // 2. HTTP 200 + ETag/304 checks
 const allBios = ['clawdeen', ...BIOS_CATALOG.map(b => b.slug)];
 const sections = ['fearbook', 'registration', 'academics', 'athletics', 'arts', 'lounge'];
