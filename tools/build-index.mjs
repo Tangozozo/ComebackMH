@@ -66,6 +66,7 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
     };
   </script>
   <script type="text/javascript" src="/ruffle/ruffle.js"></script>
+  <script type="text/javascript" src="/js/mh-interactive.js"></script>
 </head>
 <body>
   <div id="page">
@@ -129,6 +130,7 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
         wmode: "opaque",
         backgroundColor: "#000000"
       });
+      if (window.MHInteractive) window.MHInteractive.mount(pageId);
     });
   </script>
 </body>
@@ -202,6 +204,7 @@ const PLAY_GAME_HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
     };
   </script>
   <script type="text/javascript" src="/ruffle/ruffle.js"></script>
+  <script type="text/javascript" src="/js/mh-interactive.js"></script>
 </head>
 <body>
   <div id="page">
