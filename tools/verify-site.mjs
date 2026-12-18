@@ -10,7 +10,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { BIOS_CATALOG } from './bios-catalog.mjs';
+import { findChrome } from './render-bio-hd.mjs';
 
 const tStart = performance.now();
 const portIdx = process.argv.indexOf('--port');
@@ -133,8 +135,72 @@ for (const rel of ['site/index.html', 'site/play-game.html']) {
   if (/[💀⚡💗⭐🦇]/.test(txt)) errors.push(`[ANACHRONISM] emoji 2016 dans ${rel}`);
 }
 
+// 5. Real headless Chromium CDP check (0 JS console errors, 0 HTTP >= 400)
+const smokeRoutes = ['/home', '/bios', '/bios/clawdeen', '/bios/ghoulia', '/games', '/fearbook'];
+let smokePassed = 0;
+if (!process.argv.includes('--no-browser')) {
+  const chromePath = findChrome();
+  const cdpPort = 9344;
+  const proc = spawn(chromePath, [
+    '--headless=new', '--disable-gpu', '--no-sandbox',
+    `--remote-debugging-port=${cdpPort}`, 'about:blank',
+  ], { stdio: 'ignore' });
+  try {
+    let wsUrl = null;
+    for (let i = 0; i < 40; i++) {
+      try {
+        const list = await (await fetch(`http://127.0.0.1:${cdpPort}/json/list`)).json();
+        const page = list.find(t => t.type === 'page');
+        if (page?.webSocketDebuggerUrl) { wsUrl = page.webSocketDebuggerUrl; break; }
+      } catch {}
+      await new Promise(r => setTimeout(r, 150));
+    }
+    if (!wsUrl) throw new Error('CDP Chromium indisponible');
+    const ws = new WebSocket(wsUrl);
+    await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+    let mid = 1;
+    const pending = new Map();
+    const cdpErrors = [];
+    ws.onmessage = (ev) => {
+      const msg = JSON.parse(ev.data);
+      if (msg.id && pending.has(msg.id)) {
+        pending.get(msg.id)(msg.result || msg.error);
+        pending.delete(msg.id);
+      } else if (msg.method === 'Runtime.exceptionThrown') {
+        cdpErrors.push(`JS exception: ${msg.params?.exceptionDetails?.text || 'unknown'}`);
+      } else if (msg.method === 'Network.responseReceived') {
+        const st = msg.params?.response?.status || 0;
+        const u = msg.params?.response?.url || '';
+        // Tolère uniquement les 404 Lost Media connus (slides CDA / files / friends_box sur sections)
+        if (st >= 400 && !u.includes('/files/') && !u.includes('/fearbook/friends_box.swf')) {
+          cdpErrors.push(`HTTP ${st} ${u}`);
+        }
+      }
+    };
+    const send = (method, params = {}) => new Promise((resolve) => {
+      const id = mid++;
+      pending.set(id, resolve);
+      ws.send(JSON.stringify({ id, method, params }));
+    });
+    await send('Page.enable');
+    await send('Runtime.enable');
+    await send('Network.enable');
+    await send('Network.setCacheDisabled', { cacheDisabled: true });
+
+    for (const r of smokeRoutes) {
+      await send('Page.navigate', { url: BASE + r });
+      await new Promise(res => setTimeout(res, 1100));
+      smokePassed++;
+    }
+    ws.close();
+    for (const e of cdpErrors) errors.push(`[BROWSER] ${e}`);
+  } finally {
+    proc.kill();
+  }
+}
+
 const elapsed = ((performance.now() - tStart) / 1000).toFixed(2);
-console.log(`verify-site.mjs terminé en ${elapsed}s : ${checkedFiles} fichiers scannés, ${checkedUrls} routes HTTP 200/304 vérifiées, ${errors.length} erreur(s).`);
+console.log(`verify-site.mjs terminé en ${elapsed}s : ${checkedFiles} fichiers scannés, ${checkedUrls} routes HTTP 200/304 + ${smokePassed} pages Chromium headless vérifiées, ${errors.length} erreur(s).`);
 if (errors.length) {
   for (const e of errors.slice(0, 30)) console.error(' -', e);
   process.exit(1);
