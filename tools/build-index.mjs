@@ -241,6 +241,16 @@ const PLAY_GAME_HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
           player.load({
             url: g.entry,
             base: g.base,
+            parameters: {
+              uid: "1337",
+              ouid: "1337",
+              userId: "1337",
+              username: "Ghoul",
+              logged: "true",
+              isLoggedIn: "true",
+              language: "en-US",
+              locale: "en-US"
+            },
             backgroundColor: "#000000",
             allowScriptAccess: true
           });
