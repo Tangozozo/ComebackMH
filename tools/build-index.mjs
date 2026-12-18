@@ -12,7 +12,9 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-  <title>Monster High - Monster Videos, Games for Kids - School Activities | Monster High</title>
+  <meta name="keywords" content="monster high, school, videos, monster games, ghost, activities, kids, girls, dolls" />
+  <meta name="description" content="Explore the world of Monster High, where scary cool ghouls and guys hang out. Watch our creeperific Monster High videos for kids and play fun monster games featuring your favorite student bodies!" />
+  <title>Monster High - Play Games, Watch Videos for Kids | Monster High</title>
   <link rel="shortcut icon" href="/sites/all/themes/monsterhigh/favicon.ico" type="image/x-icon" />
   <style type="text/css">
     html, body {
@@ -24,32 +26,57 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
       font-size: 11px;
     }
     #page {
-      width: 974px;
+      width: 975px;
       margin: 0 auto;
+      padding-top: 10px;
+    }
+    #main {
+      margin: 0 0 30px;
     }
     #flash_content {
       width: 974px;
       height: 1000px;
+      margin: 0 auto;
       background-color: #000000;
     }
     #footer {
-      width: 974px;
+      float: none;
+      clear: both;
+      width: 975px;
       margin: 10px auto 24px;
       padding-top: 8px;
       border-top: 1px solid #1a1a1a;
       text-align: center;
       color: #666666;
-      font-size: 11px;
-      line-height: 1.6;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+    #footer ul.ft-inline-wrap {
+      list-style: none;
+      margin: 0 0 6px 0;
+      padding: 0;
+    }
+    #footer ul.ft-inline-wrap li {
+      display: inline;
+      color: #444444;
     }
     #footer a {
       color: #888888;
       text-decoration: none;
-      margin: 0 6px;
+      margin: 0 5px;
     }
     #footer a:hover {
       color: #ffffff;
       text-decoration: underline;
+    }
+    #footer p.copyright {
+      margin: 3px 0;
+      color: #666666;
+    }
+    #era-bar {
+      margin-top: 8px;
+      color: #444444;
+      font-size: 9px;
     }
   </style>
   <script type="text/javascript">
@@ -70,22 +97,32 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
 </head>
 <body>
   <div id="page">
-    <div id="flash_content"></div>
+    <div id="main">
+      <div id="flash_content"></div>
+    </div>
     <div id="footer">
-      <div>
-        <a href="/home">Home</a> |
-        <a href="/bios">Students</a> |
-        <a href="/games">Games</a> |
-        <a href="/bios/clawdeen">Clawdeen Bio</a>
-      </div>
-      <div id="era-bar" style="margin-top:4px;">
+      <ul class="ft-inline-wrap clearfix">
+        <li class="first"><a href="#about-mattel" title="About Mattel">About Mattel</a>|</li>
+        <li><a href="#our-toys" title="Mattel Toys">Our Toys</a>|</li>
+        <li><a href="#awards" title="Awards">Awards</a>|</li>
+        <li><a href="#customer-service" title="Mattel Customer Service">Customer Service</a>|</li>
+        <li><a href="#contact-us" title="Contact Mattel">Contact Us</a>|</li>
+        <li><a href="#advertise" title="Advertise with Mattel">Advertise</a>|</li>
+        <li><a href="#safety" title="Recall Information">Recall Information</a>|</li>
+        <li><a href="#settlement" title="Lead &amp; Magnet Class Action Settlement">Lead &amp; Magnet Class Action Settlement</a>|</li>
+        <li><a href="#stores" title="Mattel Store Locations">Store Locations</a>|</li>
+        <li><a href="#shop" title="Shop Mattel">Shop</a>|</li>
+        <li class="last"><a href="/home" title="Sitemap">Sitemap</a></li>
+      </ul>
+      <p class="copyright">Use of this site signifies your acceptance of Mattel&#39;s Website <a href="#terms" title="Terms and Conditions"><strong>Updated</strong> Terms and Conditions</a> and <a href="#privacy" title="Privacy Policy"><strong>New</strong> Privacy Policy</a></p>
+      <p class="copyright">&copy; 2013 Mattel, Inc. All Rights Reserved.</p>
+      <div id="era-bar">
         G1 Era:
-        <a href="/home?era=2011" data-era="2011">2010–2011</a> |
-        <a href="/home?era=2012" data-era="2012">2012</a> |
-        <a href="/home?era=2013" data-era="2013">2013</a> |
+        <a href="/home?era=2011" data-era="2011">2010–2011</a>|
+        <a href="/home?era=2012" data-era="2012">2012</a>|
+        <a href="/home?era=2013" data-era="2013">2013</a>|
         <a href="/home?era=2014" data-era="2014">2014–2015</a>
       </div>
-      <div>&copy;2013 Mattel, Inc. All Rights Reserved.</div>
     </div>
   </div>
   <script type="text/javascript">
@@ -105,6 +142,9 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
         : (segments[0] || "");
       var pageId = params.get("page") || pathPage || "home";
       if (pageId === "index.html") pageId = "home";
+      if (pageId === "bios" || pageId.indexOf("bios_") === 0) {
+        document.title = "Monster High Students - Draculaura, Frankie Stein & More Character Profiles | Monster High";
+      }
       var pageFolder = pageId;
       var ruffle = window.RufflePlayer.newest();
       var player = ruffle.createPlayer();
@@ -154,18 +194,16 @@ const PLAY_GAME_HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
       font-size: 11px;
     }
     #page {
-      width: 974px;
+      width: 975px;
       margin: 0 auto;
+      padding-top: 10px;
     }
     #subnav {
       padding: 8px 4px;
       border-bottom: 1px solid #222222;
       margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
+      overflow: hidden;
+      clear: both;
     }
     #subnav a {
       color: #cccccc;

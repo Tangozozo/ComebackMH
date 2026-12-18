@@ -25,15 +25,19 @@ function classify(name) {
   return { chapter: 'other', order: 500 };
 }
 
+const force = process.argv.includes('--force');
 const pages = [];
 for (const img of imgs) {
   if (img.name.includes('3X')) continue; // skip badge/promo icon
   const slug = img.name.replace(/^Digital_fearbook_-_/, '').toLowerCase();
   const dest = path.join(OUT_DIR, slug);
-  if (!fs.existsSync(dest) || fs.statSync(dest).size < 2000) {
+  if (force || !fs.existsSync(dest) || fs.statSync(dest).size < 2000) {
+    // ?format=original force Fandom à servir le vrai JPEG original (~252 Ko) au lieu du WebP compressé (~144 Ko)
+    const origUrl = img.url.includes('?') ? `${img.url}&format=original` : `${img.url}?format=original`;
     execFileSync('curl.exe', [
       '-sL', '-A', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-      '-e', 'https://monsterhigh.fandom.com/', img.url, '-o', dest,
+      '-H', 'Accept: image/jpeg,image/png,*/*',
+      '-e', 'https://monsterhigh.fandom.com/', origUrl, '-o', dest,
     ], { stdio: 'pipe' });
   }
   const meta = classify(img.name);

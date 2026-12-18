@@ -63,7 +63,7 @@ const CODE = `(function () {
     var layer = makeLayer(host, 224, 10, 954, 626);
     var img = document.createElement("img");
     img.style.cssText =
-      "width:954px;height:626px;object-fit:contain;display:block;transition:opacity 0.14s ease,transform 0.14s ease;";
+      "width:954px;height:626px;object-fit:contain;display:block;";
     layer.appendChild(img);
 
     // Conteneur dynamique pour les zones interactives propres à chaque page (TOC, My Memories, Autographs)
@@ -271,21 +271,11 @@ const CODE = `(function () {
       updateRibbonTabs();
     }
 
-    function show(newIdx, dir) {
+    function show(newIdx) {
       if (!pages.length) return;
       inMemories = false;
       idx = ((newIdx % pages.length) + pages.length) % pages.length;
-      img.style.opacity = "0.55";
-      img.style.transform = dir ? "scaleX(0.97)" : "scaleX(1)";
       img.src = pages[idx].file;
-      img.onload = function () {
-        img.style.opacity = "1";
-        img.style.transform = "scaleX(1)";
-      };
-      setTimeout(function () {
-        img.style.opacity = "1";
-        img.style.transform = "scaleX(1)";
-      }, 180);
       renderPageOverlay();
       updateRibbonTabs();
     }
@@ -330,7 +320,7 @@ const CODE = `(function () {
         "font-family:'Franklin Gothic Demi Cond','Arial Narrow',Impact,sans-serif;font-size:14.5px;font-weight:900;line-height:1.05;letter-spacing:0.3px;" +
         "text-align:center;display:flex;align-items:center;justify-content:center;" +
         "text-shadow:-1.5px -1.5px 0 #111,1.5px -1.5px 0 #111,-1.5px 1.5px 0 #111,1.5px 1.5px 0 #111,0 2px 3px #000;" +
-        "clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transition:filter 0.12s ease;";
+        "clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);";
       btn.addEventListener("mouseenter", function () { btn.style.filter = "brightness(1.15) drop-shadow(0 0 6px #ff74c4)"; });
       btn.addEventListener("mouseleave", function () { updateRibbonTabs(); });
       btn.addEventListener("click", function () {
@@ -525,15 +515,21 @@ const CODE = `(function () {
           }).join("") +
           "</div>" +
           "<div style='margin-bottom:10px;font-weight:bold'>Active Sticker:</div>" +
-          "<div style='display:flex;gap:8px;margin-bottom:16px'>" +
-          ["💀", "⚡", "💗", "⭐", "🦇"].map(function (s, i) {
-            return "<button class='lk-stk' data-s='" + s + "' style='font-size:22px;padding:4px 10px;background:" + (i === 0 ? "#ec008c" : "#2b153c") + ";border:2px solid #000;cursor:pointer'>" + s + "</button>";
+          "<div style='margin-bottom:16px'>" +
+          [
+            { src: "/assets/bio-art/frankie_char.img", label: "Frankie" },
+            { src: "/assets/bio-art/draculaura_char.img", label: "Draculaura" },
+            { src: "/assets/bio-art/cleo_char.img", label: "Cleo" },
+            { src: "/assets/bio-art/lagoona_char.img", label: "Lagoona" },
+            { src: "/assets/bio-art/ghoulia_char.img", label: "Ghoulia" }
+          ].map(function (s, i) {
+            return "<button class='lk-stk' data-s='" + s.src + "' style='margin-right:6px;padding:4px 8px;color:#fff;font-weight:bold;background:" + (i === 0 ? "#ec008c" : "#2b153c") + ";border:2px solid #000;cursor:pointer'>" + s.label + "</button>";
           }).join("") +
           "</div>" +
           "<button id='lk-clear' style='background:#00a8e1;color:#000;font-weight:900;border:2px solid #000;padding:6px 14px;cursor:pointer'>CLEAR STICKERS</button>" +
           "</div></div>";
 
-        var activeSticker = "💀";
+        var activeSticker = "/assets/bio-art/frankie_char.img";
         var box = body.querySelector("#locker-box");
         body.querySelectorAll(".lk-col").forEach(function (b) {
           b.onclick = function () { box.style.background = b.getAttribute("data-c"); };
@@ -547,10 +543,10 @@ const CODE = `(function () {
         });
         box.onclick = function (e) {
           var rect = box.getBoundingClientRect();
-          var sp = document.createElement("span");
+          var sp = document.createElement("img");
           sp.className = "placed-stk";
-          sp.textContent = activeSticker;
-          sp.style.cssText = "position:absolute;left:" + (e.clientX - rect.left - 14) + "px;top:" + (e.clientY - rect.top - 14) + "px;font-size:28px;pointer-events:none;text-shadow:2px 2px 0 #000;";
+          sp.src = activeSticker;
+          sp.style.cssText = "position:absolute;left:" + (e.clientX - rect.left - 24) + "px;top:" + (e.clientY - rect.top - 36) + "px;width:48px;height:72px;object-fit:contain;pointer-events:none;border:2px solid #fff;background:#fff;";
           box.appendChild(sp);
         };
         body.querySelector("#lk-clear").onclick = function () {
