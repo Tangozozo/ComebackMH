@@ -1,0 +1,160 @@
+// Serveur local ComebackMH (port 2013) — 100 % autonome, mode --autofetch optionnel pour le reverse engineering
+// Usage: node server.mjs [--autofetch]
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { fetchFromWayback } from './tools/fetch-wayback.mjs';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const SITE_DIR = path.join(ROOT, 'site');
+const MISSING_LOG = path.join(ROOT, 'missing.log');
+const PORT = Number(process.env.PORT || 2013);
+const AUTOFETCH = process.argv.includes('--autofetch');
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.htm': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.swf': 'application/x-shockwave-flash',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.ico': 'image/x-icon',
+  '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4',
+  '.flv': 'video/x-flv',
+  '.wasm': 'application/wasm',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+const knownMissing = new Set();
+
+async function fileExists(p) {
+  try {
+    const st = await fs.stat(p);
+    return st.isFile();
+  } catch {
+    return false;
+  }
+}
+
+function safeSitePath(urlPath) {
+  const rel = decodeURIComponent(urlPath).replace(/^\/+/, '');
+  const full = path.resolve(SITE_DIR, rel);
+  if (!full.startsWith(SITE_DIR)) return null;
+  return full;
+}
+
+async function logMissing(urlPath) {
+  if (knownMissing.has(urlPath)) return;
+  knownMissing.add(urlPath);
+  console.log(`[404] ${urlPath}`);
+  await fs.appendFile(MISSING_LOG, `${urlPath}\n`).catch(() => {});
+}
+
+async function resolveFile(urlPath) {
+  const candidates = [urlPath];
+  if (!path.extname(urlPath)) candidates.push(`${urlPath}.xml`);
+  // Mix FR -> US automatique pour les assets Flash manquants en VF
+  if (urlPath.startsWith('/assets/fr/')) {
+    candidates.push(urlPath.replace('/assets/fr/', '/assets/en-US/'));
+  }
+
+  for (const cand of candidates) {
+    const full = safeSitePath(cand);
+    if (full && await fileExists(full)) return { full, servedPath: cand };
+  }
+
+  // Fallback malin pour les doublons Drupal /files/icon_twitter_<perso>_*.png
+  const avatarMatch = urlPath.match(/^\/files\/icon_twitter_([a-z]+).*\.png$/i);
+  if (avatarMatch) {
+    const prefix = `icon_twitter_${avatarMatch[1].toLowerCase()}`;
+    const filesDir = path.join(SITE_DIR, 'files');
+    const entries = await fs.readdir(filesDir).catch(() => []);
+    const hit = entries.find((f) => f.toLowerCase().startsWith(prefix) && f.endsWith('.png'));
+    if (hit) return { full: path.join(filesDir, hit), servedPath: `/files/${hit}` };
+  }
+
+  if (AUTOFETCH && !knownMissing.has(urlPath)) {
+    for (const cand of candidates) {
+      const r = await fetchFromWayback(cand);
+      if (r?.status === 'downloaded' || r?.status === 'cached') {
+        console.log(`[AUTOFETCH OK] ${urlPath} -> ${cand}`);
+        return { full: r.dest, servedPath: cand };
+      }
+    }
+  }
+  return null;
+}
+
+const server = http.createServer(async (req, res) => {
+  const parsed = new URL(req.url, `http://localhost:${PORT}`);
+  let urlPath = parsed.pathname;
+
+  // Mocks des endpoints Mattel morts
+  if (urlPath === '/sites/all/modules/custom/monsterhigh_intl_redirect_js/intl-redir.php') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end('{"cc":"FR"}');
+    return;
+  }
+  if (urlPath === '/user/update/resource' || urlPath === '/scream_deck/reply' || urlPath === '/polls/xml/update') {
+    res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
+    res.end('<?xml version="1.0" encoding="UTF-8"?><response><status>ok</status></response>');
+    return;
+  }
+  if (urlPath === '/mattel_cda/xml/177/feed.xml') {
+    const foundFeed = await resolveFile(urlPath);
+    if (!foundFeed) {
+      res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
+      res.end('<?xml version="1.0" encoding="UTF-8"?><feed></feed>');
+      return;
+    }
+  }
+  if (urlPath === '/boost-gzip-cookie-test.html' || urlPath === '/crossdomain.xml') {
+    res.writeHead(200, { 'Content-Type': urlPath.endsWith('.xml') ? 'application/xml' : 'text/html' });
+    res.end(urlPath.endsWith('.xml')
+      ? '<?xml version="1.0"?><cross-domain-policy><allow-access-from domain="*" /></cross-domain-policy>'
+      : '');
+    return;
+  }
+
+  // Routes de navigation interne Flash (site_nav.swf appelle /home, /bios, /games, /fearbook, etc.)
+  const FLASH_ROUTES = new Set([
+    '/', '/home', '/bios', '/students', '/explore', '/lounge', '/registration',
+    '/academics', '/athletics', '/arts', '/fearbook', '/games', '/calendar',
+    '/sweet1600', '/codeentry', '/videos', '/teen_scream', '/teen_scream_volume2',
+  ]);
+  // Routes de navigation interne Flash (100 % authentique shell.swf, zéro page recréée)
+  if (FLASH_ROUTES.has(urlPath) || /^\/bios(?:\/|_)[a-z0-9_]+$/i.test(urlPath)) {
+    urlPath = '/index.html';
+  }
+
+  const found = await resolveFile(urlPath);
+  if (!found) {
+    await logMissing(urlPath);
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end(`Not found: ${urlPath}`);
+    return;
+  }
+
+  const ext = path.extname(found.full).toLowerCase();
+  const contentType = MIME[ext] || (urlPath.endsWith('/xml') || urlPath.includes('/xml/') ? 'application/xml; charset=utf-8' : 'application/octet-stream');
+  const data = await fs.readFile(found.full);
+  res.writeHead(200, {
+    'Content-Type': contentType,
+    'Access-Control-Allow-Origin': '*',
+    'Cache-Control': 'no-cache',
+  });
+  res.end(data);
+});
+
+server.listen(PORT, '127.0.0.1', () => {
+  console.log(`Monster High 2013 (ComebackMH) -> http://localhost:${PORT}/`);
+  if (AUTOFETCH) console.log('Mode --autofetch actif : les assets manquants seront aspirés depuis Wayback et mis en cache dans site/.');
+});
