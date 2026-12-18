@@ -143,7 +143,77 @@ const CODE = `(function () {
       var cur = pages[idx];
       if (!cur) return;
 
-      if (cur.chapter === "toc") {
+      if (cur.chapter === "class_photos" && cur.file.indexOf("cp12") !== -1) {
+        // Champ exact "Enter your Freaky Flaw here!" (max 80 car.) + compteur 80 + bouton SAVE + photo GO!
+        var savedFlaw = loadSaved("mh_fb_class_flaw", "");
+        var savedPhoto = loadSaved("mh_fb_class_photo", "");
+
+        // Photo de classe personnalisée dans "Your photo here"
+        if (savedPhoto) {
+          var pImg = document.createElement("img");
+          pImg.id = "fb-cp-photo";
+          pImg.src = savedPhoto;
+          pImg.style.cssText =
+            "position:absolute;left:14.2%;top:30.2%;width:11.6%;height:16.4%;object-fit:cover;pointer-events:none;border:2px solid #fff;transform:rotate(-2deg);";
+          pageOverlay.appendChild(pImg);
+        }
+
+        // Bouton GO! -> choisir une photo depuis son PC (ou cycler les portraits Monster High)
+        var fileIn = document.createElement("input");
+        fileIn.type = "file";
+        fileIn.accept = "image/*";
+        fileIn.style.display = "none";
+        fileIn.addEventListener("change", function () {
+          var f = fileIn.files && fileIn.files[0];
+          if (!f) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            saveVal("mh_fb_class_photo", String(reader.result));
+            renderPageOverlay();
+          };
+          reader.readAsDataURL(f);
+        });
+        pageOverlay.appendChild(fileIn);
+
+        var goBtn = makeHotspot(pageOverlay, 16.0, 44.8, 7.8, 4.8, "Choisir ta photo de classe", function () {
+          fileIn.click();
+        });
+        goBtn.style.pointerEvents = "auto";
+
+        // Compteur de caractères restants (recouvre le "80" imprimé)
+        var counter = document.createElement("div");
+        counter.id = "fb-flaw-count";
+        counter.textContent = String(80 - savedFlaw.length);
+        counter.style.cssText =
+          "position:absolute;left:38.5%;top:28.3%;width:2.4%;height:2.4%;background:#ffffff;color:#444;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;text-align:right;line-height:14px;pointer-events:none;";
+        pageOverlay.appendChild(counter);
+
+        // Vrai champ texte éditable "Enter your Freaky Flaw here!"
+        var flawTa = document.createElement("textarea");
+        flawTa.id = "fb-freaky-flaw";
+        flawTa.maxLength = 80;
+        flawTa.placeholder = "Enter your Freaky Flaw here!";
+        flawTa.value = savedFlaw;
+        flawTa.style.cssText =
+          "position:absolute;left:27.8%;top:31.0%;width:12.6%;height:8.8%;pointer-events:auto;background:#ffffff;border:none;padding:4px 5px;color:#111;font-family:'Trebuchet MS',Arial,sans-serif;font-size:11.5px;font-weight:bold;line-height:1.25;text-align:center;resize:none;outline:none;user-select:text;overflow:hidden;";
+        flawTa.addEventListener("input", function () {
+          counter.textContent = String(80 - flawTa.value.length);
+          saveVal("mh_fb_class_flaw", flawTa.value);
+        });
+        pageOverlay.appendChild(flawTa);
+
+        // Bouton SAVE bleu sous la zone Freaky Flaw
+        var saveBtn = makeHotspot(pageOverlay, 31.2, 40.9, 9.6, 4.6, "Enregistrer ton Freaky Flaw", function () {
+          saveVal("mh_fb_class_flaw", flawTa.value);
+          counter.style.color = "#ec008c";
+          counter.textContent = "OK";
+          setTimeout(function () {
+            counter.style.color = "#444";
+            counter.textContent = String(80 - flawTa.value.length);
+          }, 900);
+        });
+        saveBtn.style.pointerEvents = "auto";
+      } else if (cur.chapter === "toc") {
         // Rendre les 5 titres de la Table of Contents cliquables directement sur la page de droite
         var tocLinks = [
           { top: 58.0, label: "Class Photos",     chapter: "class_photos" },
