@@ -106,14 +106,26 @@ function stickerSvg(type, accent) {
   </svg>`;
 }
 
+const HOT_FONT_PATH = path.resolve('site/sites/all/themes/monsterhigh/css/fonts/houseofterror-webfont.ttf');
+let cachedHotFontUri = null;
+function getHouseOfTerrorUri() {
+  if (cachedHotFontUri !== null) return cachedHotFontUri;
+  cachedHotFontUri = fs.existsSync(HOT_FONT_PATH)
+    ? `data:font/ttf;base64,${fs.readFileSync(HOT_FONT_PATH).toString('base64')}`
+    : '';
+  return cachedHotFontUri;
+}
+
 function buildHtml(bio, charDataUri, petDataUri) {
+  const hotFontUri = getHouseOfTerrorUri();
   const showHeaderSticker = bio.name.length <= 14;
-  const titleSize = bio.name.length > 20 ? 20 : bio.name.length > 16 ? 22 : 24;
+  const titleSize = bio.name.length > 20 ? 21 : bio.name.length > 16 ? 23 : 26;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <style>
+  ${hotFontUri ? `@font-face { font-family: 'HouseofTerrorRegular'; src: url('${hotFontUri}') format('truetype'); font-weight: normal; font-style: normal; }` : ''}
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 974px;
@@ -163,8 +175,8 @@ function buildHtml(bio, charDataUri, petDataUri) {
   .col-right-top { position: absolute; left: 682px; top: 242px; width: 236px; z-index: 6; }
   .col-right-mid { position: absolute; left: 576px; top: 656px; width: 348px; z-index: 6; }
   .title-main {
-    font-family: 'Franklin Gothic Demi Cond', 'Arial Narrow', Impact, sans-serif;
-    font-size: ${titleSize}px; font-weight: 900; line-height: 1.05; letter-spacing: -0.3px;
+    font-family: 'HouseofTerrorRegular', 'Franklin Gothic Demi Cond', 'Arial Narrow', Impact, sans-serif;
+    font-size: ${titleSize}px; font-weight: normal; line-height: 1.05; letter-spacing: 0.2px;
     color: #000000; margin-bottom: 3px;
   }
   .subtitle {
@@ -172,16 +184,16 @@ function buildHtml(bio, charDataUri, petDataUri) {
     font-size: 13.0px; font-weight: 700; line-height: 1.24; color: #111111; margin-bottom: 8px;
   }
   h2 {
-    font-family: 'Franklin Gothic Demi Cond', 'Arial Narrow', Impact, sans-serif;
-    font-size: 19.5px; font-weight: 900; line-height: 1.08; color: #000000;
-    margin-top: 8px; margin-bottom: 2px; letter-spacing: -0.3px; white-space: nowrap;
+    font-family: 'HouseofTerrorRegular', 'Franklin Gothic Demi Cond', 'Arial Narrow', Impact, sans-serif;
+    font-size: 21px; font-weight: normal; line-height: 1.08; color: #000000;
+    margin-top: 8px; margin-bottom: 2px; letter-spacing: 0.2px; white-space: nowrap;
   }
   p {
     font-family: 'Candara', 'Trebuchet MS', sans-serif;
     font-size: 12.2px; font-weight: 700; line-height: 1.22; color: #111111;
   }
   .skullette { position: absolute; left: 263px; top: 244px; width: 44px; height: 44px; z-index: 7; }
-  .header-sticker { position: absolute; left: 500px; top: 236px; width: 54px; height: 54px; z-index: 7; }
+  .header-sticker { position: absolute; left: 504px; top: 222px; width: 46px; height: 46px; z-index: 7; }
   .bolt-sticker { position: absolute; left: 266px; top: 666px; width: 40px; height: 60px; z-index: 7; }
 </style>
 </head>

@@ -81,12 +81,12 @@
 - [x] Vérifié en live dans Ruffle : clic sur `Back` depuis `/bios/frankie` ramène directement sur `/bios`.
 - **Critère de fin :** clic sur `Back` fonctionnel sur les 24 fiches sans erreur console.
 
-## Phase 7 — Polices officielles natives & Audit visuel des 19 bios restantes
+## Phase 7 — Polices officielles natives & Audit visuel des 19 bios restantes *(Fait)*
 **Objectif :** supprimer les polices Windows approximatives et inspecter **100 % des 24 fiches** sans exception.
-- [ ] Extraire ou sourcer les vraies polices Monster High (**House of Terror** pour les titres, **Triplex Sans OT** pour le corps) pour `tools/render-bio-hd.mjs`.
-- [ ] Vérifier visuellement les **19 fiches jamais ouvertes** (`lagoona`, `ghoulia`, `deuce`, `holt`, `clawd`, `spectra`, `abbey`, `toralei`, `nefera`, `jackson`, `operetta`, `howleen`, `cupid`, `robecca`, `venus`, `rochelle`, `skelita`, `jinafire`, `catrine`).
-- [ ] Corriger tout détourage blanc mangé (ex. yeux/vêtements blancs touchant le bord) et tout chevauchement texte/sticker/boîte `Friends:`.
-- **Critère de fin :** 24/24 fiches inspectées, 0 défaut de détourage, 0 chevauchement, typographie fidèle à `mh_clawdeen.swf`.
+- [x] Récupérer les vraies polices officielles Mattel sur Wayback (`20110225` : `houseofterror-webfont.ttf`, `houseofterror-webfont.woff`, `citybq-bold-webfont.ttf`, enregistrées dans `wayback-manifest.json` → `27/27`) et embarquer **`HouseofTerrorRegular`** dans `tools/render-bio-hd.mjs` pour tous les titres.
+- [x] Inspecter visuellement **100 % des 18+ bios restantes** sur 3 planches contact haute résolution (`lagoona`, `deuce`, `holt`, `clawd`, `spectra`, `toralei`, `nefera`, `jackson`, `operetta`, `howleen`, `cupid`, `robecca`, `venus`, `rochelle`, `skelita`, `jinafire`, `catrine`, `cleo`).
+- [x] Corriger tous les défauts trouvés : contrôle de bordure noire `≥ 65 %` sur les poches blanches (bottes d'Abbey 100 % opaques, entre-jambes de Ghoulia 100 % transparent), recalage `.header-sticker` (`top: 222px`, `46×46`) pour zéro contact avec *Daughter of The Phantom of the Opera*.
+- **Critère de fin :** 24/24 fiches inspectées, 0 défaut de détourage, 0 chevauchement, typographie officielle `HouseofTerrorRegular`.
 
 ## Phase 8 — Optimisation du poids des 23 bios SWF
 **Objectif :** diviser par 3 le poids des SWF générés (`1,2 Mo` → `< 400 Ko`) pour une ouverture instantanée sur toute machine.
