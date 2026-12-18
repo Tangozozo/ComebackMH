@@ -194,7 +194,7 @@ function parsePngDimensions(buf) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
-function patchProfileSwf(baseSwfPath, pngPath, outSwfPath, { yOffset = 214, targetWidth = 974, backX = 6, backY = 792, backScale = 1.12, hd = false } = {}) {
+function patchProfileSwf(baseSwfPath, pngPath, outSwfPath, { yOffset = 214, targetWidth = 974, backX = 6, backY = 792, backScale = 1.12, hd = false, clean = false } = {}) {
   const raw = fs.readFileSync(baseSwfPath);
   const sig = raw.subarray(0, 3).toString('ascii');
   const ver = raw[3];
@@ -213,9 +213,10 @@ function patchProfileSwf(baseSwfPath, pngPath, outSwfPath, { yOffset = 214, targ
   const SHAPE_ID = 201;
   const bmpTag = buildDefineBitsPNG(BITMAP_ID, pngBuf);
   const shapeTag = buildBitmapRectShape(SHAPE_ID, BITMAP_ID, width, height);
-  // In --hd mode, place at depth 100 (BELOW native vector findonline_mc at depth 117 & back_btn at depth 281)
-  const placeDepth = hd ? 100 : 279;
-  const placeY = hd ? 0 : yOffset;
+  // In --clean mode (full sections like Fearbook/Lounge), place at depth 279 over everything;
+  // in --hd bio mode, place at depth 100 (BELOW native vector findonline_mc=117 & back_btn=281).
+  const placeDepth = clean ? 279 : hd ? 100 : 279;
+  const placeY = (hd || clean) ? 0 : yOffset;
   const placeTag = buildPlaceObject2(placeDepth, SHAPE_ID, { scaleX: scale, scaleY: scale, tx: 0, ty: placeY });
 
   // Walk top-level tags, inject bmpTag + shapeTag right before Sprite 95 (profile_mc)
@@ -243,7 +244,7 @@ function patchProfileSwf(baseSwfPath, pngPath, outSwfPath, { yOffset = 214, targ
       const subTags = [];
       let so = 4;
       let placed = false;
-      const keepDepths = hd ? new Set([117, 277]) : new Set([1, 117, 277]);
+      const keepDepths = (hd || clean) ? new Set([117, 277]) : new Set([1, 117, 277]);
       while (so < data.length) {
         const sStart = so;
         const sh = data.readUInt16LE(so);
@@ -263,13 +264,25 @@ function patchProfileSwf(baseSwfPath, pngPath, outSwfPath, { yOffset = 214, targ
         if (sc === 26 || sc === 70) {
           const depth = sPayload.readUInt16LE(sc === 70 ? 2 : 1);
           if (!keepDepths.has(depth)) continue;
+          if (clean && depth === 117) {
+            // Move findonline_mc off-stage in --clean mode so it never peeks below y=844
+            const hdr117 = Buffer.alloc(5);
+            hdr117[0] = 0x26; // HasCharacter | HasMatrix | HasName
+            hdr117.writeUInt16LE(117, 1);
+            hdr117.writeUInt16LE(87, 3);
+            subTags.push(makeTag(26, Buffer.concat([hdr117, encodeMatrix({ scaleX: 0.01, scaleY: 0.01, tx: -500, ty: -500 }), Buffer.from('findonline_mc\0', 'ascii')])));
+            continue;
+          }
         }
         subTags.push(data.subarray(sStart, so));
         if (sc === 0) break;
       }
       outTags.push(makeTag(39, Buffer.concat([spritePrefix, ...subTags])));
       injected = true;
-    } else if (!hd && code === 26 && data.length >= 5 && data.readUInt16LE(3) === 100) {
+    } else if (clean && code === 26 && data.length >= 5 && data.readUInt16LE(3) === 100) {
+      // Move back_btn off-stage in --clean mode (keeps AS3 reference valid without showing a floating Back button)
+      outTags.push(buildPlaceBackBtn(281, 100, { scaleX: 0.01, scaleY: 0.01, tx: -500, ty: -500 }));
+    } else if (!hd && !clean && code === 26 && data.length >= 5 && data.readUInt16LE(3) === 100) {
       // Reposition real interactive back_btn cleanly over the baked-in Back button (screenshot mode only)
       outTags.push(buildPlaceBackBtn(281, 100, { scaleX: backScale, scaleY: backScale, tx: backX, ty: backY }));
     } else {
@@ -305,6 +318,7 @@ function patchProfileSwf(baseSwfPath, pngPath, outSwfPath, { yOffset = 214, targ
     scale: +scale.toFixed(4),
     yOffset: placeY,
     hd,
+    clean,
     swfBytes: 8 + compressed.length,
   };
 }
@@ -317,18 +331,20 @@ const getArg = (flag, fallback) => {
 };
 const slug = getArg('--slug', null);
 const img = getArg('--image', null);
+const customOut = getArg('--out', null);
 const yOffset = Number(getArg('--y', '214'));
 const targetWidth = Number(getArg('--width', '974'));
 const backX = Number(getArg('--back-x', '6'));
 const backY = Number(getArg('--back-y', '792'));
 const backScale = Number(getArg('--back-scale', '1.12'));
 const hd = args.includes('--hd');
+const clean = args.includes('--clean');
 
-if (!slug || !img) {
-  console.error('Usage: node tools/build-bio-swf.mjs --slug <slug> --image <path.png> [--hd] [--y 214] [--width 974]');
+if ((!slug && !customOut) || !img) {
+  console.error('Usage: node tools/build-bio-swf.mjs --slug <slug>|--out <out.swf> --image <path.png> [--hd] [--clean]');
   process.exit(1);
 }
 
-const outPath = path.resolve(`site/assets/en-US/pages/bios_${slug}/mh_${slug}.swf`);
-const info = patchProfileSwf(BASE_SWF, path.resolve(img), outPath, { yOffset, targetWidth, backX, backY, backScale, hd });
-console.log('Generated bio SWF:', info);
+const outPath = customOut ? path.resolve(customOut) : path.resolve(`site/assets/en-US/pages/bios_${slug}/mh_${slug}.swf`);
+const info = patchProfileSwf(BASE_SWF, path.resolve(img), outPath, { yOffset, targetWidth, backX, backY, backScale, hd, clean });
+console.log('Generated SWF:', info);
