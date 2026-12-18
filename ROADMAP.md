@@ -12,10 +12,10 @@
 | **Noyau Flash global** | — | **Fait (100 %)** | `shell.swf`, `loader_anim.swf`, `site_nav.swf`, `shared_assets.swf`, `sound_bank.swf`, `character_animations.swf`, `cda_si.swf`, `global_config.xml`, `global_text.xml`, `global_tracking.xml`, `/user/xml/0`. |
 | **Accueil (`/home`)** | `/home` | **Partiel (80 %)** | Intro `2 0 1 3`, nav, campus, iCoffin, 4 cartes promos, School Spirit Meter OK. Manquent : slides CDA (`cda_*.swf`), avatars iCoffin (`/files/icon_twitter_*.png`), 4 vignettes promos. |
 | **Students (`/bios`)** | `/bios` | **Fait (100 %)** | `bios_content.swf` + `bios/data.xml` — Class Roster complet, 18/18 requêtes `200 OK`, 0 404. |
-| **Fiches Bios individuelles** | `/bios/<slug>` | **Partiel (1/24)** | **Clawdeen Wolf** (`bios_clawdeen/mh_clawdeen.swf`, 285 Ko) 100 % fonctionnelle. **23 autres goules** absentes de Wayback → piste Flashpoint / Lost Media. |
-| **Games (`/games`)** | `/games` | **Partiel (65 %)** | `games_content.swf` + `/game/xml` + `/game/xml/featured` OK. **8/21 mini-jeux SWF officiels** téléchargés depuis Archive.org (`photoshoot` vérifié jouable). Manquent : sous-assets multi-SWF de certains jeux, 13 jeux restants, ~22 vignettes du carrousel. |
-| **Autres pages menu** | `/fearbook`, `/lounge`, `/arts`, `/registration`, `/academics`, `/athletics`, `/explore` | **À récupérer (0 %)** | HTML 2013 archivés sur Wayback, mais leurs SWF ne sont pas sur Wayback → piste Flashpoint / archives communautaires. |
-| **Machine à remonter le temps G1** | `?era=2010..2015` | **À faire (0 %)** | Architecture d'overlays `site/eras/<ere>/` à mettre en place. |
+| **Fiches Bios individuelles** | `/bios/<slug>` | **Fait (24/24)** | **Clawdeen Wolf** (`mh_clawdeen.swf`, 285 Ko) 100 % original + **23 vrais SWF Flash 9 HD 2×** (`tools/build-all-bios.mjs`) clonant `com.mh.BaseProfile`, cahier montant derrière les onglets bleus, artworks HD officiels et boutons vectoriels natifs `Back` / `Find Online`. |
+| **Games (`/games`)** | `/games` | **Fait (18 jeux)** | `games_content.swf` + `/game/xml` + **18 vrais jeux officiels Monster High G1** (~460 Mo d'Archive.org + Flashpoint), 7 miniatures réelles branchées, login `fear-a-mid` contourné en local. |
+| **Autres pages menu** | `/fearbook`, `/lounge`, `/arts`, `/registration`, `/academics`, `/athletics`, `/explore` | **Lost Media (0 %)** | HTML 2013 archivés sur Wayback, mais SWF absents de Wayback, Flashpoint et archives publiques (`LOST_MEDIA.md`). |
+| **Machine à remonter le temps G1** | `?era=2010..2015` | **Partiel (2013 ↔ 2014 FR)** | Moteur d'overlays `site/eras/<ere>/` actif dans `server.mjs` + sélecteur discret en pied de page ; ère `2014` FR HTML5 authentique (*Casta and The Spells*) intégrée. |
 | **Repo GitHub & Doc RE** | `Tangozozo/ComebackMH` | **Fait (100 %)** | Poussé sur `main` (`README.md`, `REVERSE_ENGINEERING.md`, `ROADMAP.md`, `server.mjs`, `tools/`, `site/` ignoré). |
 
 ---
