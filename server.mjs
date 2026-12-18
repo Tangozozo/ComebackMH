@@ -130,8 +130,10 @@ const server = http.createServer(async (req, res) => {
     '/academics', '/athletics', '/arts', '/fearbook', '/games', '/calendar',
     '/sweet1600', '/codeentry', '/videos', '/teen_scream', '/teen_scream_volume2',
   ]);
-  // Routes de navigation interne Flash (100 % authentique shell.swf, zéro page recréée)
-  if (FLASH_ROUTES.has(urlPath) || /^\/bios(?:\/|_)[a-z0-9_]+$/i.test(urlPath)) {
+  // Routes des vrais mini-jeux SWF officiels (cliqués depuis /games ou /home)
+  if (/^\/games\/[a-z0-9_-]+$/i.test(urlPath) || urlPath === '/catacombs' || urlPath === '/catacombs/' || urlPath === '/node/5445') {
+    urlPath = '/play-game.html';
+  } else if (FLASH_ROUTES.has(urlPath) || /^\/bios(?:\/|_)[a-z0-9_]+$/i.test(urlPath)) {
     urlPath = '/index.html';
   }
 
