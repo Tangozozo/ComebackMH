@@ -321,78 +321,173 @@ function processArt(canvasId, dataUri, addWhiteOutline) {
       const dx = Math.round((cw - dw) / 2);
       const dy = Math.round((ch - dh) / 2);
 
-      const tmp = document.createElement('canvas');
-      tmp.width = cw; tmp.height = ch;
-      const tctx = tmp.getContext('2d');
-      tctx.drawImage(img, dx, dy, dw, dh);
+      // Détourage à la résolution NATIVE non redimensionnée (zéro flou bilinéaire sur les contours)
+      const nw = img.width, nh = img.height;
+      const nat = document.createElement('canvas');
+      nat.width = nw; nat.height = nh;
+      const nctx = nat.getContext('2d');
+      nctx.drawImage(img, 0, 0);
 
-      const im = tctx.getImageData(0, 0, cw, ch);
+      const im = nctx.getImageData(0, 0, nw, nh);
       const d = im.data;
-      const visited = new Uint8Array(cw * ch);
+      const bg = new Uint8Array(nw * nh);
       const stack = [];
       const isBg = (i) => {
         if (d[i + 3] < 20) return true;
         return d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235;
       };
-      for (let x = 0; x < cw; x++) { stack.push(x, (ch - 1) * cw + x); }
-      for (let y = 0; y < ch; y++) { stack.push(y * cw, y * cw + cw - 1); }
+      for (let x = 0; x < nw; x++) { stack.push(x, (nh - 1) * nw + x); }
+      for (let y = 0; y < nh; y++) { stack.push(y * nw, y * nw + nw - 1); }
 
       while (stack.length) {
         const idx = stack.pop();
-        if (visited[idx]) continue;
-        visited[idx] = 1;
+        if (bg[idx]) continue;
         const p = idx * 4;
         if (!isBg(p)) continue;
+        bg[idx] = 1;
         d[p + 3] = 0;
-        const x = idx % cw, y = (idx / cw) | 0;
-        if (x > 0 && !visited[idx - 1]) stack.push(idx - 1);
-        if (x < cw - 1 && !visited[idx + 1]) stack.push(idx + 1);
-        if (y > 0 && !visited[idx - cw]) stack.push(idx - cw);
-        if (y < ch - 1 && !visited[idx + cw]) stack.push(idx + cw);
+        const x = idx % nw, y = (idx / nw) | 0;
+        if (x > 0 && !bg[idx - 1]) stack.push(idx - 1);
+        if (x < nw - 1 && !bg[idx + 1]) stack.push(idx + 1);
+        if (y > 0 && !bg[idx - nw]) stack.push(idx - nw);
+        if (y < nh - 1 && !bg[idx + nw]) stack.push(idx + nw);
       }
 
-      // 2e passe : détecter et vider les grandes poches blanches fermées (entre jambes/bras)
-      // UNIQUEMENT si >= 65 % du périmètre touche un trait d'encre noir (lum < 115) — préserve ainsi
-      // à 100 % les vêtements/fourrures blanches ombrées en pastel (ex: bottes d'Abbey, fourrure de Catrine).
       if (addWhiteOutline) {
-        const isPureWhite = (i) => d[i + 3] > 200 && d[i] > 248 && d[i + 1] > 248 && d[i + 2] > 248;
-        const seen = new Uint8Array(cw * ch);
-        for (let start = 0; start < cw * ch; start++) {
-          if (seen[start] || !isPureWhite(start * 4)) continue;
+        // 1b. Ombres de sol gris pâle collées au bas (ex: Cupid) + ovales d'ombre déconnectés (ex: Spectra)
+        const minShadowY = Math.floor(nh * 0.88);
+        const sStack = [];
+        for (let y = minShadowY; y < nh; y++) {
+          for (let x = 0; x < nw; x++) {
+            const idx = y * nw + x;
+            if (bg[idx]) continue;
+            const p = idx * 4;
+            const r = d[p], g = d[p + 1], b = d[p + 2];
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            const sat = Math.max(r, g, b) - Math.min(r, g, b);
+            if (lum > 175 && sat < 22) {
+              const adjBg = (x > 0 && bg[idx - 1]) || (x < nw - 1 && bg[idx + 1]) || (y > 0 && bg[idx - nw]) || (y < nh - 1 && bg[idx + nw]);
+              if (adjBg) sStack.push(idx);
+            }
+          }
+        }
+        while (sStack.length) {
+          const idx = sStack.pop();
+          if (bg[idx]) continue;
+          const x = idx % nw, y = (idx / nw) | 0;
+          if (y < minShadowY) continue;
+          const p = idx * 4;
+          const r = d[p], g = d[p + 1], b = d[p + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const sat = Math.max(r, g, b) - Math.min(r, g, b);
+          if (lum <= 175 || sat >= 22) continue;
+          bg[idx] = 1;
+          d[p + 3] = 0;
+          if (x > 0 && !bg[idx - 1]) sStack.push(idx - 1);
+          if (x < nw - 1 && !bg[idx + 1]) sStack.push(idx + 1);
+          if (y > minShadowY && !bg[idx - nw]) sStack.push(idx - nw);
+          if (y < nh - 1 && !bg[idx + nw]) sStack.push(idx + nw);
+        }
+
+        // Supprime les îlots d'ombre au sol totalement déconnectés (y > 85 % hauteur, ex: Spectra)
+        const fgSeen = new Uint8Array(nw * nh);
+        for (let start = 0; start < nw * nh; start++) {
+          if (bg[start] || fgSeen[start]) continue;
           const comp = [];
           const q = [start];
-          let borderTotal = 0;
-          let borderDark = 0;
+          let minY = nh;
+          fgSeen[start] = 1;
+          while (q.length) {
+            const cur = q.pop();
+            comp.push(cur);
+            const x = cur % nw, y = (cur / nw) | 0;
+            if (y < minY) minY = y;
+            if (x > 0 && !bg[cur - 1] && !fgSeen[cur - 1]) { fgSeen[cur - 1] = 1; q.push(cur - 1); }
+            if (x < nw - 1 && !bg[cur + 1] && !fgSeen[cur + 1]) { fgSeen[cur + 1] = 1; q.push(cur + 1); }
+            if (y > 0 && !bg[cur - nw] && !fgSeen[cur - nw]) { fgSeen[cur - nw] = 1; q.push(cur - nw); }
+            if (y < nh - 1 && !bg[cur + nw] && !fgSeen[cur + nw]) { fgSeen[cur + nw] = 1; q.push(cur + nw); }
+          }
+          if (minY > nh * 0.85 && comp.length < nw * nh * 0.08) {
+            for (let k = 0; k < comp.length; k++) { bg[comp[k]] = 1; d[comp[k] * 4 + 3] = 0; }
+          }
+        }
+
+        // 2e passe : poches blanches intérieures (entre jambes/bras/queue/bandelettes/couettes)
+        // Mesure le ratio d'encre noire (lum < 110) dans un rayon de 3 px au-delà du halo d'anti-aliasing :
+        // >= 96 % = vrai fond blanc fermé ; <= 89 % = vêtement/fourrure/peau blanche (bottes d'Abbey, jupe Draculaura, etc.).
+        const isPureWhite = (i) => {
+          if (d[i + 3] < 200) return false;
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          return r > 240 && g > 240 && b > 240 && (Math.max(r, g, b) - Math.min(r, g, b)) < 12;
+        };
+        const seen = new Uint8Array(nw * nh);
+        for (let start = 0; start < nw * nh; start++) {
+          if (bg[start] || seen[start] || !isPureWhite(start * 4)) continue;
+          const comp = [];
+          const border = [];
+          const borderMark = new Uint8Array(nw * nh);
+          const q = [start];
           seen[start] = 1;
           while (q.length) {
             const cur = q.pop();
             comp.push(cur);
-            const x = cur % cw, y = (cur / cw) | 0;
+            const x = cur % nw, y = (cur / nw) | 0;
             const nbs = [
               x > 0 ? cur - 1 : -1,
-              x < cw - 1 ? cur + 1 : -1,
-              y > 0 ? cur - cw : -1,
-              y < ch - 1 ? cur + cw : -1
+              x < nw - 1 ? cur + 1 : -1,
+              y > 0 ? cur - nw : -1,
+              y < nh - 1 ? cur + nw : -1
             ];
             for (let k = 0; k < 4; k++) {
               const nb = nbs[k];
-              if (nb < 0) continue;
-              const np = nb * 4;
-              if (isPureWhite(np)) {
+              if (nb < 0 || bg[nb]) continue;
+              if (isPureWhite(nb * 4)) {
                 if (!seen[nb]) { seen[nb] = 1; q.push(nb); }
-              } else if (d[np + 3] > 200) {
-                borderTotal++;
-                const lum = 0.299 * d[np] + 0.587 * d[np + 1] + 0.114 * d[np + 2];
-                if (lum < 115) borderDark++;
+              } else if (!borderMark[nb]) {
+                borderMark[nb] = 1;
+                border.push(nb);
               }
             }
           }
-          if (comp.length >= 650 && borderTotal > 0 && (borderDark / borderTotal) >= 0.65) {
-            for (let k = 0; k < comp.length; k++) d[comp[k] * 4 + 3] = 0;
+          if (comp.length < 150 || border.length === 0) continue;
+          let borderDark = 0;
+          for (let b = 0; b < border.length; b++) {
+            const bi = border[b];
+            const bx = bi % nw, by = (bi / nw) | 0;
+            let foundDark = false;
+            for (let oy = -3; oy <= 3 && !foundDark; oy++) {
+              const ny = by + oy;
+              if (ny < 0 || ny >= nh) continue;
+              for (let ox = -3; ox <= 3; ox++) {
+                const nx = bx + ox;
+                if (nx < 0 || nx >= nw) continue;
+                const np = (ny * nw + nx) * 4;
+                if (d[np + 3] < 200) continue;
+                const lum = 0.299 * d[np] + 0.587 * d[np + 1] + 0.114 * d[np + 2];
+                if (lum < 110) { foundDark = true; break; }
+              }
+            }
+            if (foundDark) borderDark++;
+          }
+          if ((borderDark / border.length) >= 0.96) {
+            for (let k = 0; k < comp.length; k++) { bg[comp[k]] = 1; d[comp[k] * 4 + 3] = 0; }
+            // Nettoie le liseré blanc anti-aliasé de 1 px autour de la poche vidée
+            for (let b = 0; b < border.length; b++) {
+              const np = border[b] * 4;
+              if (d[np] > 210 && d[np + 1] > 210 && d[np + 2] > 210) {
+                bg[border[b]] = 1;
+                d[np + 3] = 0;
+              }
+            }
           }
         }
       }
-      tctx.putImageData(im, 0, 0);
+      nctx.putImageData(im, 0, 0);
+
+      const tmp = document.createElement('canvas');
+      tmp.width = cw; tmp.height = ch;
+      const tctx = tmp.getContext('2d');
+      tctx.drawImage(nat, dx, dy, dw, dh);
 
       if (addWhiteOutline) {
         const sil = document.createElement('canvas');
@@ -402,7 +497,7 @@ function processArt(canvasId, dataUri, addWhiteOutline) {
         sctx.globalCompositeOperation = 'source-in';
         sctx.fillStyle = '#ffffff';
         sctx.fillRect(0, 0, cw, ch);
-        const r = 7;
+        const r = 6;
         for (let a = 0; a < 16; a++) {
           const rad = (a / 16) * Math.PI * 2;
           ctx.drawImage(sil, Math.round(Math.cos(rad) * r), Math.round(Math.sin(rad) * r));
