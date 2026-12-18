@@ -10,6 +10,7 @@ Projet de rétro-ingénierie et de préservation locale du site officiel **Monst
 
 - **[REVERSE_ENGINEERING.md](REVERSE_ENGINEERING.md)** — Documentation technique complète : architecture Drupal 6 + `shell.swf` (Smashing Ideas), décompilation zlib, contournements Archive.org, validation *magic bytes*, échecs rencontrés et solutions.
 - **[ROADMAP.md](ROADMAP.md)** — Feuille de route détaillée par phase (bios, mini-jeux, Flashpoint, multi-époques G1 2010–2015, persistance locale).
+- **[LOST_MEDIA.md](LOST_MEDIA.md)** — Liste officielle *Wanted SWF* des fichiers d'origine encore recherchés (23 bios, Fearbook, pages du menu, 6 activités, slides CDA) à partager avec les communautés de préservation.
 
 ---
 

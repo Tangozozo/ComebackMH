@@ -84,15 +84,16 @@ Cibles exactes : `skulltastic-survival`, `food-fright`, `fear-a-mid` (`qbert`), 
 
 ---
 
-## Phase 4 — Chasse Lost Media (23 Fiches Bios, Fearbook, Lounge, Arts, Registration)
-**Objectif** : retrouver les vrais `.swf` d'origine absents de Wayback (et potentiellement de Flashpoint) :
+## Phase 4 — Chasse Lost Media (23 Fiches Bios, Fearbook, Lounge, Arts, Registration) *(Audit automatisé terminé — dossier `LOST_MEDIA.md` prêt)*
+**Objectif** : retrouver les vrais `.swf` d'origine absents de Wayback et Flashpoint :
 - **23 fiches bios** (`bios_<nom>/mh_<nom>.swf` — seul `mh_clawdeen.swf` est actuellement sauvé)
 - **Pages du menu** : `fearbook` (`Fearbook.swf`, `Fearbook_Shell.swf`, `pages/Fearbook_*.swf`, `soundBank.swf`), `lounge` (`lounge_content.swf`), `arts` (`arts_content.swf`), `registration` (`registration_content.swf`), `academics` (`academics_content.swf`), `athletics` (`athletics_content.swf`), `explore` (`explore_content.swf`), `sweet1600` (`sweet1600_content.swf`), `codeentry` (`code_entry_content.swf`).
 
 ### Plan d'enquête ciblée
-- [ ] Fouiller les discussions **Lost Media Wiki**, **r/MonsterHigh**, **r/FlashpointArchive** et les dépôts Internet Archive communautaires (WARC/ZIP de fans 2010–2014).
-- [ ] Vérifier les anciens CDN Mattel/Akamai (`mattel.edgesuite.net`, `s7d2.scene7.com`, `play.monsterhigh.com`, `cdn.monsterhigh.com`, `content.monsterhigh.com`) sur Wayback au cas où certains SWF y étaient miroités.
-- [ ] Maintenir une **liste officielle "Wanted SWF"** dans `LOST_MEDIA.md` (chemins exacts attendus par `global_config.xml`) à partager avec les communautés de préservation.
+- [x] Sondage des anciens CDN Mattel/Akamai (`play.monsterhigh.com` en `en-us`/`en-ca`/`fr-fr`/`de-de`, `cdn.monsterhigh.com`, `content.monsterhigh.com`, `mattel.edgesuite.net`) via `tools/hunt-cdn-lostmedia.mjs` (93 URLs) : `0` nouveau SWF valide.
+- [x] Enquête web sur Lost Media Wiki, `r/MonsterHigh`, `r/lostmedia` et `r/FlashpointArchive` : confirmé que le site Flash G1 (`Fearbook`, bios individuelles) est un sujet Lost Media actif sans dump public complet à ce jour.
+- [x] Liste officielle **"Wanted SWF"** rédigée dans [`LOST_MEDIA.md`](LOST_MEDIA.md) (chemins exacts attendus par `global_config.xml`) prête à partager sur Discord Flashpoint, `r/MonsterHigh` et Lost Media Wiki.
+- [ ] Intégrer chaque SWF retrouvé par la communauté à son chemin exact dans `site/assets/en-US/pages/...`.
 
 **Critère de fin** : chaque SWF retrouvé est immédiatement déposé à son chemin exact dans `site/assets/en-US/pages/...` et validé dans Ruffle.
 
