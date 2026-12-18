@@ -59,10 +59,11 @@ const CODE = `(function () {
    *    + My Memories éditable + Autographs signables + liens Table of Contents
    * ========================================================================= */
   function mountFearbook(host) {
-    var layer = makeLayer(host, 224, 10, 954, 620);
+    // Ratio exact 975x640 -> 954x626 (zéro rognage sur les pointes des rubans roses en bas)
+    var layer = makeLayer(host, 224, 10, 954, 626);
     var img = document.createElement("img");
     img.style.cssText =
-      "width:954px;height:620px;object-fit:cover;display:block;transition:opacity 0.14s ease,transform 0.14s ease;";
+      "width:954px;height:626px;object-fit:contain;display:block;transition:opacity 0.14s ease,transform 0.14s ease;";
     layer.appendChild(img);
 
     // Conteneur dynamique pour les zones interactives propres à chaque page (TOC, My Memories, Autographs)
@@ -70,6 +71,13 @@ const CODE = `(function () {
     pageOverlay.id = "fb-page-overlay";
     pageOverlay.style.cssText = "position:absolute;inset:0;pointer-events:none;";
     layer.appendChild(pageOverlay);
+
+    // Barre vectorielle ultra-nette des 6 onglets roses (remplace les rubans basse-résolution rognés en bas)
+    var tabBar = document.createElement("div");
+    tabBar.id = "fb-ribbon-bar";
+    tabBar.style.cssText =
+      "position:absolute;left:0;right:0;bottom:0;height:70px;z-index:25;pointer-events:none;";
+    layer.appendChild(tabBar);
 
     var pages = [];
     var chapters = {};
@@ -243,10 +251,23 @@ const CODE = `(function () {
       }
     }
 
+    function updateRibbonTabs() {
+      var activeChapter = inMemories ? "my_memories" : (pages[idx] ? pages[idx].chapter : "class_photos");
+      tabBar.querySelectorAll("button[data-ch]").forEach(function (btn) {
+        var isAct = btn.getAttribute("data-ch") === activeChapter;
+        btn.style.background = isAct
+          ? "radial-gradient(ellipse at 50% 45%, #fff9c4 0%, #ff85c0 42%, #ec008c 78%, #b8006b 100%)"
+          : "repeating-linear-gradient(135deg, #f21c97 0px, #f21c97 3px, #d90b82 3px, #d90b82 6px)";
+        btn.style.filter = isAct ? "drop-shadow(0 0 6px rgba(255,240,150,0.85))" : "drop-shadow(0 2px 3px rgba(0,0,0,0.8))";
+        btn.style.transform = isAct ? "translateY(-2px)" : "translateY(0)";
+      });
+    }
+
     function openMemories() {
       inMemories = true;
       if (pages[chapters.toc || 0]) img.src = pages[chapters.toc || 0].file;
       renderPageOverlay();
+      updateRibbonTabs();
     }
 
     function show(newIdx, dir) {
@@ -265,6 +286,7 @@ const CODE = `(function () {
         img.style.transform = "scaleX(1)";
       }, 180);
       renderPageOverlay();
+      updateRibbonTabs();
     }
 
     fetch("/assets/fearbook-pages/manifest.json")
@@ -284,21 +306,38 @@ const CODE = `(function () {
       show(chapters.toc !== undefined ? chapters.toc : 0, 0);
     });
 
-    // Les 6 onglets roses en bas du Fearbook
+    // Les 6 onglets roses vectoriels haute définition en bas du Fearbook
     var tabDefs = [
-      { left: 6.2,  w: 13.2, label: "Table of Contents", chapter: "toc" },
-      { left: 20.8, w: 13.2, label: "Class Photos",      chapter: "class_photos" },
-      { left: 35.4, w: 13.2, label: "My Memories",       chapter: "my_memories" },
-      { left: 50.0, w: 13.2, label: "Most Likely",       chapter: "most_likely" },
-      { left: 64.6, w: 13.2, label: "Sports and Clubs",  chapter: "sports_and_clubs" },
-      { left: 79.2, w: 13.8, label: "Autographs",        chapter: "autographs" }
+      { left: 6.1,  w: 13.4, label: "Table of Contents", html: "TABLE OF<br>CONTENTS", chapter: "toc" },
+      { left: 20.6, w: 13.4, label: "Class Photos",      html: "CLASS<br>PHOTOS",     chapter: "class_photos" },
+      { left: 35.1, w: 13.4, label: "My Memories",       html: "MY MEMORIES",         chapter: "my_memories" },
+      { left: 49.6, w: 13.4, label: "Most Likely",       html: "MOST<br>LIKELY",      chapter: "most_likely" },
+      { left: 64.1, w: 13.4, label: "Sports and Clubs",  html: "SPORTS AND<br>CLUBS", chapter: "sports_and_clubs" },
+      { left: 78.6, w: 13.8, label: "Autographs",        html: "AUTOGRAPHS",          chapter: "autographs" }
     ];
     tabDefs.forEach(function (t) {
-      makeHotspot(layer, t.left, 88.5, t.w, 10.5, t.label, function () {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.title = t.label;
+      btn.setAttribute("aria-label", t.label);
+      btn.setAttribute("data-ch", t.chapter);
+      btn.innerHTML = t.html;
+      btn.style.cssText =
+        "position:absolute;left:" + t.left + "%;bottom:0;width:" + t.w + "%;height:68px;pointer-events:auto;cursor:pointer;" +
+        "border:none;border-top:2px solid #ff74c4;padding:6px 4px 16px;color:#ffffff;" +
+        "font-family:'Franklin Gothic Demi Cond','Arial Narrow',Impact,sans-serif;font-size:15px;font-weight:900;line-height:1.05;letter-spacing:0.3px;" +
+        "text-align:center;display:flex;align-items:center;justify-content:center;" +
+        "text-shadow:-1.5px -1.5px 0 #111,1.5px -1.5px 0 #111,-1.5px 1.5px 0 #111,1.5px 1.5px 0 #111,0 2px 3px #000;" +
+        "clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transition:transform 0.12s ease,filter 0.12s ease;";
+      btn.addEventListener("mouseenter", function () { btn.style.filter = "brightness(1.15) drop-shadow(0 0 6px #ff74c4)"; });
+      btn.addEventListener("mouseleave", function () { updateRibbonTabs(); });
+      btn.addEventListener("click", function () {
         if (t.chapter === "my_memories") openMemories();
         else if (chapters[t.chapter] !== undefined) show(chapters[t.chapter], 1);
       });
+      tabBar.appendChild(btn);
     });
+    updateRibbonTabs();
 
     // Navigation clavier ← / → (désactivée pendant la saisie dans un champ texte)
     window.addEventListener("keydown", function (e) {
