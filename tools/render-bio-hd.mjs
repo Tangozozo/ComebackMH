@@ -338,6 +338,40 @@ function processArt(canvasId, dataUri, addWhiteOutline) {
         if (y > 0 && !visited[idx - cw]) stack.push(idx - cw);
         if (y < ch - 1 && !visited[idx + cw]) stack.push(idx + cw);
       }
+
+      // 2e passe : détecter et vider les grandes poches blanches fermées (ex: entre deux jambes ou sous un bras)
+      // Seuil strict (R,G,B > 248 et aire >= 650 px) pour ne jamais toucher les yeux, dents ou bouts de chaussures
+      if (addWhiteOutline) {
+        const isPureWhite = (i) => d[i + 3] > 200 && d[i] > 248 && d[i + 1] > 248 && d[i + 2] > 248;
+        const seen = new Uint8Array(cw * ch);
+        for (let start = 0; start < cw * ch; start++) {
+          if (seen[start] || !isPureWhite(start * 4)) continue;
+          const comp = [];
+          const q = [start];
+          seen[start] = 1;
+          while (q.length) {
+            const cur = q.pop();
+            comp.push(cur);
+            const x = cur % cw, y = (cur / cw) | 0;
+            const nbs = [
+              x > 0 ? cur - 1 : -1,
+              x < cw - 1 ? cur + 1 : -1,
+              y > 0 ? cur - cw : -1,
+              y < ch - 1 ? cur + cw : -1
+            ];
+            for (let k = 0; k < 4; k++) {
+              const nb = nbs[k];
+              if (nb >= 0 && !seen[nb] && isPureWhite(nb * 4)) {
+                seen[nb] = 1;
+                q.push(nb);
+              }
+            }
+          }
+          if (comp.length >= 650) {
+            for (let k = 0; k < comp.length; k++) d[comp[k] * 4 + 3] = 0;
+          }
+        }
+      }
       tctx.putImageData(im, 0, 0);
 
       if (addWhiteOutline) {
