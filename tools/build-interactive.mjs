@@ -59,10 +59,10 @@ const CODE = `(function () {
    *    + My Memories éditable + Autographs signables + liens Table of Contents
    * ========================================================================= */
   function mountFearbook(host) {
-    var layer = makeLayer(host, 222, 10, 954, 622);
+    var layer = makeLayer(host, 224, 10, 954, 620);
     var img = document.createElement("img");
     img.style.cssText =
-      "width:954px;height:622px;object-fit:cover;display:block;transition:opacity 0.14s ease,transform 0.14s ease;";
+      "width:954px;height:620px;object-fit:cover;display:block;transition:opacity 0.14s ease,transform 0.14s ease;";
     layer.appendChild(img);
 
     // Conteneur dynamique pour les zones interactives propres à chaque page (TOC, My Memories, Autographs)
@@ -148,17 +148,17 @@ const CODE = `(function () {
         var savedFlaw = loadSaved("mh_fb_class_flaw", "");
         var savedPhoto = loadSaved("mh_fb_class_photo", "");
 
-        // Photo de classe personnalisée dans "Your photo here"
+        // Photo de classe personnalisée strictement dans le cadre gris "Your photo here" (laisse GO! 100 % visible)
         if (savedPhoto) {
           var pImg = document.createElement("img");
           pImg.id = "fb-cp-photo";
           pImg.src = savedPhoto;
           pImg.style.cssText =
-            "position:absolute;left:14.2%;top:30.2%;width:11.6%;height:16.4%;object-fit:cover;pointer-events:none;border:2px solid #fff;transform:rotate(-2deg);";
+            "position:absolute;left:14.4%;top:30.6%;width:11.3%;height:13.5%;object-fit:cover;pointer-events:none;border:2px solid #fff;box-sizing:border-box;transform:rotate(-2deg);";
           pageOverlay.appendChild(pImg);
         }
 
-        // Bouton GO! -> choisir une photo depuis son PC (ou cycler les portraits Monster High)
+        // Bouton GO! -> choisir une photo depuis son PC
         var fileIn = document.createElement("input");
         fileIn.type = "file";
         fileIn.accept = "image/*";
@@ -180,22 +180,22 @@ const CODE = `(function () {
         });
         goBtn.style.pointerEvents = "auto";
 
-        // Compteur de caractères restants (recouvre le "80" imprimé)
+        // Compteur de caractères restants (strictement au-dessus de la bordure noire)
         var counter = document.createElement("div");
         counter.id = "fb-flaw-count";
         counter.textContent = String(80 - savedFlaw.length);
         counter.style.cssText =
-          "position:absolute;left:38.5%;top:28.3%;width:2.4%;height:2.4%;background:#ffffff;color:#444;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;text-align:right;line-height:14px;pointer-events:none;";
+          "position:absolute;left:38.5%;top:28.1%;width:2.3%;height:2.2%;background:#ffffff;color:#444;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;text-align:right;line-height:13px;pointer-events:none;";
         pageOverlay.appendChild(counter);
 
-        // Vrai champ texte éditable "Enter your Freaky Flaw here!"
+        // Vrai champ texte éditable strictement calé sur le cadre noir "Enter your Freaky Flaw here!"
         var flawTa = document.createElement("textarea");
         flawTa.id = "fb-freaky-flaw";
         flawTa.maxLength = 80;
         flawTa.placeholder = "Enter your Freaky Flaw here!";
         flawTa.value = savedFlaw;
         flawTa.style.cssText =
-          "position:absolute;left:27.8%;top:31.0%;width:12.6%;height:8.8%;pointer-events:auto;background:#ffffff;border:none;padding:4px 5px;color:#111;font-family:'Trebuchet MS',Arial,sans-serif;font-size:11.5px;font-weight:bold;line-height:1.25;text-align:center;resize:none;outline:none;user-select:text;overflow:hidden;";
+          "position:absolute;left:27.5%;top:30.9%;width:12.6%;height:8.4%;box-sizing:border-box;pointer-events:auto;background:#ffffff;border:2px solid #222222;padding:3px 4px;color:#111;font-family:'Trebuchet MS',Arial,sans-serif;font-size:11px;font-weight:bold;line-height:1.22;text-align:center;resize:none;outline:none;user-select:text;overflow:hidden;";
         flawTa.addEventListener("input", function () {
           counter.textContent = String(80 - flawTa.value.length);
           saveVal("mh_fb_class_flaw", flawTa.value);
