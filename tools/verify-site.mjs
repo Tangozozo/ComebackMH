@@ -116,6 +116,7 @@ const urls = [
   '/files/icon_twitter_deuce.png',
   '/files/icon_twitter_ghoulia.png',
   '/files/WEB06.mp3',
+  '/files/we_are_monster_high.mp3',
   '/files/ss.jpg',
   '/files/x.png',
   '/files/1.png',
@@ -174,7 +175,7 @@ await Promise.all(urls.map(async (u) => {
 }));
 
 // 3. No external asset URLs in generated HTML / JS
-for (const rel of ['site/index.html', 'site/play-game.html', 'site/js/mh-interactive.js']) {
+for (const rel of ['site/index.html', 'site/play-game.html', 'js/mh-interactive.js']) {
   const txt = fs.readFileSync(path.resolve(rel), 'utf8');
   const extUrls = [...txt.matchAll(/https?:\/\/(?!www\.w3\.org|localhost|127\.0\.0\.1)[^\s"'<>]+/gi)].map(m => m[0]);
   if (extUrls.length) errors.push(`[EXTERNAL URL] ${rel}: ${extUrls.slice(0, 3).join(', ')}`);

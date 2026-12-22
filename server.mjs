@@ -187,6 +187,12 @@ async function resolveFile(urlPath, era = '2013') {
     }
   }
 
+  // Code JS interactif versionné à la racine du dépôt (js/mh-interactive.js)
+  if (urlPath === '/js/mh-interactive.js') {
+    const repoJs = path.join(ROOT, 'js', 'mh-interactive.js');
+    if (await fileExists(repoJs)) return { full: repoJs, servedPath: urlPath };
+  }
+
   for (const cand of candidates) {
     const full = safeSitePath(cand);
     if (full && await fileExists(full)) return { full, servedPath: cand };
