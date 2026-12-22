@@ -161,6 +161,12 @@ async function resolveFile(urlPath, era = '2013') {
     if (hit) return { full: path.join(filesDir, hit), servedPath: `/files/${hit}` };
   }
 
+  // Fallback audio officiel Mattel (Fright Song) pour les voicemails iCoffin Lost Media (/files/WEB*.mp3)
+  if (/^\/files\/WEB\d+(?:_\d+)?\.mp3$/i.test(urlPath)) {
+    const mp3Full = path.join(SITE_DIR, 'games-swf', 'dawn-of-dance-game', 'play.monsterhigh.com', 'en-ca', 'mp3', 'MH_Freaky_64k.mp3');
+    if (await fileExists(mp3Full)) return { full: mp3Full, servedPath: urlPath };
+  }
+
   if (AUTOFETCH && !knownMissing.has(urlPath)) {
     if (!fetchFromWaybackFn) {
       ({ fetchFromWayback: fetchFromWaybackFn } = await import('./tools/archive/fetch-wayback.mjs'));

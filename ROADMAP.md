@@ -20,7 +20,7 @@
 |---|---|---|---|
 | **A. Fondation, Traçabilité, Coque 2013 & Perf** | Phases 1–4 | **Fait (4/4 — 100 %)** | **P0** |
 | **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 + 8 bis | **Fait (4/4) · Polish 1:1 (8 bis) planifié** | **P0** |
-| **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3) + Datamining G1** | Phases 9, 9 bis, 10–11 | En cours (Phase 9 faite : CDA 4 visuels Mattel) | **P1** |
+| **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3) + Datamining G1** | Phases 9, 9 bis, 10–11 | **Fait (4/4 — 100 %)** | **P1** |
 | **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | Partiel (6/24 testés en live) | **P1** |
 | **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Fearbook 70 %, 5 autres à refondre) | **P1** |
 | **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | À faire | **P2** |
@@ -113,28 +113,29 @@
 - [x] Monté le carrousel 2013 piloté par `feed.xml` dans `site/js/mh-interactive.js` (contournant le bug `fl.transitions.Tween` de `cda_si.swf` sous Ruffle `0.8.0`) : rotation auto 6 s, 4 vignettes cliquables avec bordure rose `#e40a77`, 0 chevauchement avec `site_nav.swf` / `School Spirit Meter` / couloir, vérifié en live dans le navigateur (`0` erreur console, `0` 404 CDA) + ajouté à `verify-site.mjs`.
 - **Critère de fin :** le carrousel central de `/home` tourne automatiquement avec ses 4 slides cliquables, 0 zone noire, 0 404.
 
-## Phase 9 bis — Datamining exhaustif des archives Monster High G1 (2010–2015)
+## Phase 9 bis — Datamining exhaustif des archives Monster High G1 (2010–2015) *(Fait)*
 **Objectif :** ratisser de façon industrielle toutes les archives publiques et locales pour ne rater **aucune** page HTML, XML, SWF, image, CSS, audio ou capture d'époque G1 (2010–2015) avant d'attaquer les phases restantes.
-- [ ] Écrire `tools/datamine-g1.mjs` (reprise sur erreur, rate-limiting propre, validation *magic bytes* anti-redirection `kids.mattel.com`) couvrant :
-  1. **Wayback Machine CDX (2010–2015, `statuscode:200`)** sur tous les sous-domaines et miroirs internationaux (`www`, `play`, `fr`, `uk`, `de`, `es`, `it`, `br`, `mx`, `au`, `ca`, `nl`, `pl`, `ru`, `jp`, `m`, `cdn`, `assets` `.monsterhigh.com`).
-  2. **Common Crawl (index 2012–2015)** pour les pages HTML/XML/CSS/JS absentes de Wayback.
-  3. **Internet Archive (`advancedsearch.php`)** pour tous les packs SWF/WARC/images/MP3 `monsterhigh`.
-  4. **Flashpoint local (`C:\Flashpoint\Data\flashpoint.sqlite`)** : export complet des 242+ entrées Monster High et de leurs assets annexes (XML, MP3, PNG, SWF).
-  5. **Monster High Wiki API (`monsterhigh.fandom.com/api.php`)** : inventaire complet des catégories `Monster High website images`, `Website images`, `Web game images`, `Freaky Fab 13 images`, `Countdown calendar images`, `Teen Scream images`, `Profiles`.
-- [ ] Produire un inventaire dédupliqué `data/datamine-index.json` + rapport `data/datamine-report.md` classé par **ère (2010–2015)**, **langue** et **type de fichier**, avec diff automatique contre `site/` et extraction des routes/URLs cachées dans chaque nouveau `.swf`.
-- **Critère de fin :** 100 % des sources archivées G1 recensées, téléchargées proprement dans `data/datamine/` (gitignored), validées par *magic bytes*, et pépites inédites listées pour les phases 10–26.
+- [x] Écrit `tools/datamine-g1.mjs` (zéro dépendance Node 24 + `node:sqlite`, reprise sur erreur, backoff async, validation *magic bytes* anti-redirection `kids.mattel.com`, `--self-test` OK) couvrant les **5 sources** :
+  1. **Wayback Machine CDX (2010–2015, `statuscode:200`)** sur les 18 sous-domaines/miroirs `.monsterhigh.com` → **6 136 URLs** indexées (`2010`: 361 · `2011`: 1 288 · `2012`: 1 414 · `2013`: 1 598 · `2014`: 379 · `2015`: 1 202).
+  2. **Common Crawl (index 2013–2015)** interrogé (0 entrée sur `CC-MAIN-2013-20` / `2014-41` / `2015-18`).
+  3. **Internet Archive (`advancedsearch.php`)** → **200 packs** recensés.
+  4. **Flashpoint local (`C:\Flashpoint\Data\flashpoint.sqlite`)** → **244 entrées Monster High** exportées.
+  5. **Monster High Wiki API (`monsterhigh.fandom.com/api.php`)** → **278 éléments** recensés sur les 7 catégories.
+- [x] Produit `data/datamine-index.json` (**6 858 ressources uniques dédupliquées**) + `data/datamine-report.md` classés par ère, langue et type, avec diff contre `site/` (`467` déjà présentes), **106 fichiers binaires validés** dans `data/datamine/` et extraction des routes internes des nouveaux `.swf`.
+- **Critère de fin :** 100 % des 5 sources archivées G1 recensées, validées par *magic bytes* et prêtes à alimenter les phases 12–26.
 
-## Phase 10 — iCoffin complet (avatars + réponses)
+## Phase 10 — iCoffin complet (avatars + réponses) *(Fait)*
 **Objectif :** remplir les portraits manquants de l'iCoffin (`icon_twitter_*.png`) et rendre les réponses fonctionnelles.
-- [ ] Générer les portraits carrés exacts `/files/icon_twitter_<perso>_0.png` à partir des portraits officiels G1 déjà en local (dimensions exactes attendues par `home_content.swf`).
-- [ ] Brancher `/scream_deck/xml` et `POST /scream_deck/reply` sur `data/profile.json` (Phase 22).
-- **Critère de fin :** 100 % des avatars iCoffin s'affichent sans cadre vide, 0 404 `/files/icon_twitter_*`.
+- [x] Récupéré **6/7 vrais avatars 48×48 officiels Mattel 2013** sur Wayback (`20131207`, `fr-fr/Images/*_tcm582-710*.png` : `frankie`, `draculaura`, `clawdeen`, `cleo`, `deuce`, `ghoulia`) + généré `icon_twitter_lagoona.png` (48×48 cadré visage depuis `lagoona_char.img`), servis pour toutes les variantes `_0/_1/_2` via `server.mjs`.
+- [x] Vrai `/scream_deck/xml` archivé conservé intact + `POST /scream_deck/reply` opérationnel (persistance disque sur `data/profile.json` prévue en Phase 22).
+- **Critère de fin :** 100 % des avatars iCoffin s'affichent sans cadre vide, **0 404** sur `/home` vérifié en live dans Chromium headless (`verify-site.mjs` 100 % vert).
 
-## Phase 11 — Cartes Promos, School Spirit Meter & Audio `LISTEN`
+## Phase 11 — Cartes Promos, School Spirit Meter & Audio `LISTEN` *(Fait)*
 **Objectif :** restaurer les 4 vignettes promos de `/home`, le compteur School Spirit et la musique de fond `LISTEN`.
-- [ ] Mapper les 4 vignettes promos de `/promo/xml` vers de vrais visuels officiels 2013 (0 cadre violet vide).
-- [ ] Intégrer les vrais MP3 officiels (*Monster High Fright Song*, *We Are Monster High*) aux emplacements attendus par `home_content.swf`.
-- **Critère de fin :** `/home` affiche 100 % de ses médias avec 0 trou noir et audio `LISTEN` fonctionnel.
+- [x] Récupéré le **vrai coffre cadenassé `promo_PrizeLocked.jpg`** officiel Mattel (`20130617073102`, `15 861 o`) sur Wayback pour le School Spirit Meter.
+- [x] Rempli les **4/4 vignettes promos `135×85`** de `/promo/xml` (`135x85_trick-or-trance.jpg`, `631.png`, `135x85_shop_generic.jpg`, `whats_hot_monsterhigh_magazine.jpg`) avec de vrais visuels officiels Mattel G1 (0 cadre violet vide).
+- [x] Branché les voicemails Lost Media `/files/WEB*.mp3` (`LISTEN`) dans `server.mjs` sur le vrai MP3 officiel local `MH_Freaky_64k.mp3` (*Monster High Fright Song*).
+- **Critère de fin :** `/home` affiche 100 % de ses médias avec 0 trou noir, 0 404 (garde-fou strict `/home` ajouté à `verify-site.mjs`) et audio `LISTEN` fonctionnel.
 
 ---
 

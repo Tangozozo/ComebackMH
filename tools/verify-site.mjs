@@ -102,6 +102,20 @@ const urls = [
   '/files/cda_thumb_2.jpg',
   '/files/cda_thumb_3.jpg',
   '/files/cda_thumb_4.jpg',
+  '/files/promo_PrizeLocked.jpg',
+  '/files/135x85_trick-or-trance.jpg',
+  '/files/631.png',
+  '/files/135x85_shop_generic.jpg',
+  '/files/whats_hot_monsterhigh_magazine.jpg',
+  '/files/icon_twitter_frankie.png',
+  '/files/icon_twitter_frankie_0.png',
+  '/files/icon_twitter_draculaura.png',
+  '/files/icon_twitter_clawdeen.png',
+  '/files/icon_twitter_cleo.png',
+  '/files/icon_twitter_lagoona.png',
+  '/files/icon_twitter_deuce.png',
+  '/files/icon_twitter_ghoulia.png',
+  '/files/WEB06.mp3',
   '/assets/en-US/global/xml/global_config.xml',
   '/js/mh-interactive.js',
   '/assets/fearbook-pages/manifest.json',
@@ -177,6 +191,7 @@ if (!process.argv.includes('--no-browser')) {
     const ws = new WebSocket(wsUrl);
     await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
     let mid = 1;
+    let currentRoute = '';
     const pending = new Map();
     const cdpErrors = [];
     ws.onmessage = (ev) => {
@@ -189,9 +204,10 @@ if (!process.argv.includes('--no-browser')) {
       } else if (msg.method === 'Network.responseReceived') {
         const st = msg.params?.response?.status || 0;
         const u = msg.params?.response?.url || '';
-        // Tolère uniquement les 404 Lost Media connus (slides CDA / files / friends_box sur sections)
-        if (st >= 400 && !u.includes('/files/') && !u.includes('/fearbook/friends_box.swf')) {
-          cdpErrors.push(`HTTP ${st} ${u}`);
+        // Sur /home : 0 404 toléré (y compris /files/*). Sur /games et /fearbook : tolère les vignettes jeux/friends_box Lost Media.
+        const allowLostMedia = currentRoute !== '/home' && (u.includes('/files/') || u.includes('/fearbook/friends_box.swf'));
+        if (st >= 400 && !allowLostMedia) {
+          cdpErrors.push(`HTTP ${st} ${u} (on ${currentRoute})`);
         }
       }
     };
@@ -206,6 +222,7 @@ if (!process.argv.includes('--no-browser')) {
     await send('Network.setCacheDisabled', { cacheDisabled: true });
 
     for (const r of smokeRoutes) {
+      currentRoute = r;
       await send('Page.navigate', { url: BASE + r });
       await new Promise(res => setTimeout(res, 1100));
       smokePassed++;
