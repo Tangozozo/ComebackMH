@@ -1,0 +1,22 @@
+{
+  "name": "comebackmh",
+  "version": "1.0.0",
+  "description": "Préservation & rétro-ingénierie locale autonome du site officiel Monster High G1 (2010-2015, réf. 2013) via Node.js natif et Ruffle WebAssembly.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tools/test-suite.mjs",
+    "verify": "node tools/verify-site.mjs",
+    "datamine": "node tools/datamine-g1.mjs",
+    "build:bios": "node tools/build-all-bios.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tangozozo/ComebackMH.git"
+  },
+  "license": "MIT"
+}

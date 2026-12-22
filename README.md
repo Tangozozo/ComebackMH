@@ -1,63 +1,116 @@
-# ComebackMH — Préservation & Rétro-ingénierie du site Monster High G1 (2012–2013)
+# ComebackMH — Préservation & Reconstruction du Site Monster High G1 (2010–2015)
 
-Projet de rétro-ingénierie et de préservation locale du site officiel **Monster High G1 (2012–2013)** (`shell.swf` AS3 + XML Drupal 6), conçu pour tourner **100 % en local et hors-ligne** dans un navigateur moderne via **Ruffle (WebAssembly)**, sans passer par la Wayback Machine en direct.
-
-> **Avertissement juridique / Copyright** : Ce dépôt contient uniquement les **outils de rétro-ingénierie, le serveur local et la documentation technique**. Aucun fichier binaire, visuel, son ou `.swf` appartenant à Mattel, Inc. n'est hébergé dans ce dépôt Git.
+> Archive locale autonome, sécurisée et historiquement documentée du site officiel **Monster High G1** (référence **printemps 2013**), combinant vrais binaires Flash SWF émulés par **Ruffle WebAssembly**, serveur HTTP **Node.js zéro dépendance** et reconstruction fidèle 2013 des modules serveur disparus.
 
 ---
 
-## Documentation
+## 1. Pourquoi ce projet existe
 
-- **[REVERSE_ENGINEERING.md](REVERSE_ENGINEERING.md)** — Documentation technique complète : architecture Drupal 6 + `shell.swf` (Smashing Ideas), décompilation zlib, contournements Archive.org, validation *magic bytes*, échecs rencontrés et solutions.
-- **[ROADMAP.md](ROADMAP.md)** — Feuille de route détaillée par phase (bios, mini-jeux, Flashpoint, multi-époques G1 2010–2015, persistance locale).
-- **[LOST_MEDIA.md](LOST_MEDIA.md)** — Liste officielle *Wanted SWF* des fichiers d'origine encore recherchés (23 bios, Fearbook, pages du menu, 6 activités, slides CDA) à partager avec les communautés de préservation.
+À la fermeture des serveurs Flash de Mattel et à la fin d'Adobe Flash Player (2020), le site original Monster High G1 (2010–2015) est devenu inaccessible ou fragmenté entre Wayback Machine, Flashpoint et diverses archives communautaires.
 
----
-
-## Prérequis
-
-- **Node.js 20+** (testé avec Node 24, zéro dépendance `npm`)
-- **curl** disponible dans le `PATH` (natif sur Windows 10/11, macOS et Linux)
-- **Ruffle WebAssembly** (`@ruffle-rs/ruffle`) vendored dans `site/ruffle/`
+**ComebackMH** a trois objectifs techniques :
+1. **Préserver** les ressources originales récupérables (SWF, XML, images, audio, feuilles CSS) sans les altérer.
+2. **Reconstruire honnêtement** les briques disparues (API serveur PHP/Drupal, 23 bios SWF Lost Media, interactivité des 6 onglets du menu) dans le strict respect du design **2013** (zéro `flex`/`grid`, zéro modale moderne).
+3. **Distinguer explicitement** l'authentique du reconstruit (voir section Provenance ci-dessous).
 
 ---
 
-## Démarrage rapide (reconstruction locale)
+## 2. Ce que permet ComebackMH aujourd'hui
 
-1. **Aspirer le noyau Flash 2013 et la Home** :
-   ```bash
-   node tools/fetch-home-flash.mjs
-   ```
-2. **Générer `site/index.html` avec Ruffle local** :
-   ```bash
-   node tools/build-index.mjs
-   ```
-3. **Lancer la chasse aux bios et mini-jeux sur les miroirs internationaux** :
-   ```bash
-   node tools/deep-hunt.mjs
-   ```
-4. **Démarrer le serveur local autonome** :
-   ```bash
-   node server.mjs
-   ```
-   Ouvrir **`http://localhost:2013/home`** (ou `/bios`, `/bios/clawdeen`, `/games`).
+- **Accueil `/home` 2013 complet** : `shell.swf` + `site_nav.swf` natifs, carrousel central piloté par `/mattel_cda/xml/177/feed.xml`, 7 avatars iCoffin, 4 promos officielles `135×85` et audio local.
+- **24/24 fiches personnages (`/bios`)** : `bio_loader.swf` + boîte `Friends:` native (`friends_box.swf`), 23 bios SWF compilées (`< 450 Ko` chacune) alignées sur les captures 2010–2013.
+- **23/24 mini-jeux Flash officiels jouables (`/games`)** : exécutés hors-ligne sous Ruffle `0.8.0` avec 0 erreur 404 (1 limitation émulateur documentée : `monster-freakout`).
+- **6 onglets du menu 100 % interactifs** :
+  - **Digital Fearbook (`/fearbook`)** : 40 doubles-pages originales HD, rubans SVG 2013, `MY MEMORIES` Polaroid, votes `MOST LIKELY` et autographes persistants.
+  - **Registration (`/registration`)** : bureau Gore-ientation (vidéo d'accueil G1 locale, Student ID connecté à `HELLO, <PSEUDO>!`, Registration Quiz, Locker Decorator).
+  - **Academics (`/academics`)** : tableau noir, 4 fiches profs imprimables, Honor Roll interactif et Course List.
+  - **Athletics (`/athletics`)** : gymnase Coach Igor, Scoreboard LED local, 4 jeux sportifs, 4 équipes et Printables.
+  - **The Arts (`/arts`)** : Monster Stereo Deck avec 2 pistes MP3 officielles distinctes (`Fright Song` & `We Are Monster High`), feuilles de paroles et galerie Wallpapers & Icons.
+  - **Student Lounge (`/lounge`)** : Teen Scream Magazine feuilletable (5 pages), *On the Air with C.A. Cupid™* et Hangouts.
+- **Persistance locale (`data/profile.json`)** : pseudo, Student ID, casier, votes, scores et réponses Scream Deck sauvegardés atomiquement sur disque via `/api/profile`.
 
 ---
 
-## Structure du dépôt
+## 3. Démarrage rapide (Installation & Lancement)
+
+### Prérequis
+- **Node.js `>= 20.0.0`** (zéro dépendance npm à installer).
+- Les assets locaux restaurés dans `site/` (exclus de Git pour raisons DMCA — voir section 7).
+
+### Lancement en 1 clic
+- **Windows** : double-cliquez sur [`start.bat`](start.bat) (vérifie Node.js, lance `server.mjs` et ouvre `http://localhost:8080/home`).
+- **macOS / Linux** : exécutez `./start.sh` (`chmod +x start.sh` au premier lancement).
+- **Ligne de commande (tous OS)** :
+  ```bash
+  npm start
+  # ou directement :
+  node server.mjs
+  ```
+  Puis ouvrez `http://localhost:8080/home` (port configurable via la variable d'environnement `PORT`).
+
+---
+
+## 4. Architecture du dépôt
 
 ```text
-comebackmh/
-├── server.mjs               # Serveur HTTP local autonome (port 2013) + routage Flash
-├── REVERSE_ENGINEERING.md   # Journal complet de rétro-ingénierie (stratégie, échecs, solutions)
-├── ROADMAP.md               # Feuille de route du projet
+ComebackMH/
+├── server.mjs               # Serveur HTTP local durci (Node natif, Brotli/Gzip, ETag/304, API profil)
+├── js/mh-interactive.js     # Couche interactive HTML/JS 2013 (échappement XSS escHtml)
+├── package.json             # Scripts npm (start, test, verify, datamine, build:bios)
+├── start.bat / start.sh     # Lanceurs 1 clic Windows / macOS / Linux
 ├── tools/
-│   ├── build-index.mjs      # Génère site/index.html (embed Ruffle + flashVars)
-│   ├── fetch-wayback.mjs    # Aspirateur HTML/CSS/JS initial
-│   ├── fetch-home-flash.mjs # Aspirateur séquentiel poli des SWF/XML globaux et Home
-│   ├── fetch-phase2.mjs     # Aspirateur ciblé des pages du menu
-│   ├── fetch-bios.mjs       # Aspirateur des 24 fiches bios individuelles
-│   ├── hunt-multisource.mjs # Scanner rapide archive.org/wayback/available + magic bytes
-│   └── deep-hunt.mjs        # Chasse 18 miroirs internationaux + 20+ mini-jeux officiels
-└── site/                    # (Ignoré par Git) Miroir local des vrais assets + site/ruffle/
+│   ├── test-suite.mjs       # 15 tests automatisés (sécurité, fonctionnel, perf, packaging)
+│   ├── verify-site.mjs      # Scan intégrité 1089 fichiers + 181 routes HTTP + 6 pages Chromium
+│   ├── datamine-g1.mjs      # Indexeur multi-sources G1 (6 858 ressources indexées)
+│   ├── build-bio-swf.mjs    # Compilateur des 23 bios SWF 2010–2013
+│   ├── build-index.mjs      # Générateur de site/index.html (+ @media print)
+│   └── build-play-game.mjs  # Générateur de site/play-game.html
+├── site/                    # [GITIGNORED] Binaires Flash, Ruffle WASM, images, audio
+└── data/                    # [GITIGNORED] Profil utilisateur (profile.json) & index datamine
 ```
+
+Pour les détails techniques complets, consultez :
+- [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) — Architecture détaillée & choix d'ingénierie
+- [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md) — Audit de sécurité & correctifs vérifiés
+- [`TEST_REPORT.md`](TEST_REPORT.md) — Résultats réels des tests & benchmarks
+- [`FINAL_EVALUATION.md`](FINAL_EVALUATION.md) — Notation pondérée indépendante (avant/après)
+- [`ROADMAP.md`](ROADMAP.md) — Feuille de route complète (Chantiers A–G)
+
+---
+
+## 5. Provenance & Authenticité historique
+
+| Statut | Contenu |
+|---|---|
+| **Authentifié (Original)** | `shell.swf`, `site_nav.swf`, `friends_box.swf`, 24 jeux SWF, 40 doubles-pages Fearbook, 5 feuilles CSS 2013, 2 pistes MP3 officielles, fiches profs & paroles, 6/7 avatars iCoffin (sources Wayback Machine / Flashpoint / Archive.org). |
+| **Partiellement reconstruit** | 23 bios SWF (textes verbatim + Skullettes et détourages officiels sur fonds vectoriels HD), avatar Lagoona recadré. |
+| **Recréé (fidèle 2013)** | Modules interactifs des 6 onglets (`js/mh-interactive.js`), API locale `/api/profile` et `/user/xml/:uid` remplaçant le backend Drupal/PHP disparu. |
+
+---
+
+## 6. Tests & Vérification
+
+```bash
+# Suite automatisée (sécurité, fonctionnel, persistance, Brotli/ETag, packaging — 15/15 PASS)
+npm test
+
+# Vérification intégrale du site (nécessite server.mjs actif : 1089 fichiers + 181 routes + Chromium)
+npm run verify
+
+# Auto-test de l'indexeur datamining G1
+node tools/datamine-g1.mjs --self-test
+```
+
+---
+
+## 7. Limitations connues & Mentions légales
+
+- **Limitations techniques honnêtes** :
+  - `monster-freakout` (1/24 jeux) échoue dans Ruffle `0.8.0` (`AVM2 TypeError #1009`), malgré 0 erreur 404.
+  - Les époques 2010–2012 / 2014–2015 complètes (Phase 21) et la bascule VF intégrale (Phase 23) sont encore en chantier.
+  - `start.sh` est fourni pour macOS/Linux mais n'a été testé qu'en lecture/syntaxe depuis un environnement Windows.
+- **DMCA & Propriété intellectuelle** : *Monster High™* et tous les assets graphiques, sonores et Flash associés appartiennent à **Mattel, Inc.** Ce dépôt est un projet de préservation historique à but non lucratif et **ne distribue aucun binaire Mattel** (`site/` et `data/` sont exclus via `.gitignore`).
+
+## 8. Contribuer
+
+Les contributions sont bienvenues sur les outils de préservation (`tools/`), le serveur (`server.mjs`), la couche 2013 (`js/mh-interactive.js`) et la documentation. Avant toute PR, assurez-vous que `npm test` passe à 100 % et qu'aucun fichier de `site/` ou `data/` n'est suivi par Git.

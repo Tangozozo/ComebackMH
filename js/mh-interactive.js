@@ -1,4 +1,13 @@
 (function () {
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   // Synchronisation profil serveur (/api/profile -> data/profile.json, fallback localStorage — Phase 22)
   function syncProfileFromServer() {
     if (typeof fetch !== "function") return;
@@ -705,11 +714,11 @@
           "<div style='position:absolute;left:-3px;top:-22px;width:170px;height:22px;background:#e8c49a;border:3px solid #111;border-bottom:0;font-weight:900;font-size:11px;line-height:20px;text-align:center;color:#4a2c10;'>STUDENT DOSSIER</div>" +
           "<div style='font-family:\"HouseofTerrorRegular\",\"Arial Narrow\",Impact,sans-serif;font-size:24px;color:#ec008c;margin-bottom:10px;'>CREATE YOUR STUDENT ID</div>" +
           "<div style='font-size:11px;font-weight:bold;color:#222;margin-bottom:3px;'>MONSTER NAME (updates HELLO, &lt;NAME&gt;!):</div>" +
-          "<input id='id-name' value='" + name.replace(/'/g, "&#39;") + "' style='width:96%;padding:6px;margin-bottom:10px;border:2px solid #111;background:#fff;font-weight:bold;font-size:13px;user-select:text;'>" +
+          "<input id='id-name' value='" + escHtml(name) + "' style='width:96%;padding:6px;margin-bottom:10px;border:2px solid #111;background:#fff;font-weight:bold;font-size:13px;user-select:text;'>" +
           "<div style='font-size:11px;font-weight:bold;color:#222;margin-bottom:3px;'>MONSTER PARENT:</div>" +
-          "<input id='id-parent' value='" + parent.replace(/'/g, "&#39;") + "' style='width:96%;padding:6px;margin-bottom:10px;border:2px solid #111;background:#fff;font-size:13px;user-select:text;'>" +
+          "<input id='id-parent' value='" + escHtml(parent) + "' style='width:96%;padding:6px;margin-bottom:10px;border:2px solid #111;background:#fff;font-size:13px;user-select:text;'>" +
           "<div style='font-size:11px;font-weight:bold;color:#222;margin-bottom:3px;'>FREAKY FLAW:</div>" +
-          "<input id='id-flaw' value='" + flaw.replace(/'/g, "&#39;") + "' style='width:96%;padding:6px;margin-bottom:12px;border:2px solid #111;background:#fff;font-size:13px;user-select:text;'>" +
+          "<input id='id-flaw' value='" + escHtml(flaw) + "' style='width:96%;padding:6px;margin-bottom:12px;border:2px solid #111;background:#fff;font-size:13px;user-select:text;'>" +
           "<div style='font-size:11px;font-weight:bold;color:#222;margin-bottom:6px;'>CHOOSE PORTRAIT:</div>" +
           "<div id='id-portrait-row' style='margin-bottom:16px;height:52px;'></div>" +
           "<button type='button' id='id-save' style='background:#00a8e1;color:#000;font-weight:900;border:2px solid #000;padding:8px 18px;cursor:pointer;margin-right:10px;font-size:13px;'>SAVE ID CARD</button>" +
@@ -719,11 +728,11 @@
           "<div style='position:absolute;left:152px;top:-14px;width:100px;height:20px;background:#fff275;border:1px solid #c8b648;'></div>" +
           "<div style='background:#ec008c;color:#fff;font-weight:900;padding:6px 10px;border:2px solid #000;margin-bottom:12px;font-size:14px;'>MONSTER HIGH&#8482; STUDENT ID <span style='float:right;'>2013</span></div>" +
           "<div style='overflow:hidden;'>" +
-          "<img id='prev-img' src='" + avatar + "' alt='' style='float:left;width:110px;height:165px;object-fit:contain;background:#eef6fb;border:2px solid #000;margin-right:14px;'>" +
+          "<img id='prev-img' src='" + escHtml(avatar) + "' alt='' style='float:left;width:110px;height:165px;object-fit:contain;background:#eef6fb;border:2px solid #000;margin-right:14px;'>" +
           "<div style='margin-left:128px;font-size:13px;line-height:1.45;color:#111;'>" +
-          "<div id='prev-name' style='font-family:\"HouseofTerrorRegular\",\"Arial Narrow\",Impact,sans-serif;font-size:24px;color:#000;margin-bottom:4px;'>" + name + "</div>" +
-          "<div><b>Parent:</b> <span id='prev-parent'>" + parent + "</span></div>" +
-          "<div style='margin-top:6px;'><b>Freaky Flaw:</b><br><span id='prev-flaw'>" + flaw + "</span></div>" +
+          "<div id='prev-name' style='font-family:\"HouseofTerrorRegular\",\"Arial Narrow\",Impact,sans-serif;font-size:24px;color:#000;margin-bottom:4px;'>" + escHtml(name) + "</div>" +
+          "<div><b>Parent:</b> <span id='prev-parent'>" + escHtml(parent) + "</span></div>" +
+          "<div style='margin-top:6px;'><b>Freaky Flaw:</b><br><span id='prev-flaw'>" + escHtml(flaw) + "</span></div>" +
           "<div style='margin-top:10px;color:#ec008c;font-weight:900;font-size:11px;'>STATUS: OFFICIALLY ENROLLED</div>" +
           "</div></div></div>" +
           "<div style='position:absolute;left:520px;top:330px;width:336px;padding:12px 14px;background:#cca4ff;border:2px solid #111;font-family:\"Comic Sans MS\",\"Trebuchet MS\",cursive,sans-serif;font-size:12.5px;color:#111;'>" +
@@ -822,8 +831,9 @@
           { label: "Ghoulia",    src: "/assets/bio-art/ghoulia_skullette.png" },
           { label: "Abbey",      src: "/assets/bio-art/abbey_skullette.png" }
         ];
+        var safeColor = /^#[0-9a-fA-F]{3,6}$/.test(savedLocker.color || "") ? savedLocker.color : "#ec008c";
         body.innerHTML =
-          "<div id='locker-box' style='position:absolute;left:52px;top:26px;width:270px;height:498px;background:" + (savedLocker.color || "#ec008c") + ";border:4px solid #000;cursor:crosshair;overflow:hidden;'>" +
+          "<div id='locker-box' style='position:absolute;left:52px;top:26px;width:270px;height:498px;background:" + safeColor + ";border:4px solid #000;cursor:crosshair;overflow:hidden;'>" +
           "<div style='position:absolute;top:20px;left:24px;right:24px;height:48px;border-top:5px solid #000;border-bottom:5px solid #000;opacity:0.4;'></div>" +
           "<div style='position:absolute;top:36px;left:24px;right:24px;height:5px;background:#000;opacity:0.4;'></div>" +
           "<div style='position:absolute;right:18px;top:218px;width:16px;height:48px;background:#222;border:2px solid #000;'></div>" +
@@ -1054,14 +1064,14 @@
             return "<div style='overflow:hidden;padding:8px 0;border-bottom:1px dashed #3d6b52;'>" +
               "<img src='" + h.icon + "' alt='' style='float:left;width:42px;height:42px;border:2px solid #fff;margin-right:12px;'>" +
               "<div style='float:right;background:#ec008c;color:#fff;font-weight:900;font-size:13px;padding:4px 10px;border:2px solid #000;'>GPA " + h.gpa + "</div>" +
-              "<div style='font-weight:900;font-size:15px;color:#ffffff;'>" + h.name + "</div>" +
-              "<div style='font-size:12px;color:#b8dfc6;'>" + h.note + "</div></div>";
+              "<div style='font-weight:900;font-size:15px;color:#ffffff;'>" + escHtml(h.name) + "</div>" +
+              "<div style='font-size:12px;color:#b8dfc6;'>" + escHtml(h.note) + "</div></div>";
           }).join("") +
           "</div>" +
           "<div style='position:absolute;left:596px;top:40px;width:302px;background:#fff275;border:3px solid #000;padding:18px;box-sizing:border-box;color:#111;font-family:\"Comic Sans MS\",\"Trebuchet MS\",cursive,sans-serif;'>" +
           "<div style='font-family:\"HouseofTerrorRegular\",\"Arial Narrow\",Impact,sans-serif;font-size:22px;color:#ec008c;margin-bottom:8px;'>JOIN THE HONOR ROLL!</div>" +
           "<div style='font-size:12.5px;margin-bottom:10px;'>Enter your monster name to pin yourself on the chalkboard Honor Roll:</div>" +
-          "<input id='honor-in' type='text' value='" + myHonor.replace(/'/g, "&#39;") + "' placeholder='Your monster name...' style='width:94%;padding:6px;border:2px solid #000;margin-bottom:12px;font-weight:bold;user-select:text;'>" +
+          "<input id='honor-in' type='text' value='" + escHtml(myHonor) + "' placeholder='Your monster name...' style='width:94%;padding:6px;border:2px solid #000;margin-bottom:12px;font-weight:bold;user-select:text;'>" +
           "<button type='button' id='honor-add' style='background:#00a8e1;color:#000;font-weight:900;border:2px solid #000;padding:7px 16px;cursor:pointer;'>PIN MY NAME!</button>" +
           "</div>";
 
@@ -1419,9 +1429,9 @@
           // Réponse radio + formulaire question à droite
           "<div style='position:absolute;left:336px;top:20px;width:574px;height:316px;background:#ffffff;border:3px solid #000;padding:18px 20px;box-sizing:border-box;color:#111;'>" +
           "<div style='font-family:\"HouseofTerrorRegular\",\"Arial Narrow\",Impact,sans-serif;font-size:24px;color:#ec008c;border-bottom:2px solid #ec008c;margin-bottom:12px;'>" + (customAnswer ? "LIVE CALLER QUESTION" : "DEAR C.A. CUPID — FROM " + curQ.from.toUpperCase()) + "</div>" +
-          "<div style='padding:10px 12px;background:#fff275;border:2px dashed #111;font-size:13.5px;font-weight:bold;margin-bottom:14px;'>" + (customAnswer ? customAnswer.q : "&ldquo;" + curQ.q + "&rdquo;") + "</div>" +
+          "<div style='padding:10px 12px;background:#fff275;border:2px dashed #111;font-size:13.5px;font-weight:bold;margin-bottom:14px;'>" + (customAnswer ? escHtml(customAnswer.q) : "&ldquo;" + escHtml(curQ.q) + "&rdquo;") + "</div>" +
           "<div style='font-size:12px;font-weight:900;color:#ec008c;margin-bottom:4px;'>C.A. CUPID'S ADVICE:</div>" +
-          "<div style='font-size:14px;line-height:1.5;color:#111;'>" + (customAnswer ? customAnswer.a : curQ.a) + "</div>" +
+          "<div style='font-size:14px;line-height:1.5;color:#111;'>" + (customAnswer ? escHtml(customAnswer.a) : escHtml(curQ.a)) + "</div>" +
           "</div>" +
           "<div style='position:absolute;left:336px;top:352px;width:574px;height:186px;background:#cca4ff;border:3px solid #000;padding:14px 18px;box-sizing:border-box;color:#111;'>" +
           "<div style='font-family:\"HouseofTerrorRegular\",\"Arial Narrow\",Impact,sans-serif;font-size:21px;color:#111;margin-bottom:6px;'>ASK C.A. CUPID A QUESTION!</div>" +

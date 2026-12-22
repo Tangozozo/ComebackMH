@@ -75,7 +75,7 @@ async function readBody(req, maxBytes = 65536) {
 function parsePayload(raw, contentType = '') {
   if (!raw) return {};
   if (contentType.includes('application/json') || raw.trimStart().startsWith('{')) {
-    try { return JSON.parse(raw); } catch { return {}; }
+    return JSON.parse(raw);
   }
   return Object.fromEntries(new URLSearchParams(raw));
 }
@@ -116,10 +116,48 @@ async function fileExists(p) {
   }
 }
 
+const SEC_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'no-referrer',
+};
+
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function safeDecode(s) {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return null;
+  }
+}
+
+function isAllowedOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  return /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(origin);
+}
+
+function safeAssign(target, src, maxKeys = 64) {
+  if (!src || typeof src !== 'object' || Array.isArray(src)) return;
+  let count = Object.keys(target).length;
+  for (const [k, v] of Object.entries(src)) {
+    if (FORBIDDEN_KEYS.has(k)) continue;
+    if (!(k in target) && count >= maxKeys) break;
+    if (typeof v === 'string') target[k] = v.slice(0, 512);
+    else if (typeof v === 'number' && Number.isFinite(v)) target[k] = v;
+    else if (typeof v === 'boolean') target[k] = v;
+    else if (Array.isArray(v) && v.length <= 64) target[k] = v;
+    count = Object.keys(target).length;
+  }
+}
+
 function safeSitePath(urlPath) {
-  const rel = decodeURIComponent(urlPath).replace(/^\/+/, '');
+  const decoded = safeDecode(urlPath);
+  if (decoded === null) return null;
+  const rel = decoded.replace(/^\/+/, '');
   const full = path.resolve(SITE_DIR, rel);
-  if (!full.startsWith(SITE_DIR)) return null;
+  if (full !== SITE_DIR && !full.startsWith(SITE_DIR + path.sep)) return null;
   return full;
 }
 
@@ -179,9 +217,11 @@ async function resolveFile(urlPath, era = '2013') {
   if (era && era !== '2013') {
     const eraDir = path.join(SITE_DIR, 'eras', era);
     for (const cand of candidates) {
-      const rel = decodeURIComponent(cand).replace(/^\/+/, '');
+      const decoded = safeDecode(cand);
+      if (decoded === null) continue;
+      const rel = decoded.replace(/^\/+/, '');
       const full = path.resolve(eraDir, rel);
-      if (full.startsWith(eraDir) && await fileExists(full)) {
+      if ((full === eraDir || full.startsWith(eraDir + path.sep)) && await fileExists(full)) {
         return { full, servedPath: cand, fromEra: era };
       }
     }
@@ -278,57 +318,70 @@ async function resolveFile(urlPath, era = '2013') {
 }
 
 const server = http.createServer(async (req, res) => {
+  try {
   const parsed = new URL(req.url, `http://localhost:${PORT}`);
   let urlPath = parsed.pathname;
+  if (safeDecode(urlPath) === null) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', ...SEC_HEADERS });
+    res.end('Bad Request');
+    return;
+  }
   const { era, setCookie } = parseEra(req, parsed);
   const extraHeaders = setCookie ? { 'Set-Cookie': `mh_era=${era}; Path=/; SameSite=Lax` } : {};
 
   // API Profil local persistant (data/profile.json — Phase 22)
   if (urlPath === '/api/profile') {
+    if ((req.method === 'POST' || req.method === 'PUT') && !isAllowedOrigin(req)) {
+      res.writeHead(403, { 'Content-Type': 'application/json', ...SEC_HEADERS });
+      res.end('{"error":"forbidden_origin"}');
+      return;
+    }
     const profile = await loadProfile();
     if (req.method === 'POST' || req.method === 'PUT') {
       try {
         const patch = parsePayload(await readBody(req), req.headers['content-type'] || '');
+        if (!patch || typeof patch !== 'object' || Array.isArray(patch)) throw new Error('bad');
         if (typeof patch.username === 'string' && patch.username.trim()) {
           profile.username = patch.username.trim().slice(0, 32);
         }
         if (Number.isFinite(Number(patch.schoolSpirit))) {
           profile.schoolSpirit = Math.max(0, Math.min(9999, Math.trunc(Number(patch.schoolSpirit))));
         }
-        if (patch.studentId && typeof patch.studentId === 'object') {
-          profile.studentId = { ...profile.studentId, ...patch.studentId };
+        if (patch.studentId && typeof patch.studentId === 'object' && !Array.isArray(patch.studentId)) {
+          safeAssign(profile.studentId, patch.studentId, 16);
           if (typeof patch.studentId.name === 'string' && patch.studentId.name.trim()) {
             profile.username = patch.studentId.name.trim().slice(0, 32);
           }
         }
-        if (patch.locker && typeof patch.locker === 'object') {
-          profile.locker = { ...profile.locker, ...patch.locker };
+        if (patch.locker && typeof patch.locker === 'object' && !Array.isArray(patch.locker)) {
+          safeAssign(profile.locker, patch.locker, 16);
         }
-        if (patch.quizResults && typeof patch.quizResults === 'object') {
-          profile.quizResults = { ...profile.quizResults, ...patch.quizResults };
+        if (patch.quizResults && typeof patch.quizResults === 'object' && !Array.isArray(patch.quizResults)) {
+          safeAssign(profile.quizResults, patch.quizResults, 16);
         }
-        if (patch.fearbook && typeof patch.fearbook === 'object') {
+        if (patch.fearbook && typeof patch.fearbook === 'object' && !Array.isArray(patch.fearbook)) {
           if (patch.fearbook.kv && typeof patch.fearbook.kv === 'object') {
-            profile.fearbook.kv = { ...profile.fearbook.kv, ...patch.fearbook.kv };
+            safeAssign(profile.fearbook.kv, patch.fearbook.kv, 128);
           }
           if (patch.fearbook.votes && typeof patch.fearbook.votes === 'object') {
-            profile.fearbook.votes = { ...profile.fearbook.votes, ...patch.fearbook.votes };
+            safeAssign(profile.fearbook.votes, patch.fearbook.votes, 128);
           }
         }
-        if (patch.scores && typeof patch.scores === 'object') {
+        if (patch.scores && typeof patch.scores === 'object' && !Array.isArray(patch.scores)) {
           for (const [k, v] of Object.entries(patch.scores)) {
+            if (FORBIDDEN_KEYS.has(k)) continue;
             const n = Number(v);
             if (Number.isFinite(n)) profile.scores[k] = Math.max(Number(profile.scores[k] || 0), n);
           }
         }
         await saveProfile(profile);
       } catch {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.writeHead(400, { 'Content-Type': 'application/json', ...SEC_HEADERS });
         res.end('{"error":"invalid_payload"}');
         return;
       }
     }
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', ...SEC_HEADERS });
     res.end(JSON.stringify(profile));
     return;
   }
@@ -372,15 +425,24 @@ const server = http.createServer(async (req, res) => {
   }
   if (urlPath === '/user/update/resource' || urlPath === '/scream_deck/reply' || urlPath === '/polls/xml/update') {
     if (req.method === 'POST') {
+      if (!isAllowedOrigin(req)) {
+        res.writeHead(403, { 'Content-Type': 'application/xml; charset=utf-8', ...SEC_HEADERS });
+        res.end('<?xml version="1.0" encoding="UTF-8"?><response><status>forbidden</status></response>');
+        return;
+      }
       try {
         const data = parsePayload(await readBody(req), req.headers['content-type'] || '');
         const profile = await loadProfile();
         if (urlPath === '/scream_deck/reply') {
-          profile.screamDeckReplies.push({ at: new Date().toISOString(), ...data });
+          const entry = { at: new Date().toISOString() };
+          safeAssign(entry, data, 16);
+          profile.screamDeckReplies.push(entry);
           if (profile.screamDeckReplies.length > 200) profile.screamDeckReplies.splice(0, profile.screamDeckReplies.length - 200);
         } else if (urlPath === '/polls/xml/update') {
           const key = String(data.poll_id || data.id || data.choice || 'vote').slice(0, 64);
-          profile.fearbook.votes[key] = (profile.fearbook.votes[key] || 0) + 1;
+          if (!FORBIDDEN_KEYS.has(key)) {
+            profile.fearbook.votes[key] = (profile.fearbook.votes[key] || 0) + 1;
+          }
         } else if (urlPath === '/user/update/resource') {
           if (data.school_spirit_meter !== undefined) {
             const n = Number(data.school_spirit_meter);
@@ -395,7 +457,7 @@ const server = http.createServer(async (req, res) => {
         await saveProfile(profile);
       } catch {}
     }
-    res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
+    res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', ...SEC_HEADERS });
     res.end('<?xml version="1.0" encoding="UTF-8"?><response><status>ok</status></response>');
     return;
   }
@@ -431,7 +493,7 @@ const server = http.createServer(async (req, res) => {
   const found = await resolveFile(urlPath, era);
   if (!found) {
     await logMissing(urlPath);
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...extraHeaders });
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...SEC_HEADERS, ...extraHeaders });
     res.end(`Not found: ${urlPath}`);
     return;
   }
@@ -446,7 +508,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(304, {
       'ETag': etag,
       'Cache-Control': cacheControl,
-      'Access-Control-Allow-Origin': '*',
+      ...SEC_HEADERS,
       ...extraHeaders,
     });
     res.end();
@@ -481,7 +543,7 @@ const server = http.createServer(async (req, res) => {
     'Content-Length': body.length,
     'ETag': etag,
     'Cache-Control': cacheControl,
-    'Access-Control-Allow-Origin': '*',
+    ...SEC_HEADERS,
     ...extraHeaders,
   };
   if (enc) {
@@ -490,9 +552,27 @@ const server = http.createServer(async (req, res) => {
   }
   res.writeHead(200, headers);
   res.end(req.method === 'HEAD' ? undefined : body);
+  } catch (err) {
+    console.error('[500]', req.url, err?.message || err);
+    if (!res.headersSent) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8', ...SEC_HEADERS });
+      res.end('Internal Server Error');
+    } else {
+      res.end();
+    }
+  }
 });
 
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`Monster High 2013 (ComebackMH) -> http://localhost:${PORT}/`);
   if (AUTOFETCH) console.log('Mode --autofetch actif : les assets manquants seront aspirés depuis Wayback et mis en cache dans site/.');
 });
+
+async function shutdown(signal) {
+  console.log(`\nArrêt propre (${signal})…`);
+  await saveQueue.catch(() => {});
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 2000).unref();
+}
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
