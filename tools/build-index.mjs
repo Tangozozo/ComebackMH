@@ -45,6 +45,11 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
       color: #666666;
       margin: 0 4px;
     }
+    @media print {
+      html, body, #flash_content { background-color: #ffffff !important; height: auto !important; }
+      #footer, #era-bar, ruffle-player { display: none !important; }
+      #mh-interactive-layer { position: static !important; top: 0 !important; left: 0 !important; overflow: visible !important; }
+    }
   </style>
   <script type="text/javascript">
     window.RufflePlayer = window.RufflePlayer || {};
