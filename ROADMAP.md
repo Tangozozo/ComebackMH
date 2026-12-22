@@ -22,7 +22,7 @@
 | **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 + 8 bis | **Fait (5/5 — 100 %)** | **P0** |
 | **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3) + Datamining G1** | Phases 9, 9 bis, 10–11 | **Fait (4/4 — 100 %)** | **P1** |
 | **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | **Fait (Phases 12–13 : 23/24 jeux jouables 0 404 + 100 % vignettes `/games`) · Phase 14 (5 activités Lost Media → Chantier E)** | **P1** |
-| **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Phases 15–16 faites : Fearbook & Registration · 4 onglets restants) | **P1** |
+| **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Phases 15–17 faites : Fearbook, Registration, Academics · 3 onglets restants) | **P1** |
 | **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | En cours (Phase 22 faite : `data/profile.json` + `/api/profile`) | **P2** |
 | **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | Partiel (2013 ↔ 2014 FR) | **P2** |
 
@@ -176,10 +176,10 @@
 - [x] Connecté le lecteur vidéo de Gore-ientation à la vraie animation d'accueil G1 locale (`/assets/en-US/pages/home/home_intro.swf` dans Ruffle) + bouton `SHARE` post-it jaune et `DOWNLOAD` (`window.print()`).
 - **Critère de fin :** clic sur chaque bouton de `/registration` offre une vraie interaction fidèle à 2013, 0 élément moderne, vérifié en live + `verify-site.mjs` 100 % vert.
 
-## Phase 17 — ACADEMICS niveau 10/10 (`/academics`)
-- [ ] Recréer la salle de classe / tableau noir Monster High avec les 3 fiches profs (**Mr. Hackington**, **Ms. Kindergrubber**, **Mr. Mummy**) + **Headmistress Bloodgood** en cartes pop-up papier déchiré fidèles à `Website - Hackington.jpg` (croix verte `X`, bouton `PRINT` bleu incliné).
-- [ ] Ajouter l'onglet **Honor Roll** (tableau d'honneur interactif) et **Course List** (catalogue officiel des matières + emploi du temps imprimable).
-- **Critère de fin :** page vivante, fidèle aux captures profs d'époque, zéro lightbox générique.
+## Phase 17 — ACADEMICS niveau 10/10 (`/academics`) *(Fait)*
+- [x] Recréé la salle de classe / tableau noir Monster High (`#mh-acad-board`, bordure bois, zéro lightbox moderne ni flex/grid) avec les 4 fiches profs (**Mr. Hackington**, **Ms. Kindergrubber**, **Mr. Mummy** + **Headmistress Bloodgood**) en cartes pop-up papier déchiré fidèles à `hackington.jpg` (croix verte `X`, bouton `PRINT` bleu incliné).
+- [x] Ajouté l'onglet **Honor Roll** (tableau d'honneur interactif sur tableau noir avec portraits officiels 48×48 + épinglage de son nom synchronisé sur `/api/profile`) et **Course List** (catalogue officiel des 8 matières cliquables + emploi du temps imprimable).
+- **Critère de fin :** page vivante, fidèle aux captures profs d'époque, zéro lightbox générique, vérifié visuellement en live (`faculty`, `popup`, `honor`, `courses`) + `verify-site.mjs` 100 % vert.
 
 ## Phase 18 — ATHLETICS niveau 10/10 (`/athletics`)
 - [ ] Recréer le gymnase de **Coach Igor** (*"You can't hide from fitness!"*) avec tableau des scores interactif (**Scoreboard** branché sur les vrais scores locaux des jeux `casketball-queen` et `catacombs`), fiches des équipes (*Fearleading*, *Casketball*, *Roller Maze*, *Swim Team*) et **Printables** téléchargeables.
