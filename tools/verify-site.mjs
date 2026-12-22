@@ -133,6 +133,8 @@ const urls = [
   '/files/promo_ragdolll_2.jpg',
   '/files/coffincam135x85_0.jpg',
   '/user/xml/1337',
+  '/user/xml/0',
+  '/api/profile',
   '/Registration/GetUserDetails',
   '/assets/en-US/global/xml/global_config.xml',
   '/js/mh-interactive.js',

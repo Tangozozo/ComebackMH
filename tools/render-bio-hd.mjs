@@ -45,46 +45,68 @@ function esc(s) {
 function leftPanelSvg(bio) {
   const c1 = bio.accent, c2 = bio.accent2;
   switch (bio.pattern) {
-    case 'fishnet': // Draculaura: tight black fishnet over shaded pink + scalloped pink lace edge
+    case 'fishnet': // Draculaura: tight black fishnet + scalloped lace + Victorian bat-frame medallion
       return `<svg class="left-panel-svg" viewBox="0 0 274 768" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff4db8"/><stop offset="55%" stop-color="#ec008c"/><stop offset="100%" stop-color="#b8006c"/></linearGradient>
-          <pattern id="pat" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 L12 0 L24 12 L12 24 Z" fill="none" stroke="#140610" stroke-width="2.4"/></pattern>
+          <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff5cc2"/><stop offset="52%" stop-color="#ec008c"/><stop offset="100%" stop-color="#a80062"/></linearGradient>
+          <pattern id="pat" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 11 L11 0 L22 11 L11 22 Z" fill="none" stroke="#140610" stroke-width="2.2"/></pattern>
         </defs>
         <rect width="274" height="768" fill="url(#bgG)"/>
         <rect width="274" height="768" fill="url(#pat)"/>
-        <path d="M210,0 Q235,40 218,80 Q242,120 224,160 Q248,200 230,240 Q254,280 236,320 Q260,360 242,400 Q266,440 248,480 Q272,520 254,560 Q274,600 258,640 Q274,680 264,720 L274,768 L274,0 Z" fill="#ff7cc8" opacity="0.65"/>
+        <g opacity="0.28" fill="none" stroke="#180410" stroke-width="3">
+          <ellipse cx="110" cy="190" rx="76" ry="96"/><ellipse cx="110" cy="190" rx="64" ry="84" stroke="#ffd0ec" stroke-dasharray="6,5"/>
+          <path d="M110,112 C102,98 84,96 76,108 C86,108 92,114 94,122 C100,116 105,118 110,126 C115,118 120,116 126,122 C128,114 134,108 144,108 C136,96 118,98 110,112 Z" fill="#180410" stroke="none"/>
+        </g>
+        <path d="M196,0 Q222,28 206,56 Q230,84 212,112 Q236,140 218,168 Q242,196 224,224 Q248,252 230,280 Q254,308 236,336 Q260,364 242,392 Q264,420 246,448 Q268,476 250,504 Q270,532 254,560 Q272,588 258,616 Q274,644 260,672 Q274,700 264,728 L274,768 L274,0 Z" fill="#ff8ad0" opacity="0.72" stroke="#ffd8f0" stroke-width="2"/>
       </svg>`;
-    case 'mummy': // Cleo & Nefera: HUGE chunky crossing diagonal mummy bandage wraps + golden sparkles
+    case 'mummy': // Cleo & Nefera: crossing diagonal mummy bandage wraps + royal golden halo & hieroglyph glints
       return `<svg class="left-panel-svg" viewBox="0 0 274 768" preserveAspectRatio="none">
-        <defs><linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${bio.slug === 'cleo' ? '#b87d08' : '#006b66'}"/></linearGradient></defs>
+        <defs>
+          <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${bio.slug === 'cleo' ? '#a66e04' : '#005e5a'}"/></linearGradient>
+          <radialGradient id="halo" cx="45%" cy="38%" r="55%"><stop offset="0%" stop-color="#fff4b8" stop-opacity="0.58"/><stop offset="65%" stop-color="#f5c438" stop-opacity="0.18"/><stop offset="100%" stop-color="#f5c438" stop-opacity="0"/></radialGradient>
+        </defs>
         <rect width="274" height="768" fill="url(#bgG)"/>
-        <g stroke="${c2}" stroke-width="14" opacity="0.88">
+        <rect width="274" height="768" fill="url(#halo)"/>
+        <g stroke="${c2}" stroke-width="15" opacity="0.88">
           <line x1="-40" y1="70" x2="300" y2="-30"/><line x1="-40" y1="190" x2="300" y2="90"/>
           <line x1="-40" y1="310" x2="300" y2="210"/><line x1="-40" y1="430" x2="300" y2="330"/>
           <line x1="-40" y1="550" x2="300" y2="450"/><line x1="-40" y1="670" x2="300" y2="570"/>
           <line x1="-40" y1="790" x2="300" y2="690"/>
         </g>
-        <g stroke="#fff2b0" stroke-width="5" opacity="0.55">
+        <g stroke="#fff2b0" stroke-width="5" opacity="0.62">
           <line x1="-40" y1="110" x2="300" y2="230"/><line x1="-40" y1="290" x2="300" y2="410"/>
           <line x1="-40" y1="490" x2="300" y2="610"/><line x1="-40" y1="650" x2="300" y2="770"/>
         </g>
-        <g stroke="${c2}" stroke-width="6" opacity="0.65">
+        <g stroke="${c2}" stroke-width="6" opacity="0.68">
           <line x1="-40" y1="118" x2="300" y2="238"/><line x1="-40" y1="298" x2="300" y2="418"/>
           <line x1="-40" y1="498" x2="300" y2="618"/>
         </g>
+        <g fill="#fff6c8" opacity="0.65">
+          <polygon points="48,140 53,152 65,157 53,162 48,174 43,162 31,157 43,152"/>
+          <polygon points="186,330 190,340 200,344 190,348 186,358 182,348 172,344 182,340"/>
+          <polygon points="72,560 76,570 86,574 76,578 72,588 68,578 58,574 68,570"/>
+        </g>
       </svg>`;
-    case 'fishscales': // Lagoona: soft pastel seafoam-aqua + HUGE translucent bubbles & soft scales
+    case 'fishscales': // Lagoona: seafoam-aqua + translucent scales + pink hibiscus + seahorse silhouette + bubbles
       return `<svg class="left-panel-svg" viewBox="0 0 274 768" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9ff0ec"/><stop offset="55%" stop-color="#5cdad6"/><stop offset="100%" stop-color="#28b8bc"/></linearGradient>
-          <pattern id="pat" width="68" height="52" patternUnits="userSpaceOnUse"><path d="M0 26 A34 26 0 0 0 68 26 M-34 0 A34 26 0 0 0 34 0 M34 0 A34 26 0 0 0 102 0 M-34 52 A34 26 0 0 0 34 52 M34 52 A34 26 0 0 0 102 52" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3"/></pattern>
+          <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a8f5f0"/><stop offset="52%" stop-color="#56d8d4"/><stop offset="100%" stop-color="#1caeb4"/></linearGradient>
+          <pattern id="pat" width="64" height="48" patternUnits="userSpaceOnUse"><path d="M0 24 A32 24 0 0 0 64 24 M-32 0 A32 24 0 0 0 32 0 M32 0 A32 24 0 0 0 96 0 M-32 48 A32 24 0 0 0 32 48 M32 48 A32 24 0 0 0 96 48" fill="none" stroke="#ffffff" stroke-opacity="0.52" stroke-width="2.8"/></pattern>
         </defs>
         <rect width="274" height="768" fill="url(#bgG)"/>
         <rect width="274" height="768" fill="url(#pat)"/>
-        <g fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2.5">
-          <circle cx="54" cy="140" r="34"/><circle cx="192" cy="210" r="24"/><circle cx="40" cy="420" r="28"/>
-          <circle cx="210" cy="520" r="38"/><circle cx="72" cy="670" r="22"/><circle cx="176" cy="700" r="16"/>
+        <g transform="translate(48,165) scale(1.1)" opacity="0.52">
+          <g fill="#ff66b2" stroke="#ffffff" stroke-width="1.5">
+            <ellipse cx="0" cy="-22" rx="14" ry="20"/><ellipse cx="21" cy="-7" rx="14" ry="20" transform="rotate(72 21 -7)"/>
+            <ellipse cx="13" cy="18" rx="14" ry="20" transform="rotate(144 13 18)"/><ellipse cx="-13" cy="18" rx="14" ry="20" transform="rotate(-144 -13 18)"/>
+            <ellipse cx="-21" cy="-7" rx="14" ry="20" transform="rotate(-72 -21 -7)"/>
+          </g>
+          <circle cx="0" cy="0" r="8" fill="#ffe048"/>
+        </g>
+        <path d="M182,420 C162,420 156,444 170,456 C184,468 182,492 166,506 C152,518 156,544 176,546 C192,548 196,530 184,524 C174,518 186,504 196,488 C206,472 204,436 188,424 Z" fill="#0d6e78" opacity="0.32"/>
+        <g fill="#ffffff" fill-opacity="0.24" stroke="#ffffff" stroke-opacity="0.68" stroke-width="2.4">
+          <circle cx="54" cy="120" r="28"/><circle cx="192" cy="210" r="24"/><circle cx="40" cy="420" r="28"/>
+          <circle cx="210" cy="520" r="36"/><circle cx="72" cy="670" r="22"/><circle cx="176" cy="700" r="16"/>
         </g>
       </svg>`;
     case 'snakestripes': // Deuce: bold alternating neon-green & black vertical stripes + subtle scales
@@ -98,13 +120,18 @@ function leftPanelSvg(bio) {
         </defs>
         <rect width="274" height="768" fill="url(#pat)"/>
       </svg>`;
-    case 'flames': // Holt: vibrant golden-orange with HUGE cartoon rising flames
+    case 'flames': // Holt: Crossfade multi-layered cartoon flames + subtle DJ equalizer glow
       return `<svg class="left-panel-svg" viewBox="0 0 274 768" preserveAspectRatio="none">
-        <defs><linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffaa00"/><stop offset="55%" stop-color="#ff5500"/><stop offset="100%" stop-color="#cc1800"/></linearGradient></defs>
+        <defs><linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffc000"/><stop offset="48%" stop-color="#ff5500"/><stop offset="100%" stop-color="#b81000"/></linearGradient></defs>
         <rect width="274" height="768" fill="url(#bgG)"/>
-        <path d="M-10,768 L-10,480 Q25,360 15,240 Q55,340 72,180 Q105,310 135,140 Q168,290 198,210 Q220,350 260,260 L274,768 Z" fill="#ff2600" opacity="0.62"/>
-        <path d="M-10,768 L-10,590 Q38,470 42,380 Q82,490 112,350 Q150,480 186,390 Q225,520 264,430 L274,768 Z" fill="#ffdd00" opacity="0.55"/>
-        <path d="M-10,768 L-10,680 Q44,580 76,630 Q120,520 158,610 Q200,530 248,620 L274,768 Z" fill="#180600" opacity="0.45"/>
+        <g fill="#ffe660" opacity="0.22">
+          <rect x="18" y="140" width="18" height="90" rx="3"/><rect x="44" y="100" width="18" height="130" rx="3"/>
+          <rect x="70" y="160" width="18" height="70" rx="3"/><rect x="96" y="115" width="18" height="115" rx="3"/>
+          <rect x="122" y="150" width="18" height="80" rx="3"/><rect x="148" y="88" width="18" height="142" rx="3"/>
+        </g>
+        <path d="M-10,768 L-10,480 Q25,350 15,230 Q55,340 72,170 Q105,310 135,135 Q168,290 198,200 Q220,350 260,255 L274,768 Z" fill="#e81c00" opacity="0.68"/>
+        <path d="M-10,768 L-10,590 Q38,465 42,375 Q82,485 112,340 Q150,475 186,385 Q225,515 264,425 L274,768 Z" fill="#ffdd00" opacity="0.62"/>
+        <path d="M-10,768 L-10,670 Q44,575 76,625 Q120,515 158,605 Q200,525 248,615 L274,768 Z" fill="#180600" opacity="0.48"/>
       </svg>`;
     case 'pawprints': // Clawd (turquoise) & Howleen (electric blue): scattered dark + pink/white paw prints & splatter dots
       return `<svg class="left-panel-svg" viewBox="0 0 274 768" preserveAspectRatio="none">
@@ -124,23 +151,23 @@ function leftPanelSvg(bio) {
         <rect width="274" height="768" fill="url(#bgG)"/>
         <rect width="274" height="768" fill="url(#pat)"/>
       </svg>`;
-    case 'snowflakes': // Abbey: crisp snowy white & pale icy-blue with HUGE crystalline snowflakes
+    case 'snowflakes': // Abbey: crisp icy-blue + 6-point crystalline frost snowflakes with specular glow
       return `<svg class="left-panel-svg" viewBox="0 0 274 768" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f7ff"/><stop offset="50%" stop-color="#b8e4fc"/><stop offset="100%" stop-color="#86caf2"/></linearGradient>
-          <g id="flake" stroke="#ffffff" stroke-width="3" stroke-linecap="round">
-            <line x1="0" y1="-34" x2="0" y2="34"/><line x1="-34" y1="0" x2="34" y2="0"/>
-            <line x1="-24" y1="-24" x2="24" y2="24"/><line x1="24" y1="-24" x2="-24" y2="24"/>
-            <path d="M-8,-24 L0,-16 L8,-24 M-8,24 L0,16 L8,24 M-24,-8 L-16,0 L-24,8 M24,-8 L16,0 L24,8" fill="none"/>
+          <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef9ff"/><stop offset="48%" stop-color="#b4e2fc"/><stop offset="100%" stop-color="#78c2ee"/></linearGradient>
+          <g id="flake" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" fill="none">
+            <line x1="0" y1="-38" x2="0" y2="38"/><line x1="-33" y1="-19" x2="33" y2="19"/><line x1="33" y1="-19" x2="-33" y2="19"/>
+            <polygon points="0,-13 11,-6.5 11,6.5 0,13 -11,6.5 -11,-6.5" fill="#d8f2ff" fill-opacity="0.45"/>
+            <path d="M-8,-28 L0,-20 L8,-28 M-8,28 L0,20 L8,28 M-26,-9 L-17,-10 L-20,-19 M26,9 L17,10 L20,19 M26,-9 L17,-10 L20,-19 M-26,9 L-17,10 L-20,19"/>
           </g>
         </defs>
         <rect width="274" height="768" fill="url(#bgG)"/>
-        <use href="#flake" transform="translate(55,110) scale(1.45)" opacity="0.88"/>
-        <use href="#flake" transform="translate(185,205) scale(1.1)" opacity="0.72"/>
-        <use href="#flake" transform="translate(45,355) scale(1.6)" opacity="0.78"/>
-        <use href="#flake" transform="translate(195,460) scale(1.3)" opacity="0.85"/>
-        <use href="#flake" transform="translate(65,610) scale(1.5)" opacity="0.82"/>
-        <use href="#flake" transform="translate(190,715) scale(1.05)" opacity="0.75"/>
+        <use href="#flake" transform="translate(56,112) scale(1.48)" opacity="0.92"/>
+        <use href="#flake" transform="translate(186,204) scale(1.08)" opacity="0.76"/>
+        <use href="#flake" transform="translate(44,358) scale(1.62)" opacity="0.82"/>
+        <use href="#flake" transform="translate(194,458) scale(1.32)" opacity="0.88"/>
+        <use href="#flake" transform="translate(66,612) scale(1.52)" opacity="0.84"/>
+        <use href="#flake" transform="translate(188,714) scale(1.06)" opacity="0.78"/>
       </svg>`;
     case 'tiger': // Toralei: vibrant orange-red with HUGE steep diagonal (-52deg) jagged black tiger claw-stripes
       return `<svg class="left-panel-svg" viewBox="0 0 274 768" preserveAspectRatio="none">
@@ -186,20 +213,27 @@ function leftPanelSvg(bio) {
           <circle cx="190" cy="610" r="9"/><rect x="196" y="566" width="5" height="44"/>
         </g>
       </svg>`;
-    case 'gears': // Robecca: PITCH-BLACK with HUGE overlapping metallic copper/bronze/gold steampunk gears
+    case 'gears': // Robecca: PITCH-BLACK with 3D metallic copper/bronze/gold steampunk gears, spokes & rivets
       return `<svg class="left-panel-svg" viewBox="0 0 274 768" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="cop1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd594"/><stop offset="45%" stop-color="#c9742a"/><stop offset="100%" stop-color="#5c2c0a"/></linearGradient>
+          <linearGradient id="cop2" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2b866"/><stop offset="50%" stop-color="#9c5018"/><stop offset="100%" stop-color="#3d1b06"/></linearGradient>
+          <g id="gear3d">
+            <circle cx="0" cy="0" r="56" fill="none" stroke="url(#cop1)" stroke-width="14" stroke-dasharray="13,9"/>
+            <circle cx="0" cy="0" r="46" fill="none" stroke="url(#cop2)" stroke-width="12"/>
+            <circle cx="0" cy="0" r="39" fill="none" stroke="#ffd89c" stroke-width="1.8" opacity="0.75"/>
+            <line x1="-38" y1="0" x2="38" y2="0" stroke="url(#cop1)" stroke-width="8"/>
+            <line x1="0" y1="-38" x2="0" y2="38" stroke="url(#cop1)" stroke-width="8"/>
+            <circle cx="0" cy="0" r="15" fill="url(#cop2)" stroke="#ffd89c" stroke-width="2"/>
+            <circle cx="0" cy="0" r="6" fill="#0e0a08"/>
+          </g>
+        </defs>
         <rect width="274" height="768" fill="#0e0a08"/>
-        <g fill="none">
-          <circle cx="52" cy="128" r="64" stroke="#d4843a" stroke-width="14" stroke-dasharray="14,10" opacity="0.82"/>
-          <circle cx="52" cy="128" r="36" stroke="#f0b862" stroke-width="5" opacity="0.75"/>
-          <circle cx="196" cy="240" r="52" stroke="#b86624" stroke-width="12" stroke-dasharray="12,9" opacity="0.82"/>
-          <circle cx="196" cy="240" r="26" stroke="#e8a448" stroke-width="4" opacity="0.72"/>
-          <circle cx="64" cy="420" r="76" stroke="#9e541c" stroke-width="16" stroke-dasharray="16,12" opacity="0.78"/>
-          <circle cx="64" cy="420" r="42" stroke="#d8923e" stroke-width="5" opacity="0.72"/>
-          <circle cx="204" cy="560" r="58" stroke="#e09c44" stroke-width="13" stroke-dasharray="12,9" opacity="0.8"/>
-          <circle cx="204" cy="560" r="28" stroke="#f5c470" stroke-width="4" opacity="0.72"/>
-          <circle cx="76" cy="705" r="50" stroke="#c4722c" stroke-width="12" stroke-dasharray="11,8" opacity="0.82"/>
-        </g>
+        <use href="#gear3d" transform="translate(52,128) scale(1.15)" opacity="0.92"/>
+        <use href="#gear3d" transform="translate(198,242) scale(0.92) rotate(22)" opacity="0.86"/>
+        <use href="#gear3d" transform="translate(64,424) scale(1.32) rotate(12)" opacity="0.88"/>
+        <use href="#gear3d" transform="translate(204,562) scale(1.02) rotate(35)" opacity="0.90"/>
+        <use href="#gear3d" transform="translate(76,708) scale(0.88) rotate(18)" opacity="0.88"/>
       </svg>`;
     case 'vines': // Venus: black background with bold neon-lime & hot-pink thorny vines & leaves
       return `<svg class="left-panel-svg" viewBox="0 0 274 768" preserveAspectRatio="none">
@@ -285,7 +319,7 @@ function leftPanelSvg(bio) {
         </defs>
         <rect width="274" height="768" fill="url(#pat)"/>
       </svg>`;
-    case 'plaid': // Frankie (cyan/black/white) & Ghoulia (dark charcoal + crimson/white crosshatch plaid)
+    case 'plaid': // Frankie (cyan/black/white + stitches & heart ribbon) & Ghoulia (crimson/white crosshatch plaid)
     default:
       return `<svg class="left-panel-svg" viewBox="0 0 274 768" preserveAspectRatio="none">
         <defs>
@@ -298,6 +332,7 @@ function leftPanelSvg(bio) {
           </pattern>
         </defs>
         <rect width="274" height="768" fill="url(#pat)"/>
+        ${bio.slug === 'frankie' ? `<path d="M188,0 L248,768" stroke="#00d8ff" stroke-width="14" opacity="0.55"/><path d="M188,0 L248,768" stroke="#111111" stroke-width="2.4" stroke-dasharray="10,8" opacity="0.85"/><path d="M52,162 C44,148 24,152 24,168 C24,184 52,200 52,200 C52,200 80,184 80,168 C80,152 60,148 52,162 Z" fill="#00d8ff" fill-opacity="0.45" stroke="#ffffff" stroke-width="2"/>` : ''}
       </svg>`;
   }
 }
@@ -334,6 +369,22 @@ function foodIconSvg(slug) {
       return `<svg class="food-icon" viewBox="0 0 46 38"><line x1="8" y1="34" x2="22" y2="20" stroke="#d8c8b0" stroke-width="3" stroke-linecap="round"/><polygon points="20,16 28,6 38,12 34,24 22,26" fill="#ec008c" stroke="#8c0052" stroke-width="1.6"/></svg>`;
     case 'spectra': // Angel food cake slice
       return `<svg class="food-icon" viewBox="0 0 54 34"><ellipse cx="27" cy="26" rx="22" ry="5.5" fill="#f4eef8" stroke="#b09cc0" stroke-width="1.4"/><polygon points="12,24 26,10 42,16 42,25 12,25" fill="#fff8f0" stroke="#c890b8" stroke-width="1.6"/><polygon points="12,24 26,10 42,16 26,20" fill="#ff98d4"/></svg>`;
+    case 'frankie': // Sampler plate + lightning bolt (everything she's tried so far!)
+      return `<svg class="food-icon" viewBox="0 0 54 36"><ellipse cx="27" cy="26" rx="22" ry="6.5" fill="#eef9ff" stroke="#0088b8" stroke-width="1.6"/><circle cx="19" cy="20" r="6" fill="#ff66b2" stroke="#8c1854" stroke-width="1.4"/><circle cx="33" cy="21" r="6.5" fill="#ffd844" stroke="#9c7210" stroke-width="1.4"/><polygon points="29,4 21,16 26,16 23,26 34,13 28,13" fill="#00c8ff" stroke="#004a66" stroke-width="1.2"/></svg>`;
+    case 'deuce': // Greek Monster Fusion gyro & olives
+      return `<svg class="food-icon" viewBox="0 0 54 36"><ellipse cx="27" cy="27" rx="21" ry="5.5" fill="#f2f6ee" stroke="#7aa850" stroke-width="1.4"/><path d="M10,23 Q27,6 44,23 Q27,31 10,23 Z" fill="#f2cf88" stroke="#9c6e24" stroke-width="1.6"/><ellipse cx="27" cy="19" rx="12" ry="4.5" fill="#7ce018" stroke="#367a08" stroke-width="1.2"/><circle cx="22" cy="18" r="2.6" fill="#28182e"/><circle cx="32" cy="18" r="2.6" fill="#d82828"/></svg>`;
+    case 'nefera': // Almas gold caviar tin & white truffle
+      return `<svg class="food-icon" viewBox="0 0 54 36"><ellipse cx="24" cy="26" rx="17" ry="6" fill="#d49c1a" stroke="#6e4a06" stroke-width="1.6"/><rect x="7" y="16" width="34" height="10" fill="#e8b832" stroke="#6e4a06" stroke-width="1.5"/><ellipse cx="24" cy="16" rx="17" ry="5.5" fill="#22262c" stroke="#6e4a06" stroke-width="1.5"/><g fill="#586472"><circle cx="17" cy="15" r="2"/><circle cx="23" cy="14" r="2"/><circle cx="29" cy="15" r="2"/><circle cx="20" cy="18" r="2"/><circle cx="27" cy="18" r="2"/></g><circle cx="43" cy="24" r="6" fill="#f6f0dc" stroke="#a69468" stroke-width="1.4"/></svg>`;
+    case 'jackson': // Steaming bowl of macaroni & cheese
+      return `<svg class="food-icon" viewBox="0 0 54 36"><path d="M9,18 L45,18 Q43,32 27,32 Q11,32 9,18 Z" fill="#222222" stroke="#000" stroke-width="1.6"/><ellipse cx="27" cy="18" rx="18" ry="5.5" fill="#ffbe18" stroke="#b87800" stroke-width="1.5"/><g fill="none" stroke="#ffe466" stroke-width="2.4" stroke-linecap="round"><path d="M16,18 Q20,13 24,18"/><path d="M24,19 Q28,14 32,19"/><path d="M31,17 Q35,13 38,18"/></g><path d="M21,10 Q23,6 21,3 M29,10 Q31,6 29,3" stroke="#999" stroke-width="1.4" fill="none"/></svg>`;
+    case 'werecatsisters': // Double-scoop ice cream cone
+      return `<svg class="food-icon" viewBox="0 0 46 42"><polygon points="15,21 31,21 23,40" fill="#e6a852" stroke="#8c5818" stroke-width="1.6"/><circle cx="19" cy="17" r="7.5" fill="#ff8438" stroke="#a83c08" stroke-width="1.5"/><circle cx="28" cy="16" r="7.5" fill="#fff4e4" stroke="#b09c84" stroke-width="1.5"/><circle cx="23" cy="8" r="3" fill="#e01838"/></svg>`;
+    case 'skelita': // Colorful Día de los Muertos Sugar Skull
+      return `<svg class="food-icon" viewBox="0 0 46 42"><path d="M11,18 C11,8 35,8 35,18 C35,24 31,27 30,33 L16,33 C15,27 11,24 11,18 Z" fill="#fffaf4" stroke="#181018" stroke-width="1.8"/><circle cx="18" cy="18" r="3.6" fill="#ec008c" stroke="#181018" stroke-width="1.2"/><circle cx="28" cy="18" r="3.6" fill="#00b4d8" stroke="#181018" stroke-width="1.2"/><polygon points="23,21 21,25 25,25" fill="#ff7a00"/><line x1="18" y1="29" x2="28" y2="29" stroke="#181018" stroke-width="1.6"/><circle cx="23" cy="12" r="2.2" fill="#ffd000"/></svg>`;
+    case 'jinafire': // Spicy Sichuan bowl with chopsticks & red chili
+      return `<svg class="food-icon" viewBox="0 0 54 36"><path d="M9,18 L45,18 Q42,32 27,32 Q12,32 9,18 Z" fill="#c81028" stroke="#6e0614" stroke-width="1.6"/><line x1="12" y1="24" x2="42" y2="24" stroke="#f5c842" stroke-width="2"/><ellipse cx="27" cy="18" rx="18" ry="5" fill="#ffe6b0" stroke="#b87a24" stroke-width="1.4"/><path d="M18,17 Q26,12 35,16" stroke="#e01818" stroke-width="3.2" fill="none" stroke-linecap="round"/><line x1="30" y1="15" x2="48" y2="4" stroke="#22140c" stroke-width="2"/><line x1="34" y1="17" x2="50" y2="8" stroke="#22140c" stroke-width="2"/></svg>`;
+    case 'catrine': // Parisian Mille-Feuille pastry
+      return `<svg class="food-icon" viewBox="0 0 54 36"><ellipse cx="27" cy="29" rx="21" ry="5" fill="#f4eef8" stroke="#9c88b0" stroke-width="1.4"/><rect x="12" y="10" width="30" height="4.5" rx="1.5" fill="#f8f2ff" stroke="#8a68a8" stroke-width="1.2"/><rect x="12" y="14.5" width="30" height="4" fill="#ffe89c" stroke="#c09430" stroke-width="1"/><rect x="12" y="18.5" width="30" height="3.5" fill="#d89648" stroke="#8c5418" stroke-width="1"/><rect x="12" y="22" width="30" height="4" fill="#ffe89c" stroke="#c09430" stroke-width="1"/><rect x="12" y="26" width="30" height="3" fill="#d89648" stroke="#8c5418" stroke-width="1"/><circle cx="27" cy="8.5" r="2.8" fill="#d81858"/></svg>`;
     default:
       return '';
   }
@@ -427,7 +478,7 @@ function buildHtml(bio, charDataUri, petDataUri, skulletteDataUri) {
   }
   .left-panel-svg { width: 100%; height: 100%; display: block; }
   .food-row { display: block; overflow: hidden; }
-  .food-icon { float: right; width: 48px; height: 34px; margin: -4px 0 2px 6px; }
+  .food-icon { float: right; width: 48px; height: 34px; margin: -4px 0 2px 6px; filter: drop-shadow(1px 2px 1.5px rgba(0, 0, 0, 0.28)); }
   .spiral-seam { position: absolute; left: 162px; top: 0; width: 130px; height: 768px; pointer-events: none; }
   .watermark-svg { position: absolute; inset: 0; pointer-events: none; }
   #charCanvas { position: absolute; left: 10px; top: 196px; width: 262px; height: 626px; z-index: 5; }
@@ -463,12 +514,15 @@ function buildHtml(bio, charDataUri, petDataUri, skulletteDataUri) {
     <div class="left-strip">${leftPanelSvg(bio)}</div>
 
     <svg class="spiral-seam" viewBox="0 0 130 768" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3a444c"/><stop offset="45%" stop-color="#d8e2e8"/><stop offset="100%" stop-color="#4e5a64"/></linearGradient>
+      </defs>
       <path d="M 38,0 L 130,0 L 130,768 L 106,768 L 99,732 L 104,696 L 94,658 L 98,620 L 89,582 L 94,544 L 84,506 L 89,468 L 79,430 L 84,392 L 74,354 L 79,316 L 69,278 L 74,240 L 64,202 L 69,164 L 58,126 L 63,88 L 52,50 L 56,18 Z" fill="#ffffff"/>
       <g>
         ${Array.from({ length: 24 }, (_, i) => {
           const y = 30 + i * 31;
           const x = 44 + (i * 2.55);
-          return `<circle cx="${x.toFixed(1)}" cy="${y}" r="6.5" fill="#7c98a8" opacity="0.55"/><circle cx="${(x + 2).toFixed(1)}" cy="${y}" r="5.5" fill="#ffffff"/>`;
+          return `<circle cx="${(x + 7).toFixed(1)}" cy="${y}" r="6.2" fill="#4e6270" opacity="0.52"/><circle cx="${(x + 8.5).toFixed(1)}" cy="${y}" r="4.8" fill="#ffffff"/><path d="M ${(x - 10).toFixed(1)},${y - 3} Q ${(x - 1).toFixed(1)},${y - 10} ${(x + 9).toFixed(1)},${y - 1}" fill="none" stroke="url(#ringGrad)" stroke-width="3.2" stroke-linecap="round"/><path d="M ${(x - 9).toFixed(1)},${y + 4} Q ${(x - 1).toFixed(1)},${y - 2} ${(x + 8).toFixed(1)},${y + 3}" fill="none" stroke="#2c343a" stroke-width="1.6" opacity="0.65" stroke-linecap="round"/>`;
         }).join('')}
       </g>
       <path d="M 68,20 L 122,740" stroke="#9aa7b0" stroke-width="1.2" stroke-dasharray="6,5" fill="none" opacity="0.65"/>

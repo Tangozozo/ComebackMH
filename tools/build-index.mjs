@@ -125,8 +125,8 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
         parameters: {
           config: "xml/global_config.xml",
           page: pageId,
-          uid: "",
-          ouid: "",
+          uid: "1337",
+          ouid: "1337",
           language: "en-US",
           globalbasepath: "/assets/en-US/global/",
           pagebasepath: "/assets/en-US/pages/" + pageFolder + "/",

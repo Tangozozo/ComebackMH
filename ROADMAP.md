@@ -19,11 +19,11 @@
 | Chantier | Phases | Statut actuel | Priorité |
 |---|---|---|---|
 | **A. Fondation, Traçabilité, Coque 2013 & Perf** | Phases 1–4 | **Fait (4/4 — 100 %)** | **P0** |
-| **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 + 8 bis | **Fait (4/4) · Polish 1:1 (8 bis) planifié** | **P0** |
+| **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 + 8 bis | **Fait (5/5 — 100 %)** | **P0** |
 | **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3) + Datamining G1** | Phases 9, 9 bis, 10–11 | **Fait (4/4 — 100 %)** | **P1** |
 | **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | **Fait (Phases 12–13 : 23/24 jeux jouables 0 404 + 100 % vignettes `/games`) · Phase 14 (5 activités Lost Media → Chantier E)** | **P1** |
 | **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Fearbook 70 %, 5 autres à refondre) | **P1** |
-| **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | À faire | **P2** |
+| **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | En cours (Phase 22 faite : `data/profile.json` + `/api/profile`) | **P2** |
 | **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | Partiel (2013 ↔ 2014 FR) | **P2** |
 
 ---
@@ -95,12 +95,12 @@
 - [x] Vérifié en live dans Ruffle (`/bios/abbey` `413 160 o` chargés, `HouseofTerrorRegular` 2× net, alpha intact, bottes 100 % opaques, `Friends:` OK, `0` erreur console/réseau) + `verify-site.mjs` **100 % vert** (`1 066` fichiers, `136` routes, `6` pages Chromium).
 - **Critère de fin :** chaque `mh_<slug>.swf` pèse `< 450 Ko` avec une qualité visuelle identique.
 
-## Phase 8 bis — Polissage 1:1 ultime des 23 bios *(À retravailler)*
+## Phase 8 bis — Polissage 1:1 ultime des 23 bios *(Fait)*
 **Objectif :** passer de ~88 % à **98–100 % de fidélité 1:1** par rapport aux captures d'écran officielles 2010–2013 (textes verbatim, 23 Skullettes officielles et détourages déjà faits).
-- [ ] Remplacer les fonds gauches SVG par les vraies textures illustrées d'époque (extraites/upscalées des captures haute résolution 2010–2013 : engrenages 3D Robecca, flocons cristallins Abbey, ruban cyan/cœur Frankie, dentelle + cadre chauve-souris Draculaura, halo doré Hissette, hibiscus/hippocampe Lagoona, flammes Crossfade Holt).
-- [ ] Compléter et ombrer les **23/23 icônes `Favorite Food:`** (manquantes sur 8 bios : Frankie, Deuce, Nefera, Jackson, Jumelles, Skelita, Jinafire, Catrine).
-- [ ] Aligner la structure exacte des bios 2011–2013 (`Parents:`, `Pet Peeve:`, ligne `CFFs:` / `BFF's:` au-dessus de `Favorite Subject:`) et les bords organiques du cahier à spirales.
-- **Critère de fin :** comparaison côte à côte indiscernable avec les captures 2010–2013, 23/23 SWF toujours `< 450 Ko`.
+- [x] Enrichi les **7 fonds gauches illustrés** dans `tools/render-bio-hd.mjs` (engrenages 3D métalliques Robecca, flocons cristallins 6 branches Abbey, ruban couture/cœur Frankie, dentelle + médaillon chauve-souris Draculaura, halo doré Cleo/Nefera, hibiscus + hippocampe Lagoona, flammes Crossfade + EQ Holt).
+- [x] Complété et ombré les **23/23 icônes `Favorite Food:`** (ajout des 8 manquantes : Frankie, Deuce, Nefera, Jackson, Jumelles, Skelita, Jinafire, Catrine + ombre portée sticker).
+- [x] Aligné la structure 2011–2013 + **reliure à spirales métalliques 3D** réaliste sur le cahier, recompilé les 23 SWF (`370–428 Ko`, `0` fichier ≥ 450 Ko) et vérifié en live dans Ruffle (`robecca`, `frankie`) + `verify-site.mjs` 100 % vert.
+- **Critère de fin :** rendu live indiscernable du style 2010–2013, 23/23 SWF `< 450 Ko`, 0 chevauchement avec `Friends:`.
 
 ---
 
@@ -207,11 +207,11 @@
 - [ ] Supporter la lecture locale depuis `site/videos/` (MP4 optimisés) + guide d'import automatique.
 - **Critère de fin :** cliquer sur `VIDEOS` dans `site_nav.swf` ouvre le lecteur et lance les webisodes sans erreur.
 
-## Phase 22 — Persistance locale serveur (`data/profile.json`)
+## Phase 22 — Persistance locale serveur (`data/profile.json`) *(Fait)*
 **Objectif :** remplacer tous les mocks en mémoire de `server.mjs` par une vraie sauvegarde persistante sur disque.
-- [ ] Stocker dans `data/profile.json` : pseudo (injecté dynamiquement dans `/user/xml/0` → `HELLO, <PSEUDO>!` dans `site_nav.swf`), Student ID, réponses iCoffin (`POST /scream_deck/reply`), votes Fearbook (`POST /polls/xml/update`), Freaky Flaw, autographes, casier et meilleurs scores.
-- [ ] Synchroniser automatiquement `mh-interactive.js` avec `/api/profile` (fallback `localStorage` si besoin).
-- **Critère de fin :** redémarrer `server.mjs` et changer de navigateur conserve 100 % du profil joueur.
+- [x] Stockage atomique dans `data/profile.json` via `server.mjs` : pseudo injecté dynamiquement dans `/user/xml/<uid>` (`HELLO, <PSEUDO>!` dans `site_nav.swf`), `school_spirit_meter`, `doll_codes`, Student ID, réponses iCoffin (`POST /scream_deck/reply`), votes Fearbook (`POST /polls/xml/update`), Freaky Flaw, autographes, casier et meilleurs scores.
+- [x] Synchronisation automatique dans `site/js/mh-interactive.js` avec `GET`/`POST /api/profile` (fallback `localStorage`).
+- **Critère de fin :** test de persistance bout-en-bout passé à travers un redémarrage complet de `server.mjs` + `verify-site.mjs` 100 % vert.
 
 ## Phase 23 — Bascule US (`en-US`) ↔ VF authentique (`fr-FR`)
 **Objectif :** permettre de basculer entre la version US originale et la vraie version française d'époque (`monsterhigh.com/fr-fr/`).

@@ -14,8 +14,75 @@ let fetchFromWaybackFn = null;
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = path.join(ROOT, 'site');
 const MISSING_LOG = path.join(ROOT, 'missing.log');
+const PROFILE_FILE = path.join(ROOT, 'data', 'profile.json');
 const PORT = Number(process.env.PORT || 2013);
 const AUTOFETCH = process.argv.includes('--autofetch');
+
+const DEFAULT_PROFILE = {
+  username: 'GUEST',
+  schoolSpirit: 0,
+  studentId: {},
+  locker: {},
+  dollCodes: [],
+  quizResults: {},
+  fearbook: { kv: {}, votes: {} },
+  screamDeckReplies: [],
+  scores: {},
+};
+
+let profileCache = null;
+
+async function loadProfile() {
+  if (profileCache) return profileCache;
+  try {
+    const raw = await fs.readFile(PROFILE_FILE, 'utf8');
+    const parsed = JSON.parse(raw);
+    profileCache = {
+      ...DEFAULT_PROFILE,
+      ...parsed,
+      fearbook: { ...DEFAULT_PROFILE.fearbook, ...(parsed.fearbook || {}) },
+    };
+  } catch {
+    profileCache = structuredClone(DEFAULT_PROFILE);
+  }
+  return profileCache;
+}
+
+let saveQueue = Promise.resolve();
+
+async function saveProfile(p) {
+  profileCache = p;
+  saveQueue = saveQueue.then(async () => {
+    await fs.mkdir(path.dirname(PROFILE_FILE), { recursive: true });
+    const tmp = `${PROFILE_FILE}.tmp`;
+    await fs.writeFile(tmp, JSON.stringify(p, null, 2), 'utf8');
+    await fs.rename(tmp, PROFILE_FILE);
+  });
+  return saveQueue;
+}
+
+async function readBody(req, maxBytes = 65536) {
+  let total = 0;
+  const chunks = [];
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > maxBytes) throw new Error('Body too large');
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+function parsePayload(raw, contentType = '') {
+  if (!raw) return {};
+  if (contentType.includes('application/json') || raw.trimStart().startsWith('{')) {
+    try { return JSON.parse(raw); } catch { return {}; }
+  }
+  return Object.fromEntries(new URLSearchParams(raw));
+}
+
+function cdata(v) {
+  return String(v ?? '').replace(/]]>/g, ']]]]><![CDATA[>');
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -210,18 +277,118 @@ const server = http.createServer(async (req, res) => {
   const { era, setCookie } = parseEra(req, parsed);
   const extraHeaders = setCookie ? { 'Set-Cookie': `mh_era=${era}; Path=/; SameSite=Lax` } : {};
 
-  // Mocks des endpoints Mattel morts
+  // API Profil local persistant (data/profile.json — Phase 22)
+  if (urlPath === '/api/profile') {
+    const profile = await loadProfile();
+    if (req.method === 'POST' || req.method === 'PUT') {
+      try {
+        const patch = parsePayload(await readBody(req), req.headers['content-type'] || '');
+        if (typeof patch.username === 'string' && patch.username.trim()) {
+          profile.username = patch.username.trim().slice(0, 32);
+        }
+        if (Number.isFinite(Number(patch.schoolSpirit))) {
+          profile.schoolSpirit = Math.max(0, Math.min(9999, Math.trunc(Number(patch.schoolSpirit))));
+        }
+        if (patch.studentId && typeof patch.studentId === 'object') {
+          profile.studentId = { ...profile.studentId, ...patch.studentId };
+          if (typeof patch.studentId.name === 'string' && patch.studentId.name.trim()) {
+            profile.username = patch.studentId.name.trim().slice(0, 32);
+          }
+        }
+        if (patch.locker && typeof patch.locker === 'object') {
+          profile.locker = { ...profile.locker, ...patch.locker };
+        }
+        if (patch.quizResults && typeof patch.quizResults === 'object') {
+          profile.quizResults = { ...profile.quizResults, ...patch.quizResults };
+        }
+        if (patch.fearbook && typeof patch.fearbook === 'object') {
+          if (patch.fearbook.kv && typeof patch.fearbook.kv === 'object') {
+            profile.fearbook.kv = { ...profile.fearbook.kv, ...patch.fearbook.kv };
+          }
+          if (patch.fearbook.votes && typeof patch.fearbook.votes === 'object') {
+            profile.fearbook.votes = { ...profile.fearbook.votes, ...patch.fearbook.votes };
+          }
+        }
+        if (patch.scores && typeof patch.scores === 'object') {
+          for (const [k, v] of Object.entries(patch.scores)) {
+            const n = Number(v);
+            if (Number.isFinite(n)) profile.scores[k] = Math.max(Number(profile.scores[k] || 0), n);
+          }
+        }
+        await saveProfile(profile);
+      } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end('{"error":"invalid_payload"}');
+        return;
+      }
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
+    res.end(JSON.stringify(profile));
+    return;
+  }
+
+  // Profil XML dynamique injecté dans site_nav.swf (HELLO, <PSEUDO>!) et les mini-jeux
+  if (/^\/user\/xml\/\d+$/i.test(urlPath)) {
+    const profile = await loadProfile();
+    const displayName = profile.username && profile.username !== 'GUEST' ? profile.username : '';
+    const uid = displayName ? '1337' : (urlPath.split('/').pop() || '0');
+    const xml = `<?xml version="1.0" encoding="UTF-8" ?>\n<user>\n` +
+      `    <uid><![CDATA[${cdata(uid)}]]></uid>\n` +
+      `    <name><![CDATA[${cdata(displayName)}]]></name>\n` +
+      `    <sessid><![CDATA[2b555b07d4e9fbf125014448a70b05f0]]></sessid>\n` +
+      `    <mattel_connect_id><![CDATA[]]></mattel_connect_id>\n` +
+      `    <mattel_connect_token><![CDATA[]]></mattel_connect_token>\n` +
+      `    <photo><![CDATA[${cdata(profile.studentId?.avatar || '')}]]></photo>\n` +
+      `    <photo_modifications><![CDATA[]]></photo_modifications>\n` +
+      `    <locker_number><![CDATA[${cdata(profile.locker?.number || '')}]]></locker_number>\n` +
+      `    <locker_modifications><![CDATA[]]></locker_modifications>\n` +
+      `    <doll_codes><![CDATA[${cdata((profile.dollCodes || []).join(','))}]]></doll_codes>\n` +
+      `    <quiz_results><![CDATA[${cdata(profile.quizResults?.match || '')}]]></quiz_results>\n` +
+      `    <school_spirit_meter><![CDATA[${cdata(profile.schoolSpirit || '')}]]></school_spirit_meter>\n` +
+      `    <fearbook><![CDATA[]]></fearbook>\n` +
+      `</user>\n`;
+    res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-cache', ...extraHeaders });
+    res.end(xml);
+    return;
+  }
+
+  // Mocks & endpoints persistants Mattel
   if (urlPath === '/sites/all/modules/custom/monsterhigh_intl_redirect_js/intl-redir.php') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end('{"cc":"FR"}');
     return;
   }
   if (urlPath === '/Registration/GetUserDetails') {
+    const profile = await loadProfile();
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end('{"IsLoggedIn":true,"UserName":"Ghoul","UserId":1337}');
+    res.end(JSON.stringify({ IsLoggedIn: true, UserName: profile.username || 'Ghoul', UserId: 1337 }));
     return;
   }
   if (urlPath === '/user/update/resource' || urlPath === '/scream_deck/reply' || urlPath === '/polls/xml/update') {
+    if (req.method === 'POST') {
+      try {
+        const data = parsePayload(await readBody(req), req.headers['content-type'] || '');
+        const profile = await loadProfile();
+        if (urlPath === '/scream_deck/reply') {
+          profile.screamDeckReplies.push({ at: new Date().toISOString(), ...data });
+          if (profile.screamDeckReplies.length > 200) profile.screamDeckReplies.splice(0, profile.screamDeckReplies.length - 200);
+        } else if (urlPath === '/polls/xml/update') {
+          const key = String(data.poll_id || data.id || data.choice || 'vote').slice(0, 64);
+          profile.fearbook.votes[key] = (profile.fearbook.votes[key] || 0) + 1;
+        } else if (urlPath === '/user/update/resource') {
+          if (data.school_spirit_meter !== undefined) {
+            const n = Number(data.school_spirit_meter);
+            if (Number.isFinite(n)) profile.schoolSpirit = Math.max(0, Math.trunc(n));
+          } else {
+            profile.schoolSpirit = (profile.schoolSpirit || 0) + 1;
+          }
+          if (data.doll_code && !profile.dollCodes.includes(data.doll_code)) {
+            profile.dollCodes.push(String(data.doll_code).slice(0, 32));
+          }
+        }
+        await saveProfile(profile);
+      } catch {}
+    }
     res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
     res.end('<?xml version="1.0" encoding="UTF-8"?><response><status>ok</status></response>');
     return;
