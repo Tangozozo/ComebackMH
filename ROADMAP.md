@@ -17,6 +17,7 @@
 ## État actuel & Trajectoire *Final Excellence Pass* (Score pondéré actuel : **8.88 / 10** · Commit `95cc5dd`)
 
 > **Principe directeur (*Final Excellence Pass*) :** le but n'est pas de gonfler artificiellement la note à `10/10`, mais d'éliminer toutes les faiblesses réellement corrigeables sans jamais fabriquer de faux contenus historiques, sans casser l'existant, et sans déclarer une compatibilité ou une preuve qui n'a pas été exécutée.
+> **Déclencheur automatique de `FINAL_EXCELLENCE_REPORT.md` :** dès que les **Phases 21, 23, 24–25 et 27–31** sont toutes soit cochées `[x]` avec preuves, soit clôturées en limitation documentée, **et** que toutes les suites de tests critiques passent à 100 % vert, l'agent doit **produire automatiquement `FINAL_EXCELLENCE_REPORT.md` (Phase 32) avant le `git push` final**, sans attendre de relance utilisateur.
 
 | Chantier | Phases | Statut actuel | Priorité | Alignement *Final Excellence Pass* |
 |---|---|---|---|---|
@@ -319,7 +320,11 @@
 - [ ] Étendre les tests E2E Chromium headless aux **6 onglets interactifs** (XSS DOM réel, persistance, audio, print PDF) et créer `tools/doctor.mjs` (`npm run doctor`).
 - **Critère de fin :** CI verte sur les 3 OS, matrice de compatibilité honnête remplie, `npm run doctor` opérationnel.
 
-## Phase 32 — Contrôle Final & Livrable `FINAL_EXCELLENCE_REPORT.md`
+## Phase 32 — Contrôle Final & Livrable `FINAL_EXCELLENCE_REPORT.md` *(Déclenchement automatique obligatoire)*
+**Quand produire `FINAL_EXCELLENCE_REPORT.md` (règle automatique) :**
+- **Déclencheur exact :** immédiatement à l'issue de la dernière phase restante parmi **21, 23, 24–25 et 27–31** (dès que chaque phase est soit `[x]` vérifiée, soit clôturée en limitation documentée), **juste après** le passage vert de toutes les suites de tests et **juste avant** le `git commit` / `git push` final.
+- **Comportement attendu :** l'agent génère `FINAL_EXCELLENCE_REPORT.md` de lui-même sans attendre que l'utilisateur le redemande, puis le pousse avec la mise à jour finale de `ROADMAP.md` et `README.md`.
+
 **Objectif :** vérifier l'ensemble du projet avant tout push final et livrer un rapport résistant à une revue technique exigeante.
 - [ ] Exécuter toutes les suites de tests (`npm test`, `npm run verify`, `datamine-g1.mjs --self-test`, E2E), vérifier les fonctionnalités critiques et les régressions (**interdiction de pousser sur GitHub si un test critique échoue ou présente un risque non maîtrisé**).
 - [ ] Synchroniser `ROADMAP.md`, `README.md`, `REVERSE_ENGINEERING.md`, `LOST_MEDIA.md` et ajouter `CONTRIBUTING.md`.
