@@ -22,7 +22,7 @@
 | **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 + 8 bis | **Fait (5/5 — 100 %)** | **P0** |
 | **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3) + Datamining G1** | Phases 9, 9 bis, 10–11 | **Fait (4/4 — 100 %)** | **P1** |
 | **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | **Fait (Phases 12–13 : 23/24 jeux jouables 0 404 + 100 % vignettes `/games`) · Phase 14 (5 activités Lost Media → Chantier E)** | **P1** |
-| **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Phase 15 Fearbook 10/10 faite · 5 onglets restants) | **P1** |
+| **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Phases 15–16 faites : Fearbook & Registration · 4 onglets restants) | **P1** |
 | **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | En cours (Phase 22 faite : `data/profile.json` + `/api/profile`) | **P2** |
 | **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | Partiel (2013 ↔ 2014 FR) | **P2** |
 
@@ -170,11 +170,11 @@
 - [x] Rendu les votes **`MOST LIKELY`** interactifs sur les 6 spreads (clic sur un personnage → comptabilisation, barres de pourcentage rose/cyan et persistance `POST /polls/xml/update`), vérifié visuellement en live + `verify-site.mjs` 100 % vert.
 - **Critère de fin :** Fearbook 100 % fluide, 0 anachronisme visuel, toutes les 6 sections réellement utilisables.
 
-## Phase 16 — REGISTRATION niveau 10/10 (`/registration`)
-- [ ] Supprimer la modale sombre générique `#mh-reg-modal` (CSS Grid/Flex moderne).
-- [ ] Recréer l'expérience **Gore-ientation + Student ID + Registration Quiz + Locker Decorator** directement dans l'esthétique **exacte de `Website - Gore-ientation.jpg`** (mur brique graffiti, dossiers kraft, post-it jaune/violet, boutons bleus scotchés, autocollants Monster High vectoriels officiels).
-- [ ] Connecter le lecteur vidéo de Gore-ientation à une vraie vidéo d'accueil G1 locale.
-- **Critère de fin :** clic sur chaque bouton de `/registration` offre une vraie interaction fidèle à 2013, 0 élément moderne.
+## Phase 16 — REGISTRATION niveau 10/10 (`/registration`) *(Fait)*
+- [x] Supprimé la modale sombre générique `#mh-reg-modal` (CSS Grid/Flex/`<select>` modernes).
+- [x] Recréé le bureau **Gore-ientation 2013** (`#mh-reg-desk`) dans l'esthétique exacte de `goreientation.jpg` : mur brique sombre, bandeau rose `GORE-IENTATION!`, onglets bleus/jaunes, dossiers kraft (`STUDENT DOSSIER`), post-it jaune/violet, sélecteur par 6 portraits officiels 48×48 et **Locker Decorator** avec les 6 Skullettes officielles + persistance `/api/profile`.
+- [x] Connecté le lecteur vidéo de Gore-ientation à la vraie animation d'accueil G1 locale (`/assets/en-US/pages/home/home_intro.swf` dans Ruffle) + bouton `SHARE` post-it jaune et `DOWNLOAD` (`window.print()`).
+- **Critère de fin :** clic sur chaque bouton de `/registration` offre une vraie interaction fidèle à 2013, 0 élément moderne, vérifié en live + `verify-site.mjs` 100 % vert.
 
 ## Phase 17 — ACADEMICS niveau 10/10 (`/academics`)
 - [ ] Recréer la salle de classe / tableau noir Monster High avec les 3 fiches profs (**Mr. Hackington**, **Ms. Kindergrubber**, **Mr. Mummy**) + **Headmistress Bloodgood** en cartes pop-up papier déchiré fidèles à `Website - Hackington.jpg` (croix verte `X`, bouton `PRINT` bleu incliné).
