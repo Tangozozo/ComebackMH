@@ -330,8 +330,8 @@ const server = http.createServer(async (req, res) => {
   // Profil XML dynamique injecté dans site_nav.swf (HELLO, <PSEUDO>!) et les mini-jeux
   if (/^\/user\/xml\/\d+$/i.test(urlPath)) {
     const profile = await loadProfile();
-    const displayName = profile.username && profile.username !== 'GUEST' ? profile.username : '';
-    const uid = displayName ? '1337' : (urlPath.split('/').pop() || '0');
+    const displayName = (profile.username && profile.username.trim()) || 'GUEST';
+    const uid = displayName !== 'GUEST' ? '1337' : (urlPath.split('/').pop() || '0');
     const xml = `<?xml version="1.0" encoding="UTF-8" ?>\n<user>\n` +
       `    <uid><![CDATA[${cdata(uid)}]]></uid>\n` +
       `    <name><![CDATA[${cdata(displayName)}]]></name>\n` +
