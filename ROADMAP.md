@@ -22,7 +22,7 @@
 | **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 + 8 bis | **Fait (5/5 — 100 %)** | **P0** |
 | **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3) + Datamining G1** | Phases 9, 9 bis, 10–11 | **Fait (4/4 — 100 %)** | **P1** |
 | **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | **Fait (Phases 12–13 : 23/24 jeux jouables 0 404 + 100 % vignettes `/games`) · Phase 14 (5 activités Lost Media → Chantier E)** | **P1** |
-| **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Fearbook 70 %, 5 autres à refondre) | **P1** |
+| **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Phase 15 Fearbook 10/10 faite · 5 onglets restants) | **P1** |
 | **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | En cours (Phase 22 faite : `data/profile.json` + `/api/profile`) | **P2** |
 | **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | Partiel (2013 ↔ 2014 FR) | **P2** |
 
@@ -162,12 +162,12 @@
 
 # CHANTIER E — Les 6 Onglets du Menu 100 % Interactifs (Zéro Modale Générique)
 
-## Phase 15 — FEARBOOK niveau 10/10 (`/fearbook`)
+## Phase 15 — FEARBOOK niveau 10/10 (`/fearbook`) *(Fait)*
 - [x] 40 vraies doubles-pages originales `?format=original` upscalées en 2× HD (`1950×1280`, Q95).
 - [x] Flèches bleues `← / →`, clavier, `CLOSE BOOK`, liens `Table of Contents`, case `FREAKY FLAW` (80 car.) + `SAVE` + photo `GO!` sur `cp12`, signatures `Autographs`.
-- [ ] Supprimer les derniers anachronismes CSS3 (`clip-path`, `radial-gradient`, `drop-shadow`) en découpant de vrais sprites PNG/SVG haute précision des 6 rubans roses.
-- [ ] Refondre l'écran **`MY MEMORIES`** dans le vrai style cahier/polaroid illustré du Fearbook (supprimer le `<select>` navigateur brut et la grille CSS moderne).
-- [ ] Rendre les votes **`MOST LIKELY`** interactifs (clic sur un personnage → comptabilisation et affichage du pourcentage comme sur le vrai Fearbook).
+- [x] Supprimé les derniers anachronismes CSS3 (`clip-path`, `radial-gradient`, `drop-shadow`, `display: flex/grid`) en remplaçant les 6 rubans roses par de vrais sprites SVG 2013 (`RIBBON_IDLE_SVG` / `RIBBON_ACTIVE_SVG`).
+- [x] Refondu **`MY MEMORIES`** en vrai cahier ligné scotché + Polaroid avec sélecteur par 6 portraits officiels 48×48 cliquables (zéro `<select>`, zéro CSS Grid/Flex, synchronisé sur `/api/profile`).
+- [x] Rendu les votes **`MOST LIKELY`** interactifs sur les 6 spreads (clic sur un personnage → comptabilisation, barres de pourcentage rose/cyan et persistance `POST /polls/xml/update`), vérifié visuellement en live + `verify-site.mjs` 100 % vert.
 - **Critère de fin :** Fearbook 100 % fluide, 0 anachronisme visuel, toutes les 6 sections réellement utilisables.
 
 ## Phase 16 — REGISTRATION niveau 10/10 (`/registration`)
