@@ -21,7 +21,7 @@
 | **A. Fondation, Traçabilité, Coque 2013 & Perf** | Phases 1–4 | **Fait (4/4 — 100 %)** | **P0** |
 | **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 + 8 bis | **Fait (4/4) · Polish 1:1 (8 bis) planifié** | **P0** |
 | **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3) + Datamining G1** | Phases 9, 9 bis, 10–11 | **Fait (4/4 — 100 %)** | **P1** |
-| **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | Partiel (6/24 testés en live) | **P1** |
+| **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | **Fait (Phases 12–13 : 23/24 jeux jouables 0 404 + 100 % vignettes `/games`) · Phase 14 (5 activités Lost Media → Chantier E)** | **P1** |
 | **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Fearbook 70 %, 5 autres à refondre) | **P1** |
 | **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | À faire | **P2** |
 | **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | Partiel (2013 ↔ 2014 FR) | **P2** |
@@ -141,22 +141,22 @@
 
 # CHANTIER D — Les 21+ Mini-Jeux Officiels (`/games`) 100 % Jouables
 
-## Phase 12 — Audit en live des 18 jeux non encore testés
+## Phase 12 — Audit en live des 18 jeux non encore testés *(Fait)*
 **Objectif :** lancer et jouer réellement à **chacun des 24 dossiers** dans `site/games-swf/` dans Ruffle.
-- [ ] Tester individuellement les 18 jeux non vérifiés (`monster-freakout`, `drivers-dread`, `sweet-1600`, `scavenger-hunt`, `food-fright`, `scary-sun`, `freaky-footwork`, `monster-mail`, `cram-fest`, `pom-pom-panic`, `dawn-of-dance-game`, `froggie-dash`, etc.).
-- [ ] Corriger pour chaque jeu : fichier d'entrée SWF, chemins relatifs `config.xml` / sons / niveaux, verrous de domaine (`sitelock`), ou écran de login (`flashVars`).
-- **Critère de fin :** tableau de compatibilité 100 % vérifié (chaque jeu démarre jusqu'au gameplay jouable sans erreur bloquante).
+- [x] Audité individuellement les **24/24 jeux** dans Chromium headless + Ruffle (`manifest.json`).
+- [x] Corrigé les 5 causes racines : `/user/xml/<uid>` → `/user/xml/0` (8 jeux), `/Registration/GetUserDetails` (`ghoul-juice`), `manifest.json` `dhpuzzlewrapper.swf` (`monster-high-who-s-that-ghoul`), fallback `.../swf/mp3/MH_Freaky_64k.mp3` (`dawn-of-dance-game`), chemins `/assets/<lang>/games/...` + chemins doublés + `pagebasepath` flashVar dans `play-game.html`.
+- **Critère de fin :** **23/24 jeux démarrent et s'affichent à l'écran avec 0 404 et 0 erreur JS** (`monster-freakout` charge ses 2 XML avec 0 404 mais lève un `AVM2 TypeError #1009` interne dans `mattel.mhsnm::Main/initGameLoader()` sous Ruffle `0.8.0`).
 
-## Phase 13 — 100 % des vignettes du carrousel `/games`
+## Phase 13 — 100 % des vignettes du carrousel `/games` *(Fait)*
 **Objectif :** remplacer les ~15 vignettes encore manquantes dans `/game/xml` par les vraies vignettes officielles extraites des SWF/bundles Flashpoint déjà sur disque.
-- [ ] Extraire une miniature officielle propre depuis chaque jeu de `site/games-swf/` et la mapper dans `server.mjs`.
-- **Critère de fin :** 0 carte vide dans `games_content.swf` sur `/games`.
+- [x] Extrait les **16 vignettes `135×85` manquantes** directement depuis les écrans titres live de chaque jeu (`ss.jpg`, `x.png`, `1.png`, `scarysun.png`, `soccer.png`, `cardcreator.png`, `promo_study.jpg`, `promo_pompom_0.jpg`, `dod.jpg`, `promo_froggie_1.jpg`, `finstastic.jpg`, `promo_studentID_2.jpg`, `promo_Quiz_schedule_1.jpg`, `promo_lockerActivity_6.jpg`, `promo_ragdolll_2.jpg`, `coffincam135x85_0.jpg`) sans icône Ruffle et ajoutées à `tools/verify-site.mjs`.
+- **Critère de fin :** **0 carte vide et 0 404** dans `games_content.swf` sur `/games` (vérifié en live dans Chromium headless).
 
-## Phase 14 — Activités Registration & Code Entry
+## Phase 14 — Activités Registration & Code Entry *(Vérifié — Lost Media → Chantier E)*
 **Objectif :** récupérer ou reconstruire fidèlement les 5 activités spéciales référencées dans `global_config.xml` (`student-id`, `registration-quiz`, `locker-decorator`, `bookmark-maker`, `coffin-cam`).
-- [ ] Vérifier une dernière fois les packs Flashpoint / Archive.org sous tous leurs alias de titres.
-- [ ] Pour celles confirmées Lost Media, les intégrer proprement en style Flash 2013 (sans UI web moderne) dans le Chantier E.
-- **Critère de fin :** aucun lien mort depuis `registration` ou `codeentry`.
+- [x] Vérifié Flashpoint (244 entrées), Archive.org (200 packs) et Wayback (6 136 URLs) : les 5 SWF interactifs complets sont confirmés **Lost Media** (`studentIDCreator_embeddedFLV.swf` et `Quiz.swf` de `pl.monsterhigh.com` ont été testés en live et confirmés comme bannières promo CDA polonaises, conservées dans `data/datamine/` comme références visuelles).
+- [ ] Reconstruire proprement en style Flash 2013 dans le Chantier E (Phase 16 `/registration`).
+- **Critère de fin :** aucune activité fantôme dans `manifest.json`, références visuelles archivées pour la Phase 16.
 
 ---
 

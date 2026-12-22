@@ -125,15 +125,37 @@ async function resolveFile(urlPath, era = '2013') {
     if (full && await fileExists(full)) return { full, servedPath: cand };
   }
 
-  // Fallback pour les sous-assets racine demandés par les jeux multi-SWF (/assets/api/..., /assets/games/...)
-  if (urlPath.startsWith('/assets/api/') || urlPath.startsWith('/assets/games/')) {
+  // Fallback pour les sous-assets racine demandés par les jeux multi-SWF (/assets/api/..., /assets/games/..., /assets/<lang>/games/...)
+  if (/^\/assets\/(?:api|[a-z]{2}(?:-[a-z]{2})?\/games|games)\//i.test(urlPath)) {
     const gamesRoot = path.join(SITE_DIR, 'games-swf');
     const dirs = await fs.readdir(gamesRoot, { withFileTypes: true }).catch(() => []);
     for (const d of dirs) {
       if (!d.isDirectory()) continue;
-      const cand = path.join(gamesRoot, d.name, urlPath.slice(1));
-      if (await fileExists(cand)) return { full: cand, servedPath: urlPath };
+      for (const sub of [urlPath.slice(1), path.join('play.monsterhigh.com', urlPath.slice(1))]) {
+        const cand = path.join(gamesRoot, d.name, sub);
+        if (await fileExists(cand)) return { full: cand, servedPath: urlPath };
+      }
     }
+  }
+
+  // Fallback pour les chemins doublés Flash (ex: monster-freakout .../de-de/Content/assets/games/X/de-de/content/assets/games/X/swf/file.xml)
+  const dupMatch = urlPath.match(/^(\/games-swf\/[^/]+\/play\.monsterhigh\.com)\/.*\/([a-z]{2}-[a-z]{2,3}\/content\/assets\/games\/.+)$/i);
+  if (dupMatch) {
+    const fixedRel = `${dupMatch[1]}/${dupMatch[2].replace(/\/content\//i, '/Content/')}`;
+    const fixedFull = safeSitePath(fixedRel);
+    if (fixedFull && await fileExists(fixedFull)) return { full: fixedFull, servedPath: fixedRel };
+  }
+
+  // Fallback audio Dawn of the Dance (.../swf/mp3/MH_Freaky_64k.mp3 -> .../en-ca/mp3/MH_Freaky_64k.mp3)
+  if (urlPath.endsWith('/mp3/MH_Freaky_64k.mp3')) {
+    const mp3Full = path.join(SITE_DIR, 'games-swf', 'dawn-of-dance-game', 'play.monsterhigh.com', 'en-ca', 'mp3', 'MH_Freaky_64k.mp3');
+    if (await fileExists(mp3Full)) return { full: mp3Full, servedPath: urlPath };
+  }
+
+  // Fallback profil utilisateur (/user/xml/<uid> -> /user/xml/0) pour les mini-jeux Flash
+  if (/^\/user\/xml\/\d+$/i.test(urlPath)) {
+    const userXml = path.join(SITE_DIR, 'user', 'xml', '0');
+    if (await fileExists(userXml)) return { full: userXml, servedPath: '/user/xml/0' };
   }
 
   // Miniatures officielles réelles issues de nos bundles Archive.org (quand /files/* est absent de Wayback)
@@ -192,6 +214,11 @@ const server = http.createServer(async (req, res) => {
   if (urlPath === '/sites/all/modules/custom/monsterhigh_intl_redirect_js/intl-redir.php') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end('{"cc":"FR"}');
+    return;
+  }
+  if (urlPath === '/Registration/GetUserDetails') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end('{"IsLoggedIn":true,"UserName":"Ghoul","UserId":1337}');
     return;
   }
   if (urlPath === '/user/update/resource' || urlPath === '/scream_deck/reply' || urlPath === '/polls/xml/update') {
