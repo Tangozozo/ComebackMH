@@ -22,7 +22,7 @@
 | **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 + 8 bis | **Fait (5/5 — 100 %)** | **P0** |
 | **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3) + Datamining G1** | Phases 9, 9 bis, 10–11 | **Fait (4/4 — 100 %)** | **P1** |
 | **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | **Fait (Phases 12–13 : 23/24 jeux jouables 0 404 + 100 % vignettes `/games`) · Phase 14 (5 activités Lost Media → Chantier E)** | **P1** |
-| **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Phases 15–17 faites : Fearbook, Registration, Academics · 3 onglets restants) | **P1** |
+| **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | En cours (Phases 15–18 faites : Fearbook, Registration, Academics, Athletics · 2 onglets restants) | **P1** |
 | **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | En cours (Phase 22 faite : `data/profile.json` + `/api/profile`) | **P2** |
 | **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | Partiel (2013 ↔ 2014 FR) | **P2** |
 
@@ -181,9 +181,9 @@
 - [x] Ajouté l'onglet **Honor Roll** (tableau d'honneur interactif sur tableau noir avec portraits officiels 48×48 + épinglage de son nom synchronisé sur `/api/profile`) et **Course List** (catalogue officiel des 8 matières cliquables + emploi du temps imprimable).
 - **Critère de fin :** page vivante, fidèle aux captures profs d'époque, zéro lightbox générique, vérifié visuellement en live (`faculty`, `popup`, `honor`, `courses`) + `verify-site.mjs` 100 % vert.
 
-## Phase 18 — ATHLETICS niveau 10/10 (`/athletics`)
-- [ ] Recréer le gymnase de **Coach Igor** (*"You can't hide from fitness!"*) avec tableau des scores interactif (**Scoreboard** branché sur les vrais scores locaux des jeux `casketball-queen` et `catacombs`), fiches des équipes (*Fearleading*, *Casketball*, *Roller Maze*, *Swim Team*) et **Printables** téléchargeables.
-- **Critère de fin :** accès direct aux jeux sportifs + tableau des scores fonctionnel.
+## Phase 18 — ATHLETICS niveau 10/10 (`/athletics`) *(Fait)*
+- [x] Recréé le gymnase de **Coach Igor** (`#mh-ath-gym`, *"You can't hide from fitness!"*, zéro flex/grid) avec **tableau des scores LED interactif** branché sur les vrais scores locaux `/api/profile` (`casketball-queen`, `catacombs`), accès direct aux 4 jeux sportifs officiels (`Casketball Queen`, `Catacombs`, `Freaky Footwork`, `Pom-Pom Panic`), **4 fiches équipes** (*Fearleading*, *Casketball*, *Roller Maze*, *Swim Team*) et **3 Printables** téléchargeables/imprimables.
+- **Critère de fin :** accès direct aux jeux sportifs + tableau des scores fonctionnel, vérifié visuellement en live (`board`, `teams`, `print`) + `verify-site.mjs` 100 % vert.
 
 ## Phase 19 — THE ARTS niveau 10/10 (`/arts`)
 - [ ] Intégrer un vrai **lecteur audio style 2013** pour *Monster High Fright Song* et *We Are Monster High* avec affichage des vraies feuilles de paroles officielles (`fright_song.jpg`, `we_are_mh.jpg`).
