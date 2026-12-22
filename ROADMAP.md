@@ -14,17 +14,35 @@
 
 ---
 
-## État de départ (Issu de l'Audit Tour 1 — Score honnête : **68,5 %**)
+## État actuel & Trajectoire vers le 10 / 10 (Score pondéré actuel : **8.88 / 10** · Commit `95cc5dd`)
 
-| Chantier | Phases | Statut actuel | Priorité |
-|---|---|---|---|
-| **A. Fondation, Traçabilité, Coque 2013 & Perf** | Phases 1–4 | **Fait (4/4 — 100 %)** | **P0** |
-| **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 + 8 bis | **Fait (5/5 — 100 %)** | **P0** |
-| **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3) + Datamining G1** | Phases 9, 9 bis, 10–11 | **Fait (4/4 — 100 %)** | **P1** |
-| **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | **Fait (Phases 12–13 : 23/24 jeux jouables 0 404 + 100 % vignettes `/games`) · Phase 14 (5 activités Lost Media → Chantier E)** | **P1** |
-| **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | **Fait (6/6 — 100 %)** | **P1** |
-| **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | En cours (Phase 22 faite : `data/profile.json` + `/api/profile`) | **P2** |
-| **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | En cours (2013 ↔ 2014 FR ; Phase 26 Packaging & Audit complet faits) | **P2** |
+| Chantier | Phases | Statut actuel | Priorité | Impact note |
+|---|---|---|---|---|
+| **A. Fondation, Traçabilité, Coque 2013 & Perf** | Phases 1–4 | **Fait (4/4 — 100 %)** | **P0** | Acquis |
+| **B. 24 Fiches Bios & Boîte `Friends:` native** | Phases 5–8 + 8 bis | **Fait (5/5 — 100 %)** | **P0** | Acquis |
+| **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3) + Datamining G1** | Phases 9, 9 bis, 10–11 | **Fait (4/4 — 100 %)** | **P1** | Acquis |
+| **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | **Fait (23/24 jeux jouables 0 404 + 100 % vignettes)** | **P1** | Acquis |
+| **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | **Fait (6/6 — 100 %)** | **P1** | Acquis |
+| **F. Vidéos G1, Persistance `profile.json` & VF** | Phases 21–23 | En cours (**Phase 22 faite** ; Phases 21 & 23 à faire) | **P1** | +0.18 pt |
+| **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | En cours (**Phase 26 faite** ; Phases 24–25 à faire) | **P1** | +0.15 pt |
+| **H. Architecture Modulaire, Sécurité CSP & Streaming 206** | Phases 27–28 | **À faire** (débloque Architecture, Sécurité, Perf, Maintenabilité → 10/10) | **P0** | +0.35 pt |
+| **I. 24/24 Jeux, Provenance SHA-256 & Accessibilité Clavier** | Phases 29–30 | **À faire** (débloque Préservation, Fonctionnalités, UX/A11y → 10/10) | **P1** | +0.25 pt |
+| **J. CI Multi-OS, `npm run doctor` & Docs 10/10** | Phases 31–32 | **À faire** (débloque Tests, Distribution, Documentation → 10/10) | **P1** | +0.19 pt |
+
+### Matrice exacte des points restants (`8.88 → 10.00 / 10`)
+
+| Domaine (Pondération) | Actuel | Cible | Écart exact à combler | Phases dédiées |
+|---|---:|---:|---|---|
+| **Architecture & code** (15 %) | 8.8 | **10.0** | Découper `js/mh-interactive.js` (1 638 L) en modules par onglet sans bundler | Phase 27 |
+| **Fonctionnalités** (15 %) | 8.8 | **10.0** | Lecteur `/videos`, bascule `EN \| FR`, 6 ères `2010–2015`, 24/24 jeux (`monster-freakout`) | Phases 21, 23, 24–25, 29 |
+| **Préservation & authenticité** (15 %) | 9.0 | **10.0** | Manifeste SHA-256 vérifié automatiquement + textures raster restaurées bios prioritaires | Phase 29 |
+| **Sécurité** (10 %) | 9.2 | **10.0** | CSP stricte compatible Ruffle WASM + rate-limiting & validation de schéma `/api/profile` | Phase 27 |
+| **Performance** (10 %) | 9.0 | **10.0** | Streaming HTTP `206 Partial Content` (`Range`) audio/vidéo + test charge RAM 20 navigations | Phase 28 |
+| **UX/UI & accessibilité** (10 %) | 8.5 | **10.0** | Navigation clavier complète (`Tab`/`Esc`), ARIA 100 %, mode zoom responsive non destructif | Phase 30 |
+| **Tests & fiabilité** (10 %) | 9.0 | **10.0** | CI GitHub Actions Windows/Linux/macOS + tests E2E Chromium sur les 6 onglets interactifs | Phase 31 |
+| **Installation & distribution** (5 %) | 8.5 | **10.0** | Validation réelle `start.sh` sur Linux/macOS + commande `npm run doctor` | Phase 31 |
+| **Documentation** (5 %) | 9.3 | **10.0** | Sync `REVERSE_ENGINEERING.md` & `LOST_MEDIA.md` + `CONTRIBUTING.md` + captures | Phase 32 |
+| **Maintenabilité & évolutivité** (5 %) | 8.6 | **10.0** | Modules ES natifs découplés + contrats d'API documentés + CI bloquante | Phases 27, 31 |
 
 ---
 
@@ -244,3 +262,63 @@
 - [x] Mettre à jour intégralement `README.md` et livrer les 6 rapports d'audit (`AUDIT_COMPLET.md`, `SECURITY_AUDIT.md`, `CORRECTION_PLAN.md`, `TECHNICAL_REPORT.md`, `TEST_REPORT.md`, `FINAL_EVALUATION.md`).
 - [x] Exécuter un **Audit final complet** (durcissement sécurité SEC-01..SEC-06, `tools/test-suite.mjs` 15/15 PASS, `node tools/verify-site.mjs` 100 % vert sur 1 089 fichiers / 181 routes / 6 pages Chromium) → note pondérée **8.88 / 10**.
 - **Critère de fin :** 1 clic pour lancer, 0 erreur console, 0 404 inattendu, suite automatisée verte, repo GitHub exemplaire.
+
+---
+
+# CHANTIER H — Architecture Modulaire, Sécurité 10/10 & Performance Streaming (Phases 27–28)
+
+## Phase 27 — Modularisation `mh-interactive` & Durcissement Sécurité 10/10
+**Objectif :** faire passer Architecture (`8.8 → 10`), Maintenabilité (`8.6 → 10`) et Sécurité (`9.2 → 10`).
+- [ ] Découper `js/mh-interactive.js` (1 638 lignes) en modules ES natifs (`type="module"`, zéro bundler) :
+  - `js/shared/utils.js` (`escHtml`, `makeLayer`, `makeHotspot`, `syncProfile`, `pushProfilePatch`),
+  - `js/modules/home-cda.js`, `fearbook.js`, `registration.js`, `academics.js`, `athletics.js`, `arts.js`, `lounge.js`,
+  - `js/mh-interactive.js` conservé comme point d'entrée léger (< 60 lignes) montant dynamiquement le seul module de la page active.
+- [ ] Ajouter une **Content-Security-Policy (CSP)** calibrée pour Ruffle WASM (`default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; object-src 'self'; frame-ancestors 'self'; base-uri 'self'`) sans casser ni Flash ni l'UI 2013.
+- [ ] Ajouter un rate-limiter mémoire léger sur les routes `POST`/`PUT` (`server.mjs`) et une validation de schéma stricte par champ sur `/api/profile`.
+- **Critère de fin :** chaque module < 250 lignes, chargement paresseux par onglet, 0 violation CSP en console Chromium, tests dédiés ajoutés à `tools/test-suite.mjs`.
+
+## Phase 28 — Streaming HTTP `206 Partial Content` & Benchmark Mémoire/Charge
+**Objectif :** faire passer Performance de `9.0 → 10.0 / 10` (indispensable avant les webisodes MP4 de la Phase 21).
+- [ ] Implémenter le support `Range` / `206 Partial Content` (`Accept-Ranges: bytes`, `fs.createReadStream`) dans `server.mjs` pour `.mp3`, `.mp4`, `.webm`, `.ogg` (seek audio/vidéo instantané, empreinte RAM constante).
+- [ ] Ajouter un benchmark automatisé de non-fuite mémoire (20 navigations successives sous Chromium headless mesurant `JSHeapUsedSize` et la stabilité de Ruffle).
+- **Critère de fin :** test `Range: bytes=0-1023` → `206` validé dans `test-suite.mjs`, seek instantané sur `/arts` et `/videos`, RAM stable après 20 navigations.
+
+---
+
+# CHANTIER I — 24/24 Jeux, Provenance Cryptographique & Accessibilité 10/10 (Phases 29–30)
+
+## Phase 29 — 24/24 Mini-Jeux Jouables & Registre de Provenance SHA-256
+**Objectif :** faire passer Préservation (`9.0 → 10`) et résoudre la dernière anomalie de jeu (`monster-freakout`).
+- [ ] Mettre à jour Ruffle WASM (`site/ruffle/`) vers la dernière release stable (ou nightly validée) et re-tester les **24/24 jeux**, en particulier `monster-freakout` (`AVM2 TypeError #1009` sous `0.8.0`). Si le bug persiste côté émulateur, documenter et soumettre un rapport d'issue amont Ruffle minimal.
+- [ ] Générer `tools/provenance-manifest.json` recensant pour chaque actif critique : chemin, empreinte **SHA-256**, URL source / horodatage Wayback 14 chiffres, et statut explicite (`AUTHENTIFIÉ` / `RECONSTRUIT` / `RECRÉÉ`).
+- [ ] Vérifier automatiquement l'intégrité SHA-256 du manifeste dans `tools/verify-site.mjs`.
+- [ ] Restaurer les textures raster 2010–2013 sur les fonds gauches des bios prioritaires (Robecca, Abbey, Frankie, Draculaura, Lagoona, Holt) tout en maintenant chaque SWF `< 450 Ko`.
+- **Critère de fin :** 24/24 jeux fonctionnels (ou ticket Ruffle amont lié), 100 % des actifs cœur vérifiés par SHA-256.
+
+## Phase 30 — Accessibilité Clavier & Adaptation Viewport Non Destructive
+**Objectif :** faire passer UX/UI & Accessibilité de `8.5 → 10.0 / 10` sans jamais trahir l'esthétique 2013.
+- [ ] Support clavier intégral dans les 6 onglets : `Tab` / `Shift+Tab` avec focus visible discret, `Enter`/`Space` sur chaque contrôle, `Escape` pour fermer le bureau Registration, les fiches profs Academics ou la vidéo Gore-ientation.
+- [ ] Attributs ARIA complets (`role="dialog"`, `aria-modal="true"`, `aria-selected`, `aria-label` explicites sur 100 % des hotspots et boutons d'onglets).
+- [ ] Adaptation non destructive sur écrans `< 975 px` (mise à l'échelle CSS `transform: scale(...)` propre du conteneur `#page` sans introduire de flex/grid ni altérer le pixel-perfect desktop).
+- **Critère de fin :** audit clavier complet sans souris sur les 6 onglets + 0 erreur axe-core critique sur les contrôles HTML.
+
+---
+
+# CHANTIER J — CI Multi-OS, Diagnostic 1-Clic & Documentation 10/10 (Phases 31–32)
+
+## Phase 31 — CI GitHub Actions Multi-OS, E2E Complet & `npm run doctor`
+**Objectif :** faire passer Tests (`9.0 → 10`) et Installation/Distribution (`8.5 → 10`).
+- [ ] Créer `.github/workflows/ci.yml` exécutant sur **Windows, Ubuntu Linux et macOS** :
+  - `npm test` en mode autonome (tests sécurité, routage, API profil, packaging — même sans `site/`),
+  - validation syntaxique et exécution dry-run de `start.sh` (`bash -n start.sh` + test réel sur Ubuntu/macOS),
+  - contrôle anti-fuite DMCA (`site/` et `data/` absents de `git ls-files`).
+- [ ] Étendre la couverture E2E Chromium headless aux **6 onglets interactifs** (test XSS réel dans le DOM Student ID / Honor Roll / Cupid, sauvegarde/rechargement profil, lecture audio `/arts`, export PDF `@media print`).
+- [ ] Ajouter `tools/doctor.mjs` (`npm run doctor`) : vérifie en 1 seconde la version Node (`>= 20`), la disponibilité du port, la présence de `site/` & Ruffle WASM, l'intégrité du manifeste et affiche des instructions claires si un prérequis manque.
+- **Critère de fin :** workflow GitHub Actions 100 % vert sur les 3 OS, `npm run doctor` opérationnel.
+
+## Phase 32 — Synchronisation Documentaire Totale & Contre-Audit Final 10/10
+**Objectif :** faire passer Documentation de `9.3 → 10.0 / 10` et valider la note finale.
+- [ ] Mettre à jour `REVERSE_ENGINEERING.md` et `LOST_MEDIA.md` pour refléter l'état exact post-Phases 27–31.
+- [ ] Ajouter `CONTRIBUTING.md` (règles DMCA strictes, discipline visuelle 2013, exécution `npm test` / `npm run verify`).
+- [ ] Exécuter un contre-audit indépendant final et mettre à jour `FINAL_EVALUATION.md` et `TEST_REPORT.md` avec les nouvelles preuves mesurées.
+- **Critère de fin :** toutes les cases des Chantiers A à J cochées avec preuves vérifiables, moyenne pondérée **≥ 9.8–10.0 / 10**.
