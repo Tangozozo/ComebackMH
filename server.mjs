@@ -14,6 +14,7 @@ let fetchFromWaybackFn = null;
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = path.join(ROOT, 'site');
+const JS_DIR = path.join(ROOT, 'js');
 const MISSING_LOG = path.join(ROOT, 'missing.log');
 const PROFILE_FILE = path.join(ROOT, 'data', 'profile.json');
 const PORT = Number(process.env.PORT || 2013);
@@ -123,7 +124,21 @@ const SEC_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'no-referrer',
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'self'; frame-ancestors 'self'; base-uri 'self'",
 };
+
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX_MUTATIONS = 60;
+const mutationHits = [];
+
+function checkMutationRateLimit() {
+  const now = Date.now();
+  while (mutationHits.length && now - mutationHits[0] > RATE_WINDOW_MS) mutationHits.shift();
+  if (mutationHits.length >= RATE_MAX_MUTATIONS) return false;
+  mutationHits.push(now);
+  return true;
+}
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -235,6 +250,7 @@ function isLongCachePath(urlPath, ext) {
 }
 
 const VALID_ERAS = new Set(['2010', '2011', '2012', '2013', '2014', '2015']);
+const VALID_LANGS = new Set(['en', 'fr']);
 
 function parseEra(req, parsedUrl) {
   const qEra = parsedUrl.searchParams.get('era');
@@ -243,6 +259,15 @@ function parseEra(req, parsedUrl) {
   const m = cookieHeader.match(/(?:^|;\s*)mh_era=([a-z0-9_-]+)/i);
   if (m && VALID_ERAS.has(m[1])) return { era: m[1], setCookie: false };
   return { era: '2013', setCookie: false };
+}
+
+function parseLang(req, parsedUrl) {
+  const qLang = (parsedUrl.searchParams.get('lang') || '').toLowerCase();
+  if (VALID_LANGS.has(qLang)) return { lang: qLang, setLangCookie: true };
+  const cookieHeader = req.headers.cookie || '';
+  const m = cookieHeader.match(/(?:^|;\s*)mh_lang=(en|fr)/i);
+  if (m) return { lang: m[1].toLowerCase(), setLangCookie: false };
+  return { lang: 'en', setLangCookie: false };
 }
 
 async function resolveFile(urlPath, era = '2013') {
@@ -267,10 +292,15 @@ async function resolveFile(urlPath, era = '2013') {
     }
   }
 
-  // Code JS interactif versionné à la racine du dépôt (js/mh-interactive.js)
-  if (urlPath === '/js/mh-interactive.js') {
-    const repoJs = path.join(ROOT, 'js', 'mh-interactive.js');
-    if (await fileExists(repoJs)) return { full: repoJs, servedPath: urlPath };
+  // Code JS interactif versionné à la racine du dépôt (js/mh-interactive.js, js/shared/*, js/modules/*)
+  if (urlPath.startsWith('/js/') && urlPath.endsWith('.js')) {
+    const decodedJs = safeDecode(urlPath.slice(4));
+    if (decodedJs !== null) {
+      const fullJs = path.resolve(JS_DIR, decodedJs);
+      if (fullJs.startsWith(JS_DIR + path.sep) && await fileExists(fullJs)) {
+        return { full: fullJs, servedPath: urlPath };
+      }
+    }
   }
 
   for (const cand of candidates) {
@@ -367,7 +397,17 @@ const server = http.createServer(async (req, res) => {
     return;
   }
   const { era, setCookie } = parseEra(req, parsed);
-  const extraHeaders = setCookie ? { 'Set-Cookie': `mh_era=${era}; Path=/; SameSite=Lax` } : {};
+  const { lang, setLangCookie } = parseLang(req, parsed);
+  const cookies = [];
+  if (setCookie) cookies.push(`mh_era=${era}; Path=/; SameSite=Lax`);
+  if (setLangCookie) cookies.push(`mh_lang=${lang}; Path=/; SameSite=Lax`);
+  const extraHeaders = cookies.length ? { 'Set-Cookie': cookies } : {};
+
+  if (urlPath === '/api/lang') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', ...SEC_HEADERS, ...extraHeaders });
+    res.end(JSON.stringify({ lang, era }));
+    return;
+  }
 
   // Inventaire dynamique des webisodes locaux présents dans site/videos/ (Phase 21)
   if (urlPath === '/api/videos') {
@@ -379,10 +419,17 @@ const server = http.createServer(async (req, res) => {
 
   // API Profil local persistant (data/profile.json — Phase 22)
   if (urlPath === '/api/profile') {
-    if ((req.method === 'POST' || req.method === 'PUT') && !isAllowedOrigin(req)) {
-      res.writeHead(403, { 'Content-Type': 'application/json', ...SEC_HEADERS });
-      res.end('{"error":"forbidden_origin"}');
-      return;
+    if (req.method === 'POST' || req.method === 'PUT') {
+      if (!isAllowedOrigin(req)) {
+        res.writeHead(403, { 'Content-Type': 'application/json', ...SEC_HEADERS });
+        res.end('{"error":"forbidden_origin"}');
+        return;
+      }
+      if (!checkMutationRateLimit()) {
+        res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '60', ...SEC_HEADERS });
+        res.end('{"error":"rate_limited"}');
+        return;
+      }
     }
     const profile = await loadProfile();
     if (req.method === 'POST' || req.method === 'PUT') {

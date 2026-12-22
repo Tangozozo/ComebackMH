@@ -45,6 +45,10 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
       color: #666666;
       margin: 0 4px;
     }
+    @media (max-width: 990px) {
+      html, body { overflow-x: auto; }
+      #page { transform-origin: top left; }
+    }
     @media print {
       html, body, #flash_content { background-color: #ffffff !important; height: auto !important; }
       #footer, #era-bar, ruffle-player { display: none !important; }
@@ -95,6 +99,9 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
         <a href="/home?era=2012" data-era="2012">2012</a>|
         <a href="/home?era=2013" data-era="2013">2013</a>|
         <a href="/home?era=2014" data-era="2014">2014–2015</a>
+        &nbsp;&middot;&nbsp;Lang:
+        <a href="?lang=en" data-lang="en">EN</a>|
+        <a href="?lang=fr" data-lang="fr">FR</a>
       </div>
     </div>
   </div>
@@ -103,9 +110,17 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
       var params = new URLSearchParams(window.location.search);
       var mEra = document.cookie.match(/(?:^|;\s*)mh_era=([a-z0-9_-]+)/i);
       var activeEra = params.get("era") || (mEra ? mEra[1] : "2013");
-      document.querySelectorAll("#era-bar a").forEach(function (a) {
+      var mLang = document.cookie.match(/(?:^|;\s*)mh_lang=(en|fr)/i);
+      var activeLang = (params.get("lang") || (mLang ? mLang[1] : "en")).toLowerCase();
+      document.querySelectorAll("#era-bar a[data-era]").forEach(function (a) {
         if (a.getAttribute("data-era") === activeEra) {
           a.style.color = "#ec008c";
+          a.style.fontWeight = "bold";
+        }
+      });
+      document.querySelectorAll("#era-bar a[data-lang]").forEach(function (a) {
+        if (a.getAttribute("data-lang") === activeLang) {
+          a.style.color = "#00a8e1";
           a.style.fontWeight = "bold";
         }
       });
@@ -132,7 +147,7 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
           page: pageId,
           uid: "1337",
           ouid: "1337",
-          language: "en-US",
+          language: activeLang === "fr" ? "fr" : "en-US",
           globalbasepath: "/assets/en-US/global/",
           pagebasepath: "/assets/en-US/pages/" + pageFolder + "/",
           assetsPath: "/assets/en-US/pages/" + pageFolder + "/",
@@ -277,7 +292,7 @@ const PLAY_GAME_HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
               username: "Ghoul",
               logged: "true",
               isLoggedIn: "true",
-              language: "en-US",
+              language: activeLang === "fr" ? "fr" : "en-US",
               locale: "en-US"
             },
             backgroundColor: "#000000",

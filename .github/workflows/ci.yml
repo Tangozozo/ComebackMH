@@ -1,0 +1,50 @@
+name: ComebackMH CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify DMCA hygiene (no site/ or data/ tracked)
+        shell: bash
+        run: |
+          if git ls-files site/ data/ | grep -q .; then
+            echo "ERREUR: des fichiers dans site/ ou data/ sont suivis par Git !"
+            exit 1
+          fi
+          echo "DMCA hygiene OK"
+
+      - name: Syntax check start.sh (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: bash -n start.sh
+
+      - name: Run ComebackMH Doctor
+        run: npm run doctor
+
+      - name: Run automated test suite (CI mode without site/)
+        run: npm run test:ci
+
+      - name: Run CLI tools self-tests
+        run: |
+          node tools/import-videos.mjs --self-test
+          node tools/datamine-g1.mjs --self-test

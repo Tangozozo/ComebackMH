@@ -55,12 +55,18 @@
 ```text
 ComebackMH/
 ├── server.mjs               # Serveur HTTP local durci (Node natif, Brotli/Gzip, ETag/304, API profil)
-├── js/mh-interactive.js     # Couche interactive HTML/JS 2013 (échappement XSS escHtml)
-├── package.json             # Scripts npm (start, test, verify, datamine, build:bios)
+├── js/
+│   ├── mh-interactive.js    # Loader dynamique léger (37 lignes, 0 bundler)
+│   ├── shared/utils.js      # Helpers partagés (escHtml, profil, Escape/ARIA)
+│   └── modules/*.js         # 8 modules ES natifs (home, fearbook, registration, academics, athletics, lounge, arts, videos)
+├── .github/workflows/ci.yml # CI multi-OS (Windows, Linux, macOS) autonome sans site/ ni data/
+├── package.json             # Scripts npm (start, test, test:ci, doctor, verify, datamine, import:videos)
 ├── start.bat / start.sh     # Lanceurs 1 clic Windows / macOS / Linux
 ├── tools/
-│   ├── test-suite.mjs       # 15 tests automatisés (sécurité, fonctionnel, perf, packaging)
-│   ├── verify-site.mjs      # Scan intégrité 1089 fichiers + 181 routes HTTP + 6 pages Chromium
+│   ├── test-suite.mjs       # 20 tests automatisés (15 en mode --ci autonome)
+│   ├── verify-site.mjs      # Scan intégrité 1089 fichiers + 184 routes HTTP + 7 pages Chromium
+│   ├── doctor.mjs           # Diagnostic environnement local (npm run doctor)
+│   ├── import-videos.mjs    # Import automatique des webisodes G1 dans site/videos/
 │   ├── datamine-g1.mjs      # Indexeur multi-sources G1 (6 858 ressources indexées)
 │   ├── build-bio-swf.mjs    # Compilateur des 23 bios SWF 2010–2013
 │   ├── build-index.mjs      # Générateur de site/index.html (+ @media print)
@@ -73,8 +79,9 @@ Pour les détails techniques complets, consultez :
 - [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) — Architecture détaillée & choix d'ingénierie
 - [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md) — Audit de sécurité & correctifs vérifiés
 - [`TEST_REPORT.md`](TEST_REPORT.md) — Résultats réels des tests & benchmarks
-- [`FINAL_EVALUATION.md`](FINAL_EVALUATION.md) — Notation pondérée indépendante (avant/après)
-- [`ROADMAP.md`](ROADMAP.md) — Feuille de route complète (Chantiers A–G)
+- [`FINAL_EVALUATION.md`](FINAL_EVALUATION.md) — Notation pondérée initiale (7.32 → 8.88 / 10)
+- [`FINAL_EXCELLENCE_REPORT.md`](FINAL_EXCELLENCE_REPORT.md) — Rapport *Final Excellence Pass* (8.88 → 9.40 / 10)
+- [`ROADMAP.md`](ROADMAP.md) — Feuille de route complète (Chantiers A–J)
 
 ---
 
@@ -91,14 +98,18 @@ Pour les détails techniques complets, consultez :
 ## 6. Tests & Vérification
 
 ```bash
-# Suite automatisée (sécurité, fonctionnel, persistance, Brotli/ETag, packaging — 15/15 PASS)
-npm test
+# Diagnostic rapide de l'environnement local
+npm run doctor
 
-# Vérification intégrale du site (nécessite server.mjs actif : 1089 fichiers + 181 routes + Chromium)
+# Suite automatisée complète (20/20 PASS) ou mode CI autonome sans site/ (15/15 PASS)
+npm test
+npm run test:ci
+
+# Vérification intégrale du site (nécessite server.mjs actif : 1089 fichiers + 184 routes + 7 Chromium)
 npm run verify
 
-# Auto-test de l'indexeur datamining G1
-node tools/datamine-g1.mjs --self-test
+# Import automatique de vos webisodes G1 locaux dans site/videos/
+npm run import:videos -- "C:\Chemin\Vers\Webisodes"
 ```
 
 ---
@@ -107,8 +118,9 @@ node tools/datamine-g1.mjs --self-test
 
 - **Limitations techniques honnêtes** :
   - `monster-freakout` (1/24 jeux) échoue dans Ruffle `0.8.0` (`AVM2 TypeError #1009`), malgré 0 erreur 404.
-  - Les époques 2010–2012 / 2014–2015 complètes (Phase 21) et la bascule VF intégrale (Phase 23) sont encore en chantier.
-  - `start.sh` est fourni pour macOS/Linux mais n'a été testé qu'en lecture/syntaxe depuis un environnement Windows.
+  - Les ères complètes `2010`, `2011`, `2012` et `2015` (Phases 24–25) ne sont pas fabriquées faute de captures Wayback complètes ; seule l'ère `2014` FR est active en plus de `2013`.
+  - Les webisodes `.mp4` sont exclus du dépôt (DMCA) et à importer localement dans `site/videos/` via `npm run import:videos`.
+  - La compatibilité navigateur a été vérifiée sur Windows/Chromium ; Firefox et Safari restent non testés localement (CI GitHub Actions configurée sur Windows/Linux/macOS).
 - **DMCA & Propriété intellectuelle** : *Monster High™* et tous les assets graphiques, sonores et Flash associés appartiennent à **Mattel, Inc.** Ce dépôt est un projet de préservation historique à but non lucratif et **ne distribue aucun binaire Mattel** (`site/` et `data/` sont exclus via `.gitignore`).
 
 ## 8. Contribuer

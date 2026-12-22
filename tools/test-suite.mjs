@@ -11,6 +11,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.TEST_PORT || 18089);
 const PROFILE_FILE = path.join(ROOT, 'data', 'profile.json');
+const CI_MODE = process.argv.includes('--ci');
+let HAS_SITE = false;
+try { await fs.access(path.join(ROOT, 'site', 'index.html')); HAS_SITE = true; } catch {}
+const RUN_SITE_TESTS = HAS_SITE && !CI_MODE;
 
 function req(urlPath, opts = {}) {
   return new Promise((resolve, reject) => {
@@ -140,20 +144,43 @@ try {
     assert.equal(r.status, 400);
   });
 
-  await test('SEC-06: En-têtes de sécurité présents (nosniff, SAMEORIGIN, no-referrer)', async () => {
-    const r = await req('/home');
+  await test('SEC-06: En-têtes de sécurité + CSP compatible Ruffle présents', async () => {
+    const r = await req('/api/profile');
     assert.equal(r.status, 200);
     assert.equal(r.headers['x-content-type-options'], 'nosniff');
     assert.equal(r.headers['x-frame-options'], 'SAMEORIGIN');
     assert.equal(r.headers['referrer-policy'], 'no-referrer');
+    assert.match(r.headers['content-security-policy'] || '', /wasm-unsafe-eval/);
   });
 
-  await test('SEC-01: js/mh-interactive.js définit escHtml et protège Student ID / Honor Roll / Cupid', async () => {
-    const js = await fs.readFile(path.join(ROOT, 'js', 'mh-interactive.js'), 'utf8');
-    assert.ok(js.includes('function escHtml('), 'escHtml manquante');
-    assert.ok(js.includes('escHtml(name)'), 'Student ID name non échappé');
-    assert.ok(js.includes('escHtml(h.name)'), 'Honor Roll name non échappé');
-    assert.ok(js.includes('escHtml(customAnswer.q)'), 'Cupid question non échappée');
+  await test('SEC-01: Modules JS définissent escHtml et protègent Student ID / Honor Roll / Cupid / Videos', async () => {
+    const utils = await fs.readFile(path.join(ROOT, 'js', 'shared', 'utils.js'), 'utf8');
+    const reg = await fs.readFile(path.join(ROOT, 'js', 'modules', 'registration.js'), 'utf8');
+    const acad = await fs.readFile(path.join(ROOT, 'js', 'modules', 'academics.js'), 'utf8');
+    const lounge = await fs.readFile(path.join(ROOT, 'js', 'modules', 'lounge.js'), 'utf8');
+    const videos = await fs.readFile(path.join(ROOT, 'js', 'modules', 'videos.js'), 'utf8');
+    assert.ok(utils.includes('export function escHtml('), 'escHtml manquante');
+    assert.ok(reg.includes('escHtml(name)'), 'Student ID name non échappé');
+    assert.ok(acad.includes('escHtml(h.name)'), 'Honor Roll name non échappé');
+    assert.ok(lounge.includes('escHtml(customAnswer.q)'), 'Cupid question non échappée');
+    assert.ok(videos.includes('escHtml(cur.title)'), 'Videos title non échappé');
+  });
+
+  await test('ARCH-01: Loader js/mh-interactive.js modulaire (< 60 lignes) + 8 modules servis en 200', async () => {
+    const loader = await fs.readFile(path.join(ROOT, 'js', 'mh-interactive.js'), 'utf8');
+    assert.ok(loader.split(/\r?\n/).length <= 60, 'Loader trop long');
+    for (const m of ['home', 'fearbook', 'registration', 'academics', 'athletics', 'lounge', 'arts', 'videos']) {
+      const r = await req(`/js/modules/${m}.js`, { method: 'HEAD' });
+      assert.equal(r.status, 200, `/js/modules/${m}.js a retourné ${r.status}`);
+    }
+  });
+
+  await test('FUNC-06: Bascule langue EN | FR (/api/lang?lang=fr + Set-Cookie)', async () => {
+    const r = await req('/api/lang?lang=fr');
+    assert.equal(r.status, 200);
+    assert.equal(JSON.parse(r.text).lang, 'fr');
+    const sc = Array.isArray(r.headers['set-cookie']) ? r.headers['set-cookie'].join(';') : String(r.headers['set-cookie'] || '');
+    assert.ok(sc.includes('mh_lang=fr'));
   });
 
   // --- 2. FONCTIONNEL & PERSISTANCE ---
@@ -164,88 +191,98 @@ try {
     assert.ok(r.text.includes('<![CDATA[AuditGhoul]]>'), 'Pseudo attendu absent du XML');
   });
 
-  await test('FUNC-02: Routes Flash SPA et mini-jeux servent 200 HTML', async () => {
-    for (const route of ['/', '/home', '/bios', '/games', '/fearbook', '/registration', '/academics', '/athletics', '/arts', '/lounge', '/games/casketball-queen', '/catacombs/']) {
-      const r = await req(route);
-      assert.equal(r.status, 200, `Route ${route} a retourné ${r.status}`);
-      assert.match(r.headers['content-type'], /text\/html/);
-    }
-  });
+  if (RUN_SITE_TESTS) {
+    await test('FUNC-02: Routes Flash SPA et mini-jeux servent 200 HTML', async () => {
+      for (const route of ['/', '/home', '/bios', '/games', '/fearbook', '/registration', '/academics', '/athletics', '/arts', '/lounge', '/videos', '/games/casketball-queen', '/catacombs/']) {
+        const r = await req(route);
+        assert.equal(r.status, 200, `Route ${route} a retourné ${r.status}`);
+        assert.match(r.headers['content-type'], /text\/html/);
+      }
+    });
 
-  await test('FUNC-03: Deux pistes MP3 distinctes servies pour The Arts', async () => {
-    const r1 = await req('/games-swf/dawn-of-dance-game/play.monsterhigh.com/en-ca/mp3/MH_Freaky_64k.mp3', { method: 'HEAD' });
-    const r2 = await req('/files/we_are_monster_high.mp3', { method: 'HEAD' });
-    assert.equal(r1.status, 200);
-    assert.equal(r2.status, 200);
-    assert.notEqual(r1.headers['content-length'], r2.headers['content-length']);
-  });
+    await test('FUNC-03: Deux pistes MP3 distinctes servies pour The Arts', async () => {
+      const r1 = await req('/games-swf/dawn-of-dance-game/play.monsterhigh.com/en-ca/mp3/MH_Freaky_64k.mp3', { method: 'HEAD' });
+      const r2 = await req('/files/we_are_monster_high.mp3', { method: 'HEAD' });
+      assert.equal(r1.status, 200);
+      assert.equal(r2.status, 200);
+      assert.notEqual(r1.headers['content-length'], r2.headers['content-length']);
+    });
+
+    await test('FUNC-05: Section /videos, /api/videos et video_schedule.xml opérationnels', async () => {
+      const rPage = await req('/videos');
+      assert.equal(rPage.status, 200);
+      assert.match(rPage.headers['content-type'], /text\/html/);
+      const rApi = await req('/api/videos');
+      assert.equal(rApi.status, 200);
+      const data = JSON.parse(rApi.text);
+      assert.ok(Array.isArray(data.files) && typeof data.count === 'number');
+      const rXml = await req('/assets/en-US/global/xml/video_schedule.xml');
+      assert.equal(rXml.status, 200);
+      assert.ok(rXml.text.includes('Freaky Fridate'));
+    });
+
+    await test('PERF-03: Streaming HTTP 206 Partial Content (Range) + 416 hors bornes', async () => {
+      const r206 = await req('/files/we_are_monster_high.mp3', { headers: { 'Range': 'bytes=0-1023' } });
+      assert.equal(r206.status, 206);
+      assert.equal(r206.body.length, 1024);
+      assert.match(r206.headers['content-range'], /^bytes 0-1023\/\d+$/);
+      assert.equal(r206.headers['accept-ranges'], 'bytes');
+      const r416 = await req('/files/we_are_monster_high.mp3', { headers: { 'Range': 'bytes=999999999-' } });
+      assert.equal(r416.status, 416);
+    });
+
+    await test('PERF-02: Compression Brotli + Cache long sur Ruffle WASM', async () => {
+      const ruffleDir = path.join(ROOT, 'site', 'ruffle');
+      const files = await fs.readdir(ruffleDir);
+      const wasm = files.find((f) => f.endsWith('.wasm'));
+      assert.ok(wasm, 'Aucun fichier .wasm dans site/ruffle');
+      const rawStat = await fs.stat(path.join(ruffleDir, wasm));
+      const cold = await req(`/ruffle/${wasm}`, { headers: { 'Accept-Encoding': 'br' } });
+      const warm = await req(`/ruffle/${wasm}`, { headers: { 'Accept-Encoding': 'br' } });
+      assert.equal(cold.status, 200);
+      assert.equal(cold.headers['content-encoding'], 'br');
+      assert.match(cold.headers['cache-control'], /max-age=86400/);
+      assert.ok(cold.body.length < rawStat.size * 0.5, 'Compression Brotli WASM insuffisante');
+      metrics.wasmRawKB = +(rawStat.size / 1024).toFixed(0);
+      metrics.wasmBrKB = +(cold.body.length / 1024).toFixed(0);
+      metrics.wasmColdMs = cold.ms;
+      metrics.wasmWarmMs = warm.ms;
+    });
+  }
 
   await test('FUNC-04: Route inexistante renvoie 404 proprement', async () => {
     const r = await req('/route-qui-nexiste-pas-du-tout');
     assert.equal(r.status, 404);
   });
 
-  await test('FUNC-05: Section /videos, /api/videos et video_schedule.xml opérationnels', async () => {
-    const rPage = await req('/videos');
-    assert.equal(rPage.status, 200);
-    assert.match(rPage.headers['content-type'], /text\/html/);
-    const rApi = await req('/api/videos');
-    assert.equal(rApi.status, 200);
-    const data = JSON.parse(rApi.text);
-    assert.ok(Array.isArray(data.files) && typeof data.count === 'number');
-    const rXml = await req('/assets/en-US/global/xml/video_schedule.xml');
-    assert.equal(rXml.status, 200);
-    assert.ok(rXml.text.includes('Freaky Fridate'));
-  });
-
-  await test('PERF-03: Streaming HTTP 206 Partial Content (Range) + 416 hors bornes', async () => {
-    const r206 = await req('/files/we_are_monster_high.mp3', { headers: { 'Range': 'bytes=0-1023' } });
-    assert.equal(r206.status, 206);
-    assert.equal(r206.body.length, 1024);
-    assert.match(r206.headers['content-range'], /^bytes 0-1023\/\d+$/);
-    assert.equal(r206.headers['accept-ranges'], 'bytes');
-    const r416 = await req('/files/we_are_monster_high.mp3', { headers: { 'Range': 'bytes=999999999-' } });
-    assert.equal(r416.status, 416);
-  });
-
-  // --- 3. PERFORMANCE, CACHE & COMPRESSION ---
-  await test('PERF-01: Compression Brotli + ETag/304 sur /js/mh-interactive.js', async () => {
-    const cold = await req('/js/mh-interactive.js', { headers: { 'Accept-Encoding': 'br, gzip' } });
+  await test('PERF-01: Compression Brotli + ETag/304 sur /js/modules/fearbook.js', async () => {
+    const cold = await req('/js/modules/fearbook.js', { headers: { 'Accept-Encoding': 'br, gzip' } });
     assert.equal(cold.status, 200);
     assert.equal(cold.headers['content-encoding'], 'br');
     assert.ok(cold.headers['etag']);
-    const warm = await req('/js/mh-interactive.js', { headers: { 'Accept-Encoding': 'br', 'If-None-Match': cold.headers['etag'] } });
+    const warm = await req('/js/modules/fearbook.js', { headers: { 'Accept-Encoding': 'br', 'If-None-Match': cold.headers['etag'] } });
     assert.equal(warm.status, 304);
     metrics.jsBrColdMs = cold.ms;
     metrics.jsBrBytes = cold.body.length;
     metrics.js304Ms = warm.ms;
   });
 
-  await test('PERF-02: Compression Brotli + Cache long sur Ruffle WASM', async () => {
-    const ruffleDir = path.join(ROOT, 'site', 'ruffle');
-    const files = await fs.readdir(ruffleDir);
-    const wasm = files.find((f) => f.endsWith('.wasm'));
-    assert.ok(wasm, 'Aucun fichier .wasm dans site/ruffle');
-    const rawStat = await fs.stat(path.join(ruffleDir, wasm));
-    const cold = await req(`/ruffle/${wasm}`, { headers: { 'Accept-Encoding': 'br' } });
-    const warm = await req(`/ruffle/${wasm}`, { headers: { 'Accept-Encoding': 'br' } });
-    assert.equal(cold.status, 200);
-    assert.equal(cold.headers['content-encoding'], 'br');
-    assert.match(cold.headers['cache-control'], /max-age=86400/);
-    assert.ok(cold.body.length < rawStat.size * 0.5, 'Compression Brotli WASM insuffisante');
-    metrics.wasmRawKB = +(rawStat.size / 1024).toFixed(0);
-    metrics.wasmBrKB = +(cold.body.length / 1024).toFixed(0);
-    metrics.wasmColdMs = cold.ms;
-    metrics.wasmWarmMs = warm.ms;
-  });
-
-  // --- 4. PACKAGING & REPRODUCTIBILITÉ ---
-  await test('PKG-01: package.json, start.bat et start.sh valides', async () => {
+  // --- 4. PACKAGING, DOCUMENTATION & REPRODUCTIBILITÉ ---
+  await test('PKG-01: package.json, start.bat, start.sh et ci.yml valides', async () => {
     const pkg = JSON.parse(await fs.readFile(path.join(ROOT, 'package.json'), 'utf8'));
     assert.equal(pkg.type, 'module');
-    assert.ok(pkg.scripts?.start && pkg.scripts?.test && pkg.scripts?.verify);
+    assert.ok(pkg.scripts?.start && pkg.scripts?.test && pkg.scripts?.verify && pkg.scripts?.doctor);
     await fs.access(path.join(ROOT, 'start.bat'));
     await fs.access(path.join(ROOT, 'start.sh'));
+    await fs.access(path.join(ROOT, '.github', 'workflows', 'ci.yml'));
+  });
+
+  await test('DOC-01: Cohérence documentaire (tous les scripts tools/*.mjs cités dans package.json existent)', async () => {
+    const pkg = JSON.parse(await fs.readFile(path.join(ROOT, 'package.json'), 'utf8'));
+    for (const cmd of Object.values(pkg.scripts || {})) {
+      const m = String(cmd).match(/tools\/[a-z0-9_-]+\.mjs/i);
+      if (m) await fs.access(path.join(ROOT, m[0]));
+    }
   });
 } finally {
   srv.kill('SIGTERM');

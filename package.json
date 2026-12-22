@@ -10,6 +10,8 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node tools/test-suite.mjs",
+    "test:ci": "node tools/test-suite.mjs --ci",
+    "doctor": "node tools/doctor.mjs",
     "verify": "node tools/verify-site.mjs",
     "datamine": "node tools/datamine-g1.mjs",
     "import:videos": "node tools/import-videos.mjs",
