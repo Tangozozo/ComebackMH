@@ -26,7 +26,7 @@
 | **C. Accueil `/home` 100 % rempli (CDA, iCoffin, MP3) + Datamining G1** | Phases 9, 9 bis, 10–11 | **Fait (4/4 — 100 %)** | **P1** | Acquis |
 | **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | **Fait (23/24 jeux jouables 0 404 + 100 % vignettes)** | **P1** | Acquis |
 | **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | **Fait (6/6 — 100 %)** | **P1** | Acquis |
-| **F. Finalisation Fonctionnelle : `/videos`, Persistance & `EN \| FR`** | Phases 21–23 | En cours (**Phase 22 faite** ; Phases 21 & 23 à faire) | **P1** | Chantier 1 |
+| **F. Finalisation Fonctionnelle : `/videos`, Persistance & `EN \| FR`** | Phases 21–23 | En cours (**Phases 21 & 22 faites** ; Phase 23 `EN \| FR` à faire) | **P1** | Chantier 1 |
 | **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | En cours (**Phase 26 faite** ; Phases 24–25 à faire) | **P1** | Chantier 1 |
 | **H. Architecture Modulaire, Sécurité CSP & Streaming 206** | Phases 27–28 | **À faire** (modularisation sans framework + CSP non-cassante + `206 Range`) | **P0** | Chantiers 2 & 3 |
 | **I. 24/24 Jeux, Provenance SHA-256 & UX / Accessibilité 2013** | Phases 29–30 | **À faire** (`monster-freakout` + SHA-256 + clavier/erreurs/écrans) | **P1** | Chantiers 1 & 6 |
@@ -222,11 +222,11 @@
 
 # CHANTIER F — Vidéos G1, Persistance Locale & Version Française
 
-## Phase 21 — Section `/videos` (Webisodes G1)
+## Phase 21 — Section `/videos` (Webisodes G1) *(Fait)*
 **Objectif :** rendre l'onglet `VIDEOS` 100 % fonctionnel avec les webisodes G1 classés par volumes (référence communautaire : `ghoulsarchive-g1.carrd.co`).
-- [ ] Créer le lecteur `/videos` dans le vrai habillage Monster High 2013 (`#000000`, bannière bleue/rose, liste des volumes Vol. 1 à Vol. 4).
-- [ ] Supporter la lecture locale depuis `site/videos/` (MP4 optimisés) + guide d'import automatique.
-- **Critère de fin :** cliquer sur `VIDEOS` dans `site_nav.swf` ouvre le lecteur et lance les webisodes sans erreur.
+- [x] Créé le lecteur `/videos` (`mountVideos` dans `js/mh-interactive.js`, zéro flex/grid) dans le vrai habillage Monster High 2013 (`#000000`, bannière rose `#ec008c` / bleue `#00a8e1`, onglets Vol. 1 à Vol. 4 + `SCHEDULE 2013` branché sur le vrai `/assets/en-US/global/xml/video_schedule.xml` + bonus Flash G1 local `home_intro.swf`).
+- [x] Supporté la lecture locale depuis `site/videos/` (endpoint dynamique `GET /api/videos` + streaming HTTP `206 Partial Content` / `Range` dans `server.mjs` pour MP4/WebM/MP3) + outil d'import automatique `tools/import-videos.mjs` (`--dry-run`, `--self-test`, `npm run import:videos`) et guide intégré.
+- **Critère de fin :** cliquer sur `VIDEOS` dans `site_nav.swf` ouvre le lecteur sans erreur (vérifié via Chromium headless dans `verify-site.mjs` + `17/17 PASS` sur `test-suite.mjs`).
 
 ## Phase 22 — Persistance locale serveur (`data/profile.json`) *(Fait)*
 **Objectif :** remplacer tous les mocks en mémoire de `server.mjs` par une vraie sauvegarde persistante sur disque.

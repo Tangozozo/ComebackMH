@@ -1,6 +1,7 @@
 // Serveur local ComebackMH (port 2013) — 100 % autonome, mode --autofetch optionnel pour le reverse engineering
 // Usage: node server.mjs [--autofetch]
 import http from 'node:http';
+import { createReadStream } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -100,6 +101,8 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.mp3': 'audio/mpeg',
   '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.ogg': 'audio/ogg',
   '.flv': 'video/x-flv',
   '.wasm': 'application/wasm',
   '.txt': 'text/plain; charset=utf-8',
@@ -169,6 +172,43 @@ async function logMissing(urlPath) {
 }
 
 const COMPRESSIBLE_EXT = new Set(['.html', '.htm', '.css', '.js', '.json', '.xml', '.svg', '.wasm', '.txt']);
+const STREAM_EXT = new Set(['.mp4', '.webm', '.mp3', '.ogg']);
+
+async function listLocalVideos() {
+  const baseDir = path.join(SITE_DIR, 'videos');
+  const files = [];
+  async function walk(dir, relPrefix, depth) {
+    let entries;
+    try {
+      entries = await fs.readdir(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const ent of entries) {
+      if (ent.name.startsWith('.')) continue;
+      const full = path.join(dir, ent.name);
+      const rel = relPrefix ? `${relPrefix}/${ent.name}` : ent.name;
+      if (ent.isDirectory() && depth < 2) {
+        await walk(full, rel, depth + 1);
+      } else if (ent.isFile() && /\.(?:mp4|webm)$/i.test(ent.name)) {
+        const st = await fs.stat(full).catch(() => null);
+        if (!st) continue;
+        const mVol = rel.match(/(?:^|\/)(vol[1-4]|specials)(?:\/|$)/i);
+        const slug = ent.name.replace(/\.(?:mp4|webm)$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        files.push({
+          name: ent.name,
+          slug,
+          volume: mVol ? mVol[1].toLowerCase() : 'local',
+          url: '/videos/' + rel.split('/').map(encodeURIComponent).join('/'),
+          size: st.size,
+        });
+      }
+    }
+  }
+  await walk(baseDir, '', 0);
+  files.sort((a, b) => a.url.localeCompare(b.url));
+  return files;
+}
 // Cache mémoire borné (max 40 entrées) pour les réponses compressées chaudes (ex: ruffle/*.wasm, CSS, JS)
 const compressedCache = new Map();
 const MAX_COMPRESSED_CACHE = 40;
@@ -328,6 +368,14 @@ const server = http.createServer(async (req, res) => {
   }
   const { era, setCookie } = parseEra(req, parsed);
   const extraHeaders = setCookie ? { 'Set-Cookie': `mh_era=${era}; Path=/; SameSite=Lax` } : {};
+
+  // Inventaire dynamique des webisodes locaux présents dans site/videos/ (Phase 21)
+  if (urlPath === '/api/videos') {
+    const files = await listLocalVideos();
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', ...SEC_HEADERS });
+    res.end(JSON.stringify({ count: files.length, files }));
+    return;
+  }
 
   // API Profil local persistant (data/profile.json — Phase 22)
   if (urlPath === '/api/profile') {
@@ -512,6 +560,48 @@ const server = http.createServer(async (req, res) => {
       ...extraHeaders,
     });
     res.end();
+    return;
+  }
+
+  // Streaming HTTP 206 Partial Content (Range) pour audio/vidéo (MP4, WebM, MP3, OGG)
+  if (STREAM_EXT.has(ext)) {
+    const range = req.headers.range;
+    const baseHeaders = {
+      'Content-Type': contentType,
+      'Accept-Ranges': 'bytes',
+      'ETag': etag,
+      'Cache-Control': cacheControl,
+      ...SEC_HEADERS,
+      ...extraHeaders,
+    };
+    if (range) {
+      const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+      if (!m || (!m[1] && !m[2])) {
+        res.writeHead(416, { ...baseHeaders, 'Content-Range': `bytes */${st.size}` });
+        res.end();
+        return;
+      }
+      let start = m[1] ? Number(m[1]) : Math.max(0, st.size - Number(m[2]));
+      let end = m[2] ? Math.min(st.size - 1, Number(m[2])) : st.size - 1;
+      if (!m[1] && m[2]) end = st.size - 1;
+      if (start < 0 || start >= st.size || end < start) {
+        res.writeHead(416, { ...baseHeaders, 'Content-Range': `bytes */${st.size}` });
+        res.end();
+        return;
+      }
+      const chunkSize = end - start + 1;
+      res.writeHead(206, {
+        ...baseHeaders,
+        'Content-Range': `bytes ${start}-${end}/${st.size}`,
+        'Content-Length': chunkSize,
+      });
+      if (req.method === 'HEAD') { res.end(); return; }
+      createReadStream(found.full, { start, end }).pipe(res);
+      return;
+    }
+    res.writeHead(200, { ...baseHeaders, 'Content-Length': st.size });
+    if (req.method === 'HEAD') { res.end(); return; }
+    createReadStream(found.full).pipe(res);
     return;
   }
 

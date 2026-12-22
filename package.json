@@ -12,6 +12,7 @@
     "test": "node tools/test-suite.mjs",
     "verify": "node tools/verify-site.mjs",
     "datamine": "node tools/datamine-g1.mjs",
+    "import:videos": "node tools/import-videos.mjs",
     "build:bios": "node tools/build-all-bios.mjs"
   },
   "repository": {

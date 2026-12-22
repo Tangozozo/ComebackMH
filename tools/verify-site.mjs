@@ -138,6 +138,9 @@ const urls = [
   '/api/profile',
   '/Registration/GetUserDetails',
   '/assets/en-US/global/xml/global_config.xml',
+  '/assets/en-US/global/xml/video_schedule.xml',
+  '/videos',
+  '/api/videos',
   '/js/mh-interactive.js',
   '/assets/fearbook-pages/manifest.json',
 ];
@@ -189,7 +192,7 @@ for (const rel of ['site/index.html', 'site/play-game.html']) {
 }
 
 // 5. Real headless Chromium CDP check (0 JS console errors, 0 HTTP >= 400)
-const smokeRoutes = ['/home', '/bios', '/bios/clawdeen', '/bios/ghoulia', '/games', '/fearbook'];
+const smokeRoutes = ['/home', '/bios', '/bios/clawdeen', '/bios/ghoulia', '/games', '/fearbook', '/videos'];
 let smokePassed = 0;
 if (!process.argv.includes('--no-browser')) {
   const chromePath = findChrome();

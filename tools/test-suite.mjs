@@ -185,6 +185,29 @@ try {
     assert.equal(r.status, 404);
   });
 
+  await test('FUNC-05: Section /videos, /api/videos et video_schedule.xml opérationnels', async () => {
+    const rPage = await req('/videos');
+    assert.equal(rPage.status, 200);
+    assert.match(rPage.headers['content-type'], /text\/html/);
+    const rApi = await req('/api/videos');
+    assert.equal(rApi.status, 200);
+    const data = JSON.parse(rApi.text);
+    assert.ok(Array.isArray(data.files) && typeof data.count === 'number');
+    const rXml = await req('/assets/en-US/global/xml/video_schedule.xml');
+    assert.equal(rXml.status, 200);
+    assert.ok(rXml.text.includes('Freaky Fridate'));
+  });
+
+  await test('PERF-03: Streaming HTTP 206 Partial Content (Range) + 416 hors bornes', async () => {
+    const r206 = await req('/files/we_are_monster_high.mp3', { headers: { 'Range': 'bytes=0-1023' } });
+    assert.equal(r206.status, 206);
+    assert.equal(r206.body.length, 1024);
+    assert.match(r206.headers['content-range'], /^bytes 0-1023\/\d+$/);
+    assert.equal(r206.headers['accept-ranges'], 'bytes');
+    const r416 = await req('/files/we_are_monster_high.mp3', { headers: { 'Range': 'bytes=999999999-' } });
+    assert.equal(r416.status, 416);
+  });
+
   // --- 3. PERFORMANCE, CACHE & COMPRESSION ---
   await test('PERF-01: Compression Brotli + ETag/304 sur /js/mh-interactive.js', async () => {
     const cold = await req('/js/mh-interactive.js', { headers: { 'Accept-Encoding': 'br, gzip' } });
