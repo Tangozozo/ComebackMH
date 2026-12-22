@@ -16,7 +16,7 @@
 
 ## État actuel — Projet *Portfolio-Ready* (Score pondéré : **9.40 / 10** · Commit `50b0a80`)
 
-> **Statut global :** Le *Final Excellence Pass* est **terminé et livré** dans [`FINAL_EXCELLENCE_REPORT.md`](FINAL_EXCELLENCE_REPORT.md) (**7.32 → 8.88 → 9.40 / 10**). Toutes les faiblesses techniques corrigeables sont traitées (`20/20` tests locaux, `15/15` CI autonome, `1 089` fichiers / `184` routes / `7` Chromium `0 erreur`, `npm run doctor` `0 erreur`).
+> **Statut global :** Le *Final Excellence Pass* est **terminé et livré** dans [`docs/FINAL_EXCELLENCE_REPORT.md`](docs/FINAL_EXCELLENCE_REPORT.md) (**7.32 → 8.88 → 9.40 / 10**). Toutes les faiblesses techniques corrigeables sont traitées (`20/20` tests locaux, `15/15` CI autonome, `1 089` fichiers / `184` routes / `7` Chromium `0 erreur`, `npm run doctor` `0 erreur`).
 
 | Chantier | Phases | Statut actuel | Priorité | Alignement *Final Excellence Pass* |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ Il ne reste que **3 pistes techniques réelles** (toutes optionnelles) :
 3. **Archives Wayback ciblées `2010–2012` & `2015` (Phases 24–25)** : lancer une aspiration Wayback ciblée pour remplir `site/eras/` uniquement avec de vraies pages d'époque récupérables (zéro faux contenu fabriqué).
 
 ### Action 4 — Valorisation Portfolio (Prêt dès maintenant)
-- [ ] Intégrer **ComebackMH** sur le site portfolio en mettant en avant : architecture **Node.js zéro dépendance**, **8 modules ES natifs** (`-77.8 %` JS Brotli), préservation **Flash/Ruffle WASM**, **CI GitHub Actions 3 OS**, `20/20` tests automatisés et [`FINAL_EXCELLENCE_REPORT.md`](FINAL_EXCELLENCE_REPORT.md) (**9.40 / 10**).
+- [ ] Intégrer **ComebackMH** sur le site portfolio en mettant en avant : architecture **Node.js zéro dépendance**, **8 modules ES natifs** (`-77.8 %` JS Brotli), préservation **Flash/Ruffle WASM**, **CI GitHub Actions 3 OS**, `20/20` tests automatisés et [`docs/FINAL_EXCELLENCE_REPORT.md`](docs/FINAL_EXCELLENCE_REPORT.md) (**9.40 / 10**).
 
 ---
 
