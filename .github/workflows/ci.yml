@@ -48,3 +48,4 @@ jobs:
         run: |
           node tools/import-videos.mjs --self-test
           node tools/datamine-g1.mjs --self-test
+          node tools/build-provenance.mjs --self-test

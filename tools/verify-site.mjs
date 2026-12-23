@@ -8,6 +8,7 @@
  *
  * Usage: node tools/verify-site.mjs [--port 2013]
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -191,6 +192,28 @@ for (const rel of ['site/index.html', 'site/play-game.html']) {
   if (/[💀⚡💗⭐🦇]/.test(txt)) errors.push(`[ANACHRONISM] emoji 2016 dans ${rel}`);
 }
 
+// 4b. Vérification cryptographique SHA-256 du manifeste de provenance (Phase 29b)
+let checkedSha256 = 0;
+const provPath = path.resolve('tools/provenance-manifest.json');
+if (fs.existsSync(provPath)) {
+  const prov = JSON.parse(fs.readFileSync(provPath, 'utf8'));
+  for (const e of prov.entries || []) {
+    const abs = path.resolve(e.path);
+    if (!fs.existsSync(abs)) {
+      errors.push(`[PROVENANCE MISSING] ${e.path}`);
+      continue;
+    }
+    const raw = fs.readFileSync(abs);
+    const data = e.normalizeEol ? Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n'), 'utf8') : raw;
+    const actual = crypto.createHash('sha256').update(data).digest('hex');
+    if (actual !== e.sha256) {
+      errors.push(`[SHA256 MISMATCH] ${e.path} (attendu ${e.sha256.slice(0, 12)}, obtenu ${actual.slice(0, 12)})`);
+    } else {
+      checkedSha256++;
+    }
+  }
+}
+
 // 5. Real headless Chromium CDP check (0 JS console errors, 0 HTTP >= 400)
 const smokeRoutes = ['/home', '/bios', '/bios/clawdeen', '/bios/ghoulia', '/games', '/fearbook', '/videos'];
 let smokePassed = 0;
@@ -259,7 +282,7 @@ if (!process.argv.includes('--no-browser')) {
 }
 
 const elapsed = ((performance.now() - tStart) / 1000).toFixed(2);
-console.log(`verify-site.mjs terminé en ${elapsed}s : ${checkedFiles} fichiers scannés, ${checkedUrls} routes HTTP 200/304 + ${smokePassed} pages Chromium headless vérifiées, ${errors.length} erreur(s).`);
+console.log(`verify-site.mjs terminé en ${elapsed}s : ${checkedFiles} fichiers scannés, ${checkedSha256} empreintes SHA-256 + ${checkedUrls} routes HTTP 200/304 + ${smokePassed} pages Chromium headless vérifiées, ${errors.length} erreur(s).`);
 if (errors.length) {
   for (const e of errors.slice(0, 30)) console.error(' -', e);
   process.exit(1);

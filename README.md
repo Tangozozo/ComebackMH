@@ -8,7 +8,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D%2020-339933?logo=node.js&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![Ruffle](https://img.shields.io/badge/Flash%20Runtime-Ruffle%20WASM-ec008c)
-![Tests](https://img.shields.io/badge/tests-20%2F20%20passing-00a8e1)
+![Tests](https://img.shields.io/badge/tests-21%2F21%20passing-00a8e1)
 ![Audit](https://img.shields.io/badge/audit%20score-9.40%2F10-blueviolet)
 ![License](https://img.shields.io/badge/license-MIT-black)
 
@@ -39,7 +39,7 @@
 | **Ressources G1 indexées** | **6 858** entrées (`tools/datamine-g1.mjs` sur 5 sources) |
 | **Dépendances npm externes** | **0** (`node:*` natif uniquement) |
 | **Performance serveur** | Démarrage **`111 ms`**, JS Brotli **`6.5 Ko`** (`-77.8 %`), WASM Brotli **`-69 %`**, `304` en **`1.2 ms`** |
-| **Couverture automatisée** | **`20 / 20`** tests (`npm test`) · **`15 / 15`** CI autonome · **`1 089`** fichiers / **`184`** routes / **`7`** pages Chromium |
+| **Couverture automatisée** | **`21 / 21`** tests (`npm test`) · **`16 / 16`** CI autonome · **`128`** empreintes SHA-256 · **`1 089`** fichiers / **`184`** routes / **`7`** pages Chromium |
 
 ---
 

@@ -48,7 +48,7 @@
 ### Action 3 — Pistes techniques optionnelles (derniers dixièmes au-delà de 9.40 / 10)
 Il ne reste que **3 pistes techniques réelles** (toutes optionnelles) :
 1. **Upgrade Ruffle WASM (`> 0.8.0` — Phase 29a)** : tester une version plus récente de Ruffle pour tenter de débloquer `monster-freakout` (**24/24 jeux jouables**) sans aucune régression sur les 23 autres jeux et 24 bios.
-2. **Manifeste cryptographique SHA-256 (`tools/provenance-manifest.json` — Phase 29b)** : générer les empreintes SHA-256 des actifs cœur et automatiser leur contrôle dans `tools/verify-site.mjs`.
+2. ~~**Manifeste cryptographique SHA-256 (`tools/provenance-manifest.json` — Phase 29b)**~~ *(Fait : 128 actifs tracés et vérifiés automatiquement dans `verify-site.mjs` et `test-suite.mjs`)* : **93 AUTHENTIFIÉ, 24 RECONSTRUIT, 11 RECRÉÉ**.
 3. **Archives Wayback ciblées `2010–2012` & `2015` (Phases 24–25)** : lancer une aspiration Wayback ciblée pour remplir `site/eras/` uniquement avec de vraies pages d'époque récupérables (zéro faux contenu fabriqué).
 
 ### Action 4 — Valorisation Portfolio (Prêt dès maintenant)
@@ -292,7 +292,7 @@ Il ne reste que **3 pistes techniques réelles** (toutes optionnelles) :
 **Objectif :** résoudre ou documenter précisément `monster-freakout` et verrouiller la traçabilité cryptographique des actifs.
 - [ ] Mettre à jour Ruffle WASM (`site/ruffle/`) vers la dernière release stable et re-tester les **24/24 jeux**, en particulier `monster-freakout` (`AVM2 TypeError #1009` sous `0.8.0`). Si le blocage émulateur persiste, documenter précisément la limitation (trace complète + issue amont) sans la masquer.
 - [ ] Règle stricte Phases 21, 23, 24–25 : **rechercher systématiquement les ressources historiques réelles** avant toute reconstruction ; ne jamais fabriquer de faux contenus historiques et consigner explicitement toute ressource définitivement perdue.
-- [ ] Générer `tools/provenance-manifest.json` (chemin, **SHA-256**, URL source / horodatage Wayback 14 chiffres, statut `AUTHENTIFIÉ` / `RECONSTRUIT` / `RECRÉÉ`) et vérifier automatiquement son intégrité dans `tools/verify-site.mjs`.
+- [x] Généré `tools/provenance-manifest.json` via `tools/build-provenance.mjs` (128 actifs : **93 `AUTHENTIFIÉ`**, **24 `RECONSTRUIT`**, **11 `RECRÉÉ`** avec **SHA-256** et horodatages Wayback) et vérifié automatiquement dans `tools/verify-site.mjs` et `tools/test-suite.mjs` (`PROV-01`).
 - [ ] Restaurer les textures raster 2010–2013 sur les fonds gauches des bios prioritaires si disponibles en qualité suffisante (contrainte `< 450 Ko` / SWF).
 - **Critère de fin :** statut prouvé de `monster-freakout`, 100 % des actifs cœur vérifiés par SHA-256.
 

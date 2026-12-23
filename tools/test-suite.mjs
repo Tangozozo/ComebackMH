@@ -2,6 +2,7 @@
 // Suite de tests automatisés ComebackMH (sécurité, fonctionnel, persistance, cache/compression, packaging)
 // Zéro dépendance externe — utilise uniquement Node.js >= 20 standard.
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -283,6 +284,22 @@ try {
       const m = String(cmd).match(/tools\/[a-z0-9_-]+\.mjs/i);
       if (m) await fs.access(path.join(ROOT, m[0]));
     }
+  });
+
+  await test('PROV-01: Manifeste SHA-256 (tools/provenance-manifest.json) valide et empreintes vérifiées', async () => {
+    const prov = JSON.parse(await fs.readFile(path.join(ROOT, 'tools', 'provenance-manifest.json'), 'utf8'));
+    assert.equal(prov.algorithm, 'SHA-256');
+    assert.ok(Array.isArray(prov.entries) && prov.entries.length >= 100);
+    let verified = 0;
+    for (const e of prov.entries) {
+      if (!RUN_SITE_TESTS && e.path.startsWith('site/')) continue;
+      const raw = await fs.readFile(path.join(ROOT, e.path));
+      const data = e.normalizeEol ? Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n'), 'utf8') : raw;
+      const actual = crypto.createHash('sha256').update(data).digest('hex');
+      assert.equal(actual, e.sha256, `SHA-256 mismatch sur ${e.path}`);
+      verified++;
+    }
+    assert.ok(verified >= 11, `Trop peu d'empreintes vérifiées: ${verified}`);
   });
 } finally {
   srv.kill('SIGTERM');

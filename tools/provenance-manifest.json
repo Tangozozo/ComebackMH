@@ -1,0 +1,1293 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T11:51:00.211Z",
+  "algorithm": "SHA-256",
+  "summary": {
+    "total": 128,
+    "AUTHENTIFIÉ": 93,
+    "RECONSTRUIT": 24,
+    "RECRÉÉ": 11
+  },
+  "entries": [
+    {
+      "path": "site/raw-us-home.html",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130601072526",
+      "url": "https://web.archive.org/web/20130601072526id_/http://www.monsterhigh.com/",
+      "bytes": 65170,
+      "normalizeEol": false,
+      "sha256": "434bf0bbaeea8028d071c9387e586aa1ce0a7c424c0d10721ee41ff82989a56a"
+    },
+    {
+      "path": "site/sites/all/themes/monsterhigh/css/layout.css",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130520041247",
+      "url": "https://web.archive.org/web/20130520041247id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/layout.css?x",
+      "bytes": 2226,
+      "normalizeEol": false,
+      "sha256": "d32bf13f0cd214532f42215625d21f63fd29152c7d40f398fa545095d9f43de2"
+    },
+    {
+      "path": "site/sites/all/themes/monsterhigh/favicon.ico",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130121112617",
+      "url": "https://web.archive.org/web/20130121112617id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/favicon.ico",
+      "bytes": 1150,
+      "normalizeEol": false,
+      "sha256": "555b081b7c18a5bd544611097373e7a488c4247e7f890d6910337037bc5ade6b"
+    },
+    {
+      "path": "site/assets/en-US/global/swf/shell.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130120112622",
+      "url": "https://web.archive.org/web/20130120112622id_/http://www.monsterhigh.com/assets/en-US/global/swf/shell.swf",
+      "bytes": 30248,
+      "normalizeEol": false,
+      "sha256": "a6d89b5ce7e809f68f516fb81ddfa4282f8544da76b73310647575574ab87330"
+    },
+    {
+      "path": "site/assets/en-US/global/swf/loader_anim.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130129233939",
+      "url": "https://web.archive.org/web/20130129233939id_/http://www.monsterhigh.com/assets/en-US/global/swf/loader_anim.swf",
+      "bytes": 66808,
+      "normalizeEol": false,
+      "sha256": "6dbe1ac70adbc2f0e7c19c2075cb03417c5de59649f27debd512b60b8b7c1b75"
+    },
+    {
+      "path": "site/assets/en-US/global/swf/site_nav.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130129233945",
+      "url": "https://web.archive.org/web/20130129233945id_/http://www.monsterhigh.com/assets/en-US/global/swf/site_nav.swf",
+      "bytes": 332315,
+      "normalizeEol": false,
+      "sha256": "1412fc3c71af836adf43ca3a74f56c5d4c6facbc145739925068be0d432d5c1c"
+    },
+    {
+      "path": "site/assets/en-US/global/swf/shared_assets.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130129233944",
+      "url": "https://web.archive.org/web/20130129233944id_/http://www.monsterhigh.com/assets/en-US/global/swf/shared_assets.swf",
+      "bytes": 413383,
+      "normalizeEol": false,
+      "sha256": "a49029972e86a23731d2d1fe554ab809dce774087d7cd05682b3b48ca4525bc4"
+    },
+    {
+      "path": "site/assets/en-US/global/swf/sound_bank.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130129233943",
+      "url": "https://web.archive.org/web/20130129233943id_/http://www.monsterhigh.com/assets/en-US/global/swf/sound_bank.swf",
+      "bytes": 163792,
+      "normalizeEol": false,
+      "sha256": "85754f2cdb0c402aeef1f9cf29340c4fe7ce7a854327306b9deba3a9ea41b2dd"
+    },
+    {
+      "path": "site/assets/en-US/global/swf/character_animations.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130129233946",
+      "url": "https://web.archive.org/web/20130129233946id_/http://www.monsterhigh.com/assets/en-US/global/swf/character_animations.swf",
+      "bytes": 908988,
+      "normalizeEol": false,
+      "sha256": "a6b40c16c076a8dc378666621421805d3bd4a2ae547d415166c9c1a0f27fdd3d"
+    },
+    {
+      "path": "site/assets/en-US/global/swf/cda_si.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130129233951",
+      "url": "https://web.archive.org/web/20130129233951id_/http://www.monsterhigh.com/assets/en-US/global/swf/cda_si.swf",
+      "bytes": 157839,
+      "normalizeEol": false,
+      "sha256": "ad3367522d190a089ec7ea9aab8d9379fd59ed8928979cf461f74273d4f5d2a7"
+    },
+    {
+      "path": "site/assets/en-US/global/xml/global_config.xml.orig",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130129233939",
+      "url": "https://web.archive.org/web/20130129233939id_/http://www.monsterhigh.com/assets/en-US/global/xml/global_config.xml",
+      "bytes": 19334,
+      "normalizeEol": false,
+      "sha256": "0296c717f183f5a472e4881e1ed2d3b57bc2b0298f493b4dab66800bf4b41add"
+    },
+    {
+      "path": "site/assets/en-US/global/xml/global_text.xml",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130129233940",
+      "url": "https://web.archive.org/web/20130129233940id_/http://www.monsterhigh.com/assets/en-US/global/xml/global_text.xml",
+      "bytes": 12575,
+      "normalizeEol": false,
+      "sha256": "1becfcf30dd6169ac962b55d27b13d3dd38afbffd05bb4b9e6973bdd64d9fd1f"
+    },
+    {
+      "path": "site/assets/en-US/global/xml/global_tracking.xml",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130129233940",
+      "url": "https://web.archive.org/web/20130129233940id_/http://www.monsterhigh.com/assets/en-US/global/xml/global_tracking.xml",
+      "bytes": 24905,
+      "normalizeEol": false,
+      "sha256": "bbc286670111678bacc5462ef52cc2316cf3d0fdb0139a2a681b49bacd593954"
+    },
+    {
+      "path": "site/assets/en-US/pages/home/home_content.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130129233950",
+      "url": "https://web.archive.org/web/20130129233950id_/http://www.monsterhigh.com/assets/en-US/pages/home/home_content.swf",
+      "bytes": 576316,
+      "normalizeEol": false,
+      "sha256": "a8399c08cdb06eb03377e9cb119e9aa206167003294c7d851a2455d5de7800ae"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios/bios_content.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130331103135",
+      "url": "https://web.archive.org/web/20130331103135id_/http://www.monsterhigh.com/assets/en-US/pages/bios/bios_content.swf",
+      "bytes": 433810,
+      "normalizeEol": false,
+      "sha256": "87a92b918f1ea4c81b470342df3f64a412d6269a07281f7449c4ad08d1e6d9f2"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios/data.xml",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130331103157",
+      "url": "https://web.archive.org/web/20130331103157id_/http://www.monsterhigh.com/assets/en-US/pages/bios/data.xml",
+      "bytes": 210,
+      "normalizeEol": false,
+      "sha256": "d1b995cbbcfc5476ca3a572c7fb39e4b765d519732dc067d84c9161e54438959"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_clawdeen/mh_clawdeen.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130520042704",
+      "url": "https://web.archive.org/web/20130520042704id_/http://www.monsterhigh.com/assets/en-US/pages/bios_clawdeen/mh_clawdeen.swf",
+      "bytes": 284507,
+      "normalizeEol": false,
+      "sha256": "a5020160601f63ea2a1553bdc48cefe0cb7d6aff416032111b26bc921a2059f9"
+    },
+    {
+      "path": "site/assets/en-US/pages/games/games_content.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130516230405",
+      "url": "https://web.archive.org/web/20130516230405id_/http://www.monsterhigh.com/assets/en-US/pages/games/games_content.swf",
+      "bytes": 292955,
+      "normalizeEol": false,
+      "sha256": "2aa2b34c014781eadec363a5f479670a77de4075a4b8076cdde61a4c2b352246"
+    },
+    {
+      "path": "site/sites/all/themes/monsterhigh/css/default.css",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130520041247",
+      "url": "https://web.archive.org/web/20130520041247id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/default.css?x",
+      "bytes": 2292,
+      "normalizeEol": false,
+      "sha256": "37f45548bbad7ff3ce02424143522a8cc9b8e6ebefdfc50ddd18717cbab1bd2f"
+    },
+    {
+      "path": "site/sites/all/themes/monsterhigh/css/style.css",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130520041247",
+      "url": "https://web.archive.org/web/20130520041247id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/style.css?x",
+      "bytes": 14028,
+      "normalizeEol": false,
+      "sha256": "c8e4958aa263983ee64956327b37cc8ff9f098a8ce1fa8ef2e9836be51b0a840"
+    },
+    {
+      "path": "site/sites/all/themes/monsterhigh/css/footer.css",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130520041247",
+      "url": "https://web.archive.org/web/20130520041247id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/footer.css?x",
+      "bytes": 2004,
+      "normalizeEol": false,
+      "sha256": "927e9a178cae6440d1bb0f49ec44d5f38bcf07bd8b5b84a0dc52f015c84cb3c3"
+    },
+    {
+      "path": "site/sites/all/themes/monsterhigh/css/type.css",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130520041247",
+      "url": "https://web.archive.org/web/20130520041247id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/type.css?x",
+      "bytes": 676,
+      "normalizeEol": false,
+      "sha256": "180287f1c478c4b02f73b478a7ccd52ecad6939d16718d798a307889e07c507a"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_clawdeen/friends_box.swf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130520042709",
+      "url": "https://web.archive.org/web/20130520042709id_/http://www.monsterhigh.com/assets/en-US/pages/bios_clawdeen/friends_box.swf",
+      "bytes": 134460,
+      "normalizeEol": false,
+      "sha256": "b85326f6bfe5a7a003effe26c99ce32531524559174d839874fc5e30ef7a611c"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_clawdeen/config.xml",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130520042708",
+      "url": "https://web.archive.org/web/20130520042708id_/http://www.monsterhigh.com/assets/en-US/pages/bios_clawdeen/config.xml",
+      "bytes": 1375,
+      "normalizeEol": false,
+      "sha256": "d73c8bd773be05b1c1b03c65c43e65b3fcc04250bb05b4ca712430a5b4387fb2"
+    },
+    {
+      "path": "site/sites/all/themes/monsterhigh/css/fonts/houseofterror-webfont.ttf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2011",
+      "timestamp": "20110225001307",
+      "url": "https://web.archive.org/web/20110225001307id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/fonts/houseofterror-webfont.ttf",
+      "bytes": 79252,
+      "normalizeEol": false,
+      "sha256": "da1ba75209b1162612f25f1ee4065c5eacd9b982c1be60a7c7dbdb401d0cfea5"
+    },
+    {
+      "path": "site/sites/all/themes/monsterhigh/css/fonts/houseofterror-webfont.woff",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2011",
+      "timestamp": "20110225001324",
+      "url": "https://web.archive.org/web/20110225001324id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/fonts/houseofterror-webfont.woff",
+      "bytes": 36692,
+      "normalizeEol": false,
+      "sha256": "91570ce0f0ba77cc35e1ab7ee18009a63faaddedfe78bc37bf244930d9bab301"
+    },
+    {
+      "path": "site/sites/all/themes/monsterhigh/css/fonts/citybq-bold-webfont.ttf",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2011",
+      "timestamp": "20110225001327",
+      "url": "https://web.archive.org/web/20110225001327id_/http://www.monsterhigh.com/sites/all/themes/monsterhigh/css/fonts/citybq-bold-webfont.ttf",
+      "bytes": 45588,
+      "normalizeEol": false,
+      "sha256": "fa2a3e32cdd265fa5ce65d4c1b784e824c2e1264216bfba43141c8c2dc186ac1"
+    },
+    {
+      "path": "site/assets/en-US/global/xml/video_schedule.xml",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130520042708",
+      "url": "http://www.monsterhigh.com/assets/en-US/global/xml/video_schedule.xml",
+      "bytes": 1179,
+      "normalizeEol": false,
+      "sha256": "d7aafb9216b75bb2c905859eaf5fa886bd79d8040d297a61cc406da0fabd5b30"
+    },
+    {
+      "path": "site/files/promo_PrizeLocked.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": "20130617073102",
+      "url": "http://www.monsterhigh.com/files/promo_PrizeLocked.jpg",
+      "bytes": 15861,
+      "normalizeEol": false,
+      "sha256": "235afc698ec61af181ada15cc6002c9855d2513d2a660448b79cdc9b9b0b240d"
+    },
+    {
+      "path": "site/files/we_are_monster_high.mp3",
+      "status": "AUTHENTIFIÉ",
+      "source": "archive_org",
+      "timestamp": null,
+      "url": "https://archive.org/ (Official G1 We Are Monster High)",
+      "bytes": 2250429,
+      "normalizeEol": false,
+      "sha256": "f20e7052e2137aaf2f7c88086f783a07f9b13de0305d25e638e46b264e55b5ad"
+    },
+    {
+      "path": "site/games-swf/dawn-of-dance-game/play.monsterhigh.com/en-ca/mp3/MH_Freaky_64k.mp3",
+      "status": "AUTHENTIFIÉ",
+      "source": "flashpoint_g1",
+      "timestamp": null,
+      "url": "play.monsterhigh.com/en-ca/mp3/MH_Freaky_64k.mp3",
+      "bytes": 474336,
+      "normalizeEol": false,
+      "sha256": "b1a790db886d9e077966883c23ebb50cd0429ced5c909ab5a54f4bf9c56ddcbc"
+    },
+    {
+      "path": "site/files/icon_twitter_frankie.png",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": null,
+      "url": "http://www.monsterhigh.com/files/icon_twitter_frankie.png",
+      "bytes": 5303,
+      "normalizeEol": false,
+      "sha256": "6b3be25f8337f6cc3361b2f29e158b7efa14b40b53267094f6f3b8286bfc97e7"
+    },
+    {
+      "path": "site/files/icon_twitter_draculaura.png",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": null,
+      "url": "http://www.monsterhigh.com/files/icon_twitter_draculaura.png",
+      "bytes": 5008,
+      "normalizeEol": false,
+      "sha256": "b14f86c92038ca33a4150ab73202ded8d6bd1cb892b686019149c0cd1b7d77c5"
+    },
+    {
+      "path": "site/files/icon_twitter_clawdeen.png",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": null,
+      "url": "http://www.monsterhigh.com/files/icon_twitter_clawdeen.png",
+      "bytes": 5210,
+      "normalizeEol": false,
+      "sha256": "dd240a11bfb550672b55fab960924d01ef19b0cad1475c6985752323a7c95588"
+    },
+    {
+      "path": "site/files/icon_twitter_cleo.png",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": null,
+      "url": "http://www.monsterhigh.com/files/icon_twitter_cleo.png",
+      "bytes": 5464,
+      "normalizeEol": false,
+      "sha256": "1c7a7a8626ddb56ce1baa39bf8b5e2a4e467ea04b657ae2c9de8720460f7eae1"
+    },
+    {
+      "path": "site/files/icon_twitter_deuce.png",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": null,
+      "url": "http://www.monsterhigh.com/files/icon_twitter_deuce.png",
+      "bytes": 4193,
+      "normalizeEol": false,
+      "sha256": "f6e176372aea40182151b35df5ff66f806590f3335c12aab4b208c7a5972bc7f"
+    },
+    {
+      "path": "site/files/icon_twitter_ghoulia.png",
+      "status": "AUTHENTIFIÉ",
+      "source": "wayback_2013",
+      "timestamp": null,
+      "url": "http://www.monsterhigh.com/files/icon_twitter_ghoulia.png",
+      "bytes": 5863,
+      "normalizeEol": false,
+      "sha256": "9b305cbff08e5588a4c9ebfabbfe62751e7dfe7fd6b8f535ad9b9d0c118a0cd3"
+    },
+    {
+      "path": "site/assets/fearbook-pages/toc.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/toc.jpg",
+      "bytes": 935262,
+      "normalizeEol": false,
+      "sha256": "3b1c434bb95c5335e1a2a0f89e72c820da22f2298594628dc52a3c199784d71d"
+    },
+    {
+      "path": "site/assets/fearbook-pages/cp12.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/cp12.jpg",
+      "bytes": 986308,
+      "normalizeEol": false,
+      "sha256": "52e591f91531bd27ada8aedb8d6f222c109539fb11c202675617cb1ae4a04bfa"
+    },
+    {
+      "path": "site/assets/fearbook-pages/cp34.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/cp34.jpg",
+      "bytes": 1002190,
+      "normalizeEol": false,
+      "sha256": "4e772ae13078fc72abc0395befd66f5a787f46f0273a8142d13503d78d1cbdc7"
+    },
+    {
+      "path": "site/assets/fearbook-pages/cp56.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/cp56.jpg",
+      "bytes": 1003747,
+      "normalizeEol": false,
+      "sha256": "ff22d2dd5ff78bfe9aa2eda7ff119affeb2931d29aab7a45bc961e07c87dc916"
+    },
+    {
+      "path": "site/assets/fearbook-pages/ml12.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/ml12.jpg",
+      "bytes": 1043750,
+      "normalizeEol": false,
+      "sha256": "a8dbe97f00a63b1fdf1c63349d12327fb158e2d7e1c78800930a63db7a2b1459"
+    },
+    {
+      "path": "site/assets/fearbook-pages/ml34.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/ml34.jpg",
+      "bytes": 1049254,
+      "normalizeEol": false,
+      "sha256": "1298eee700a1900c5ecf9b869e4c6d157e656212357c5226f30e2e268fbc91ee"
+    },
+    {
+      "path": "site/assets/fearbook-pages/ml56.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/ml56.jpg",
+      "bytes": 1039347,
+      "normalizeEol": false,
+      "sha256": "42944247fcfeaf82f5b8107c97dc7c0f5f16be0b539746190d3d183d49225a08"
+    },
+    {
+      "path": "site/assets/fearbook-pages/ml78.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/ml78.jpg",
+      "bytes": 1049569,
+      "normalizeEol": false,
+      "sha256": "4dd883854393ef73a14c902301e6c3fc03499f884163058b5f523865dc509314"
+    },
+    {
+      "path": "site/assets/fearbook-pages/ml9a.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/ml9a.jpg",
+      "bytes": 1043061,
+      "normalizeEol": false,
+      "sha256": "322f992ff7f3fa298a1c8fa69e20534758a606033e314590fad56bbd9d97c5fd"
+    },
+    {
+      "path": "site/assets/fearbook-pages/mlbc.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/mlbc.jpg",
+      "bytes": 1044587,
+      "normalizeEol": false,
+      "sha256": "41c42691996ebcd72821287cb8e2326b92bfd5a0ecde11f3cf551f3c8910cd00"
+    },
+    {
+      "path": "site/assets/fearbook-pages/sac12-1.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/sac12-1.jpg",
+      "bytes": 1091859,
+      "normalizeEol": false,
+      "sha256": "8f74dd0d3175bc17c08397bba4ea58a04a902cf09aa934b93b2e56da23c3c9c3"
+    },
+    {
+      "path": "site/assets/fearbook-pages/sac12-2.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/sac12-2.jpg",
+      "bytes": 1069075,
+      "normalizeEol": false,
+      "sha256": "f099387711f3af2eb713eb8c5e08bef4aed98913aae8fc05571d213f63c534de"
+    },
+    {
+      "path": "site/assets/fearbook-pages/sac12-3.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/sac12-3.jpg",
+      "bytes": 1076184,
+      "normalizeEol": false,
+      "sha256": "0628a9cefc7e1e77de2a7f9c0d27e0d54b164881091803d61ac57e3b18247f06"
+    },
+    {
+      "path": "site/assets/fearbook-pages/sac34-1.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/sac34-1.jpg",
+      "bytes": 1098092,
+      "normalizeEol": false,
+      "sha256": "2623b2e1e30c038f195658c9a43437081cea3a2c92095e7746a4fef628e9116d"
+    },
+    {
+      "path": "site/assets/fearbook-pages/sac34-2.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/sac34-2.jpg",
+      "bytes": 1104225,
+      "normalizeEol": false,
+      "sha256": "594cb80faf796b6b9048c9ecdaad31e3fe0148ff0e964145c9ab55d65aad98a9"
+    },
+    {
+      "path": "site/assets/fearbook-pages/sac34-3.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/sac34-3.jpg",
+      "bytes": 1088410,
+      "normalizeEol": false,
+      "sha256": "8b6392f800661448f8474ae752b906e4d6c7d887675124965f6bef968e2831a2"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agbff-12.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agbff-12.jpg",
+      "bytes": 808383,
+      "normalizeEol": false,
+      "sha256": "35519426a1f5d5150af855d4f38a44859b5ceffa7efc29561d04dd1d9d805f44"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agbff-34.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agbff-34.jpg",
+      "bytes": 814320,
+      "normalizeEol": false,
+      "sha256": "128ef8bc16a983f81079eb59256709433d4a470d235f4770644a16de74929c7b"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agbff-56.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agbff-56.jpg",
+      "bytes": 795260,
+      "normalizeEol": false,
+      "sha256": "401a8efc648406a0e87f38062dbc9b992a508ef1bdbd5b41e9981f6e0ab5df9e"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agbff-78.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agbff-78.jpg",
+      "bytes": 799261,
+      "normalizeEol": false,
+      "sha256": "5cffb4856634efe2d7d70e7cb479f4a6268bc5742ae1e4b812aae3e112982b25"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agbts-12.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agbts-12.jpg",
+      "bytes": 804620,
+      "normalizeEol": false,
+      "sha256": "af6e9606929c0aab9a95c043c2723ae60fe52ff6151e7410af4563cac57d8114"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agbts-34.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agbts-34.jpg",
+      "bytes": 806246,
+      "normalizeEol": false,
+      "sha256": "01bc6c29f17cf4274636df2915bbcf259673aa85ff584234cf08ddc09ae6bf5f"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agbts-56.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agbts-56.jpg",
+      "bytes": 815493,
+      "normalizeEol": false,
+      "sha256": "dc510e3236385746b9c3f73b1d9911059f52a76f4df157502d1e95e23956327c"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agbts-78.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agbts-78.jpg",
+      "bytes": 806517,
+      "normalizeEol": false,
+      "sha256": "28911daf0ea587f88a21b94e98a72e91df16daa889afa813f8b1d25b27de1f9b"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agf13-12.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agf13-12.jpg",
+      "bytes": 827825,
+      "normalizeEol": false,
+      "sha256": "498588d6c2d3d422e3b8e420e0a47a36f9206f8e3c46efcaf5b496a150efd71b"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agf13-34.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agf13-34.jpg",
+      "bytes": 832473,
+      "normalizeEol": false,
+      "sha256": "df5c2f079e129016b2bb70b6a36037b4dffdbd7d0b17e85ba5815ccfa1614e6f"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agf13-56.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agf13-56.jpg",
+      "bytes": 801774,
+      "normalizeEol": false,
+      "sha256": "96c9af4a58615f2ca35569433bda6edcf6e231b8ff3d937eb6eed36f514a8130"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agf13-78.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agf13-78.jpg",
+      "bytes": 760285,
+      "normalizeEol": false,
+      "sha256": "e5b29c4f85fc8d44bf4b93d1cb4c8de0284dbf089ad6ef5bf7875c34dad391af"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agh-12.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agh-12.jpg",
+      "bytes": 815164,
+      "normalizeEol": false,
+      "sha256": "8c5925c889f3359395d35595a67ab13b53689b4564d7f90226e874d723be6613"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agh-34.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agh-34.jpg",
+      "bytes": 795238,
+      "normalizeEol": false,
+      "sha256": "6e4caf8c58302ee60439bbef239731d2532840f7d17a933bf516b1192590a7d9"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agh-56.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agh-56.jpg",
+      "bytes": 793361,
+      "normalizeEol": false,
+      "sha256": "bf367ec7aff585a0339b9525406647fcda6d22e34c1f8cd0a7d0f13fc77dd26c"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agh-78.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agh-78.jpg",
+      "bytes": 782202,
+      "normalizeEol": false,
+      "sha256": "f215ab36ceb06ded39e3e21431142f8e04f69513f250d4980ddfb70593f4889b"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agld-12.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agld-12.jpg",
+      "bytes": 798671,
+      "normalizeEol": false,
+      "sha256": "e88c62606d94957ddfd53dd614fa17318ec44e12e1f0bafc08664675b38851f0"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agld-34.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agld-34.jpg",
+      "bytes": 804118,
+      "normalizeEol": false,
+      "sha256": "e5def6e0cd4007bf3b8395213fdfc3a4f35f1fb5440d5df9156318ab28553d84"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agld-56.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agld-56.jpg",
+      "bytes": 790409,
+      "normalizeEol": false,
+      "sha256": "eddbd41361ddfbba9f1cb4ce3115f22256268dc9600da3d4c7ac38681219a5b3"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agld-78.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agld-78.jpg",
+      "bytes": 791085,
+      "normalizeEol": false,
+      "sha256": "b52f7b42fe263ce605cf36335325e4e54cc232fdcdc5ecc256f72f6a7d33566e"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agsb-12.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agsb-12.jpg",
+      "bytes": 816634,
+      "normalizeEol": false,
+      "sha256": "519e4f9bc6eeabfa8367a556be410321c6e575fcf5043aadc2f87e5f203a3453"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agsb-34.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agsb-34.jpg",
+      "bytes": 815333,
+      "normalizeEol": false,
+      "sha256": "4f39b2b1ef25bcac23eef24ff682161d4b4b2c169e15219e1c45472cc7b15bfb"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agsb-56.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agsb-56.jpg",
+      "bytes": 803546,
+      "normalizeEol": false,
+      "sha256": "4a2e3a081fd4a83d673cd4806650566845b77e88f3a86caa4d4ef360b6e78901"
+    },
+    {
+      "path": "site/assets/fearbook-pages/agsb-78.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "wikia_original_2x_hd",
+      "timestamp": null,
+      "url": "/assets/fearbook-pages/agsb-78.jpg",
+      "bytes": 793072,
+      "normalizeEol": false,
+      "sha256": "7a96d4157e083694c97a5b46bb51313da9cc8e5f6cc7e93bb2cc82d8b412b8ad"
+    },
+    {
+      "path": "site/assets/section-art/catacombs.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 110874,
+      "normalizeEol": false,
+      "sha256": "8f23fc8960a09f20716c29bc513c52ff54a61c9592d53136a41a648c512d2ed9"
+    },
+    {
+      "path": "site/assets/section-art/fb_agbff-12.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 104126,
+      "normalizeEol": false,
+      "sha256": "52f7da1025b57a3d84c70e4dbfd93c6be3fe8b3a54eb9d0b784b6d25b05857e1"
+    },
+    {
+      "path": "site/assets/section-art/fb_cp12.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 144612,
+      "normalizeEol": false,
+      "sha256": "d6b333b9080782dffd38f2f9702e3183a2a4de23cbcc6ee45bdf7366cf9adc14"
+    },
+    {
+      "path": "site/assets/section-art/fb_cp34.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 150154,
+      "normalizeEol": false,
+      "sha256": "21054607e17cc2a823c008d7430a486e1f03768ea1210dc3a8d963e013874612"
+    },
+    {
+      "path": "site/assets/section-art/fb_cp56.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 150494,
+      "normalizeEol": false,
+      "sha256": "7bd6f1f7775c9250249f4408dda8534e93845af589edf9070e99b9e3d5df4a77"
+    },
+    {
+      "path": "site/assets/section-art/fb_ml12.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 149614,
+      "normalizeEol": false,
+      "sha256": "f325e9da02d2824b000fbd43bc316a4276a89bc598940a3f385e1fd5aa7826a0"
+    },
+    {
+      "path": "site/assets/section-art/fearbook_cp56.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 520,
+      "normalizeEol": false,
+      "sha256": "092f083512c974f8f80bb1d39234375331e4cafc558a8f9fa05f10ab119ae70e"
+    },
+    {
+      "path": "site/assets/section-art/fright_song.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 92246,
+      "normalizeEol": false,
+      "sha256": "eff845ea796451b35fe387f4b27c18f94e2bf902e7b39edcad31fbfe7199cc73"
+    },
+    {
+      "path": "site/assets/section-art/goreientation.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 148970,
+      "normalizeEol": false,
+      "sha256": "b5651b1922930de4f4876a41b231613397a15aa2292958ae303dc9c5b67b671e"
+    },
+    {
+      "path": "site/assets/section-art/hackington.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 30958,
+      "normalizeEol": false,
+      "sha256": "d51dfe6b2ecac7b6314af96b90fc7b4da0b381be5887145554c97d13686f7dff"
+    },
+    {
+      "path": "site/assets/section-art/igor.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 17108,
+      "normalizeEol": false,
+      "sha256": "dfd9f9b8b6e32f5ba4be1ec1c03f1a16ad40050f4ff02ee352ce6a590f295d7a"
+    },
+    {
+      "path": "site/assets/section-art/kindergrubber.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 33230,
+      "normalizeEol": false,
+      "sha256": "245994f198427e9274af699d477c1b4e42c18cbed14cd49ab75d895c62bb7824"
+    },
+    {
+      "path": "site/assets/section-art/mummy.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 29024,
+      "normalizeEol": false,
+      "sha256": "76518fba16671c7d9cbe5d796b43317e9e20ba5e5fa0ee90cf84a9bc9546a5db"
+    },
+    {
+      "path": "site/assets/section-art/radio_cupid.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 21378,
+      "normalizeEol": false,
+      "sha256": "7bfe885a54cb5559cda81007342d7804de4df7d86c30302bd8504ad274536779"
+    },
+    {
+      "path": "site/assets/section-art/sweet1600.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 237302,
+      "normalizeEol": false,
+      "sha256": "c5eb726f408bdaa235c8ae7de109f483377bfa8ac8410b64b11e419ab0be664b"
+    },
+    {
+      "path": "site/assets/section-art/we_are_mh.jpg",
+      "status": "AUTHENTIFIÉ",
+      "source": "monsterhigh_wiki_capture_2013",
+      "timestamp": null,
+      "url": null,
+      "bytes": 140850,
+      "normalizeEol": false,
+      "sha256": "97c04e60fcc8b3302e4d524fe168d7ea25560ca47a048c14298507f4b23ea51a"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_abbey/mh_abbey.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 394633,
+      "normalizeEol": false,
+      "sha256": "cf19972a921941d0d46b41c690e9d7f9ee815afba8968d08f3fe111e73e98df1"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_catrine/mh_catrine.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 424759,
+      "normalizeEol": false,
+      "sha256": "1052784d0b8e6a63eb0427ba6908fca1878a4842de88ec0787208d8b88611387"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_clawd/mh_clawd.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 391414,
+      "normalizeEol": false,
+      "sha256": "53f92eae34404f488e43f7555d9e2c3ebc70173d443022f9918c9272dfd426f9"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_cleo/mh_cleo.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 400514,
+      "normalizeEol": false,
+      "sha256": "9318d095f170f9a94ed13fab0766ead9ded7d7ff5854c3eeca4c0aeb6b4f13f8"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_cupid/mh_cupid.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 379906,
+      "normalizeEol": false,
+      "sha256": "711ca5ef4c301e8eaef201982d0059d317b2d93c79e0135cdf113f47b773b5dc"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_deuce/mh_deuce.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 397946,
+      "normalizeEol": false,
+      "sha256": "68d1806c5fba31438c221bf5d59afe343f422c7dad21b459ae7edef752861ef3"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_draculaura/mh_draculaura.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 409813,
+      "normalizeEol": false,
+      "sha256": "57c856ef1d6db2ed47b75cfd1d8779e5e324749a7959e7a27a9228fc890e7730"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_frankie/mh_frankie.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 434757,
+      "normalizeEol": false,
+      "sha256": "6e30f3fbc90d936a2c35645a43e896b320eb2444674ab802443322cc3270b192"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_ghoulia/mh_ghoulia.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 424255,
+      "normalizeEol": false,
+      "sha256": "9bfbc9a8681d8fa6236818e2a4b5ea6db5687e1e0bebf2d2b51266877fbd2a26"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_holt/mh_holt.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 422044,
+      "normalizeEol": false,
+      "sha256": "11f2150e6e8481f45ad53413a8f747d47b767e3df4e8aeebe9c8985a95597662"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_howleen/mh_howleen.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 409479,
+      "normalizeEol": false,
+      "sha256": "eb9feb08792df4e7bab9172e520f9cd9ab6b8806dd1de479a8a36febb57606a8"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_jackson/mh_jackson.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 418449,
+      "normalizeEol": false,
+      "sha256": "2ee2a8dc33fb973b7e26329e9ad08551f96f79de2548b7ce5afaeb746db58a6e"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_jinafire/mh_jinafire.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 412963,
+      "normalizeEol": false,
+      "sha256": "a25c5c193663cc582f668eaa68bbe55333df32fd69520e7bcfc7f8ba0deb4671"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_lagoona/mh_lagoona.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 411458,
+      "normalizeEol": false,
+      "sha256": "2678eb71b4fad68c09efaf03b252d4bdae2bb715591f646440460a664d29dd62"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_nefera/mh_nefera.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 415515,
+      "normalizeEol": false,
+      "sha256": "20d9941221f212ff8b70339aab693dd3524625af997a0e2d693d4835b66df3f4"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_operetta/mh_operetta.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 438355,
+      "normalizeEol": false,
+      "sha256": "1d4a310178402f5d8aa4914e476d67cabecedda0eb9fd73b5784b9358bcda0ba"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_robecca/mh_robecca.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 420027,
+      "normalizeEol": false,
+      "sha256": "41932f03a400697ada9ace631a5e819c7e4814eb07d856f96c3eab352c174653"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_rochelle/mh_rochelle.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 378805,
+      "normalizeEol": false,
+      "sha256": "1b2081141533b01bc1da8382dc27742c8177a2206125fd4ce162be6aee0a9698"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_skelita/mh_skelita.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 393364,
+      "normalizeEol": false,
+      "sha256": "9b67e439c023205242874fd3ff95d1833c1f7afc2f3048981660bd255c14e567"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_spectra/mh_spectra.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 436328,
+      "normalizeEol": false,
+      "sha256": "575b6355d28b9f1cfee2d79bb994229ae53612ce32ed67090659b0f298b80c2e"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_toralei/mh_toralei.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 415529,
+      "normalizeEol": false,
+      "sha256": "b9f74ed1c8a1d7577a13d369422e21d76c9e35589f7871b7de081c6027e70751"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_venus/mh_venus.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 391391,
+      "normalizeEol": false,
+      "sha256": "38864c22774335a06022fa9b736bf8f6d03aeadf12ad87e2d70aa440a05ed0d5"
+    },
+    {
+      "path": "site/assets/en-US/pages/bios_werecatsisters/mh_werecatsisters.swf",
+      "status": "RECONSTRUIT",
+      "source": "tools/build-bio-swf.mjs (textes verbatim + Skullettes officielles)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 414986,
+      "normalizeEol": false,
+      "sha256": "b5add9ec7ef126bfd718abd463ec7a0b914095723a0e5727b9824cfdb9b48eaf"
+    },
+    {
+      "path": "site/files/icon_twitter_lagoona.png",
+      "status": "RECONSTRUIT",
+      "source": "recadrage visage depuis artwork officiel Lagoona (avatar Wayback 404)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 6530,
+      "normalizeEol": false,
+      "sha256": "82c7d86f3e4e50bd2e0d26dc93ef031c68a566a4688b9bda5682bd86dd332f50"
+    },
+    {
+      "path": "server.mjs",
+      "status": "RECRÉÉ",
+      "source": "ComebackMH (reconstruction fidèle 2013, zéro dépendance)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 29001,
+      "normalizeEol": true,
+      "sha256": "c6f9fce19f1b01a8385c09f9434be0ccd5c40317ea08ffa61ce951f08f954771"
+    },
+    {
+      "path": "js/mh-interactive.js",
+      "status": "RECRÉÉ",
+      "source": "ComebackMH (reconstruction fidèle 2013, zéro dépendance)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 1490,
+      "normalizeEol": true,
+      "sha256": "a0a02b52a69ec0629df9868e76e3c9211c84df6b97326fbdf5600a194ae4bdf5"
+    },
+    {
+      "path": "js/shared/utils.js",
+      "status": "RECRÉÉ",
+      "source": "ComebackMH (reconstruction fidèle 2013, zéro dépendance)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 2848,
+      "normalizeEol": true,
+      "sha256": "00831e2d737ae231b738fb04e8cca393c2d1ab82c96630c6198a35a1a683615e"
+    },
+    {
+      "path": "js/modules/home.js",
+      "status": "RECRÉÉ",
+      "source": "ComebackMH (reconstruction fidèle 2013, zéro dépendance)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 4394,
+      "normalizeEol": true,
+      "sha256": "c95e5b6fd230f25407257556c5bc8af32b5ac74f0cd24b1ae0c5cdd572dfaafc"
+    },
+    {
+      "path": "js/modules/fearbook.js",
+      "status": "RECRÉÉ",
+      "source": "ComebackMH (reconstruction fidèle 2013, zéro dépendance)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 22189,
+      "normalizeEol": true,
+      "sha256": "edc5a29f8c088b682735d8b6888004c9a224daa73c349c5a34aa44f5b4de4240"
+    },
+    {
+      "path": "js/modules/registration.js",
+      "status": "RECRÉÉ",
+      "source": "ComebackMH (reconstruction fidèle 2013, zéro dépendance)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 23793,
+      "normalizeEol": true,
+      "sha256": "6ee2b59e52d5ae25304659c35e8ff3b746cf5e11cc83c3d84ba508c10f5fd5b4"
+    },
+    {
+      "path": "js/modules/academics.js",
+      "status": "RECRÉÉ",
+      "source": "ComebackMH (reconstruction fidèle 2013, zéro dépendance)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 16424,
+      "normalizeEol": true,
+      "sha256": "fee58fc14f884357b36b3445cbbf5eb96cf9f1984936d12217fc43273f0b6fb5"
+    },
+    {
+      "path": "js/modules/athletics.js",
+      "status": "RECRÉÉ",
+      "source": "ComebackMH (reconstruction fidèle 2013, zéro dépendance)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 13682,
+      "normalizeEol": true,
+      "sha256": "760117f8c4e78895724b2d77b2c9d7dbd700b4f5b6030d175bc12d634975a55b"
+    },
+    {
+      "path": "js/modules/lounge.js",
+      "status": "RECRÉÉ",
+      "source": "ComebackMH (reconstruction fidèle 2013, zéro dépendance)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 13973,
+      "normalizeEol": true,
+      "sha256": "08ea1fe5af27ae0cd1857497b328b505502a8251e01079562757d1bd54ae1902"
+    },
+    {
+      "path": "js/modules/arts.js",
+      "status": "RECRÉÉ",
+      "source": "ComebackMH (reconstruction fidèle 2013, zéro dépendance)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 10812,
+      "normalizeEol": true,
+      "sha256": "5a60a60e14d8dc26e81b1126cf7fe969820a5ff1b8f956ae7e21f2787538d7d2"
+    },
+    {
+      "path": "js/modules/videos.js",
+      "status": "RECRÉÉ",
+      "source": "ComebackMH (reconstruction fidèle 2013, zéro dépendance)",
+      "timestamp": null,
+      "url": null,
+      "bytes": 24460,
+      "normalizeEol": true,
+      "sha256": "d29133dfff260a4443dfcef40cd2c081fd6dbaf8fce2c5fe5c9d164a9cb01de1"
+    }
+  ]
+}
