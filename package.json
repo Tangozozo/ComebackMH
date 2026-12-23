@@ -13,6 +13,7 @@
     "test:ci": "node tools/test-suite.mjs --ci",
     "doctor": "node tools/doctor.mjs",
     "verify": "node tools/verify-site.mjs",
+    "bench:memory": "node tools/bench-memory.mjs",
     "datamine": "node tools/datamine-g1.mjs",
     "import:videos": "node tools/import-videos.mjs",
     "build:provenance": "node tools/build-provenance.mjs",

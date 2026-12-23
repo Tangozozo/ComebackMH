@@ -58,7 +58,8 @@ datamine-g1.mjs --self-test OK
 | Démarrage `server.mjs` | — | — | — | **110 ms** | — |
 | `/js/mh-interactive.js` | ~76 Ko | **25.1 Ko** (`25 666 B`) | **-67 %** | **5.35 ms** | **1.07 ms** (`304`) |
 | `/ruffle/*.wasm` | **14 173 Ko** | **4 387 Ko** | **-69.0 %** | **355.03 ms** | **63.80 ms** (cache LRU) |
-| Vérification complète (`verify-site.mjs`) | 1 089 fichiers | — | — | **8.35 s** | — |
+| Vérification complète (`verify-site.mjs`) | 1 089 fichiers | — | — | **11.91 s** (`128` SHA-256 + `184` routes + `7` Chromium) | — |
+| Benchmark mémoire (`tools/bench-memory.mjs`, 20 nav.) | — | — | — | **15.81 s** (pic **`14.27 Mo`**, fin **`14.12 Mo`**, **0 exception JS**, **0 fuite**) | — |
 
 ---
 

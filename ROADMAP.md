@@ -280,9 +280,9 @@ Il ne reste que **3 pistes techniques réelles** (toutes optionnelles) :
 - [x] Découpé `js/mh-interactive.js` en `js/shared/utils.js` + 8 modules ES natifs (`js/modules/*.js`) et un loader léger de 37 lignes (**-77.8 %** de JS Brotli sur `/fearbook`).
 - [x] Ajouté la **Content-Security-Policy (CSP)** compatible Ruffle (`'wasm-unsafe-eval'`), le rate-limiter `POST`/`PUT` (`60/min` → `429`) et le confinement strict de `js/` dans `server.mjs`, validé 0 erreur sur 7 pages Chromium.
 
-## Phase 28 — Streaming HTTP `206 Partial Content` & Benchmark Mémoire/Charge *(Fait — streaming 206 actif)*
+## Phase 28 — Streaming HTTP `206 Partial Content` & Benchmark Mémoire/Charge *(Fait — 100 %)*
 - [x] Implémenté `Range` / `206 Partial Content` (`Accept-Ranges: bytes`, `createReadStream`, `416`) dans `server.mjs` (testé par `PERF-03`).
-- [ ] Benchmark automatisé de charge RAM sur 20 navigations successives (optionnel).
+- [x] Créé et exécuté `tools/bench-memory.mjs` (`npm run bench:memory`, 20 navigations successives sous Chromium headless via CDP) : **plateau stable `12.3–14.27 Mo`** (pic max `14.27 Mo`, fin `14.12 Mo`, **0 exception JS**, **0 fuite mémoire** en `15.81 s`).
 
 ---
 
