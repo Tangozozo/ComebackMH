@@ -149,7 +149,7 @@ try {
     assert.equal(r.status, 200);
     assert.equal(r.headers['x-content-type-options'], 'nosniff');
     assert.equal(r.headers['x-frame-options'], 'SAMEORIGIN');
-    assert.equal(r.headers['referrer-policy'], 'no-referrer');
+    assert.equal(r.headers['referrer-policy'], 'strict-origin-when-cross-origin');
     assert.match(r.headers['content-security-policy'] || '', /wasm-unsafe-eval/);
   });
 

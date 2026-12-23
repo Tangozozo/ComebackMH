@@ -164,14 +164,15 @@ function mountVideos(host) {
     var iframe = document.createElement("iframe");
     iframe.width = "534";
     iframe.height = "360";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
     if (target.listId) {
-      iframe.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(target.listId) + "&rel=0&modestbranding=1&enablejsapi=1";
+      iframe.src = "https://www.youtube.com/embed/videoseries?list=" + encodeURIComponent(target.listId) + "&rel=0";
     } else {
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(target.videoId) + "?rel=0&modestbranding=1&enablejsapi=1";
+      iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(target.videoId) + "?rel=0";
     }
     iframe.title = title || "Monster High YouTube Player";
     iframe.setAttribute("frameborder", "0");
-    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
+    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
     iframe.setAttribute("allowfullscreen", "true");
     iframe.style.cssText = "width:534px;height:360px;border:0;display:block;background:#000;";
     container.appendChild(iframe);
