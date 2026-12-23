@@ -17,6 +17,7 @@
     "datamine": "node tools/datamine-g1.mjs",
     "import:videos": "node tools/import-videos.mjs",
     "build:provenance": "node tools/build-provenance.mjs",
+    "fetch:eras": "node tools/fetch-eras-wayback.mjs",
     "build:bios": "node tools/build-all-bios.mjs"
   },
   "repository": {

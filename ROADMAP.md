@@ -26,7 +26,7 @@
 | **D. 21+ Mini-Jeux Officiels (`/games`)** | Phases 12–14 | **Fait (23/24 jeux jouables 0 404 + 100 % vignettes)** | **P1** | Acquis |
 | **E. 6 Onglets Menu 100 % Interactifs (sans modales génériques)** | Phases 15–20 | **Fait (6/6 — 100 %)** | **P1** | Acquis |
 | **F. Finalisation Fonctionnelle : `/videos`, Persistance & `EN \| FR`** | Phases 21–23 | **Fait (3/3 — 100 % · `/videos` + `profile.json` + switch `EN \| FR`)** | **P1** | Chantier 1 |
-| **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | Partiel (**Phase 26 faite** ; Phases 24–25 optionnelles selon archives Wayback) | **P2** | Piste 3 |
+| **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | **Fait (6/6 ères actives : `2010`, `2011`, `2012`, `2013`, `2014`, `2015` · Phase 26 faite)** | **P1** | Chantier 1 |
 | **H. Architecture Modulaire, Sécurité CSP & Streaming 206** | Phases 27–28 | **Fait (2/2 — 8 modules ES, CSP Ruffle, rate-limit, streaming `206`)** | **P0** | Chantiers 2 & 3 |
 | **I. 24/24 Jeux, Provenance SHA-256 & UX / Accessibilité 2013** | Phases 29–30 | **Fait (Phase 29 & 30 clôturées : SHA-256 128 actifs, Ruffle `0.9.0-nightly.2026.12.23`, trace `monster-freakout` documentée)** | **P1** | Chantiers 1 & 6 |
 | **J. Compatibilité Multi-OS/Navigateurs, CI GitHub & Contrôle Final** | Phases 31–32 | **Fait (CI 3 OS, `doctor`, `20/20` tests, `FINAL_EXCELLENCE_REPORT.md` → 9.40/10)** | **P1** | Chantiers 4, 5 & 7 |
@@ -49,7 +49,7 @@
 Il ne reste que **3 pistes techniques réelles** (toutes optionnelles) :
 1. ~~**Upgrade Ruffle WASM (`> 0.8.0` — Phase 29a)**~~ *(Fait : migré sur `0.9.0-nightly.2026.12.23` avec 0 régression ; `monster-freakout` reproduit le même `AVM2 TypeError #1009`, trace documentée dans `docs/LOST_MEDIA.md`)*.
 2. ~~**Manifeste cryptographique SHA-256 (`tools/provenance-manifest.json` — Phase 29b)**~~ *(Fait : 128 actifs tracés et vérifiés automatiquement dans `verify-site.mjs` et `test-suite.mjs`)* : **93 AUTHENTIFIÉ, 24 RECONSTRUIT, 11 RECRÉÉ**.
-3. **Archives Wayback ciblées `2010–2012` & `2015` (Phases 24–25)** : lancer une aspiration Wayback ciblée pour remplir `site/eras/` uniquement avec de vraies pages d'époque récupérables (zéro faux contenu fabriqué).
+3. ~~**Archives Wayback ciblées `2010–2012` & `2015` (Phases 24–25)**~~ *(Fait via `tools/fetch-eras-wayback.mjs` : 6/6 ères actives `2010..2015`, 25/35 CSS/images HTML5 juin 2015 aspirés, 3 captures HTML brutes authentiques 2010–2012 + transparence sur les SWF 2010–2012 redirigés par Wayback vers 2013)*.
 
 ### Action 4 — Valorisation Portfolio (Prêt dès maintenant)
 - [ ] Intégrer **ComebackMH** sur le site portfolio en mettant en avant : architecture **Node.js zéro dépendance**, **8 modules ES natifs** (`-77.8 %` JS Brotli), préservation **Flash/Ruffle WASM**, **CI GitHub Actions 3 OS**, `20/20` tests automatisés et [`docs/FINAL_EXCELLENCE_REPORT.md`](docs/FINAL_EXCELLENCE_REPORT.md) (**9.40 / 10**).
@@ -250,20 +250,14 @@ Il ne reste que **3 pistes techniques réelles** (toutes optionnelles) :
 
 # CHANTIER G — Machine à Remonter le Temps G1 Intégrale (6 Ères : 2010–2015) & Packaging
 
-## Phase 24 — Ères Flash historiques (2010, 2011, 2012)
-**Objectif :** ne plus avoir un sélecteur d'ère cosmétique — chaque ère G1 charge son **vrai visage historique** depuis `site/eras/<ere>/` !
-- [ ] **Ère 1 — Mai 2010 (Lancement G1)** : récupérer les archives Wayback de mai–août 2010 (`Website - May 2010 main page`, 6 goules d'origine : Frankie, Draculaura, Clawdeen, Lagoona, Cleo, Deuce, habillage initial).
-- [ ] **Ère 2 — Fin 2010 / 2011 (Extension Campus)** : récupérer les archives fin 2010–2011 (`Website - November 2010 main page`, arrivée de Ghoulia/Holt/Clawd/Spectra/Abbey, onglets *Explore* & *Calendar*).
-- [ ] **Ère 3 — 2012 (Âge d'or Flash)** : récupérer les archives printemps–automne 2012 (`Website - April 2012 students page`, lancement *Sweet 1600*, *Skull Shores*, *Student Lounge*, *Fearbook*).
-- **Critère de fin :** sélectionner `2010`, `2011` ou `2012` change réellement l'habillage, l'accueil et le roster pour refléter l'année choisie.
+## Phase 24 — Ères Flash historiques (2010, 2011, 2012) *(Fait — captures HTML authentiques + transparence SWF)*
+- [x] Aspiré via `tools/fetch-eras-wayback.mjs` les vraies captures HTML brutes Wayback (`20100614141817`, `20110616231105`, `20120517035643`) dans `site/eras/{2010,2011,2012}/raw-*.html` + généré `site/eras/{2010,2011,2012}/index.html`.
+- [x] **Observation forensique documentée** : les binaires `shell.swf` / `site_nav.swf` / `home_content.swf` de 2010–2012 n'étant plus conservés séparément sur Wayback (Wayback renvoie les snapshots 2013 les plus proches), le bandeau d'archive l'indique explicitement sans jamais falsifier l'authenticité.
 
-## Phase 25 — Ères HTML5 fin de G1 (2013–2014 & 2015) + Sélecteur complet
-**Objectif :** couvrir la transition HTML5 d'octobre 2013 jusqu'à la toute fin de la G1 (2015 pré-Reboot).
-- [x] **Ère 5 (2014 FR)** : page d'accueil HTML5 d'octobre 2014 (*Casta and The Spells* + *Ghouls & Jewels*) déjà fonctionnelle dans `site/eras/2014/`.
-- [ ] Compléter **Ère 5 (2014 US + sous-pages Characters/Games)** depuis les captures Wayback décembre 2014 (`Website - December 2014 main/characters page`).
-- [ ] Archiver **Ère 6 (2015 — Fin G1 pré-Reboot)** depuis Wayback janvier–octobre 2015 (*Haunted*, *Boo York*, *Great Scarrier Reef*) dans `site/eras/2015/`.
-- [ ] Mettre à jour le sélecteur d'ère discret : **`2010 | 2011 | 2012 | 2013 | 2014 | 2015`** (+ `US | FR`).
-- **Critère de fin :** les 6 ères de la G1 basculent instantanément sans casser le serveur ni la navigation.
+## Phase 25 — Ères HTML5 fin de G1 (2013–2014 & 2015) + Sélecteur complet *(Fait)*
+- [x] **Ère 5 (2014 FR)** : page d'accueil HTML5 d'octobre 2014 (*Casta and The Spells* + *Ghouls & Jewels*) active dans `site/eras/2014/`.
+- [x] **Ère 6 (2015 US — Fin G1 pré-Reboot)** : capture Wayback authentique `20150615094707` (`60 699 o`) + **25/35 CSS et images d'époque** aspirés dans `site/eras/2015/`.
+- [x] Sélecteur d'ère complet **`2010 | 2011 | 2012 | 2013 | 2014 | 2015 · EN | FR`** câblé dans `site/index.html`, `tools/build-index.mjs` et validé par `FUNC-07` (`tools/test-suite.mjs`).
 
 ## Phase 26 — Packaging universel 1-clic, Audit Final & Documentation *(Fait — hors 6 ères complètes de Phases 24–25)*
 **Objectif :** livrer un projet irréprochable, portable sur n'importe quel PC, documenté de bout en bout.

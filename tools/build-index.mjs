@@ -95,10 +95,12 @@ const HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
       <p class="copyright">&copy; 2013 Mattel, Inc. All Rights Reserved.</p>
       <div id="era-bar">
         G1 Era:
-        <a href="/home?era=2011" data-era="2011">2010–2011</a>|
+        <a href="/home?era=2010" data-era="2010">2010</a>|
+        <a href="/home?era=2011" data-era="2011">2011</a>|
         <a href="/home?era=2012" data-era="2012">2012</a>|
         <a href="/home?era=2013" data-era="2013">2013</a>|
-        <a href="/home?era=2014" data-era="2014">2014–2015</a>
+        <a href="/home?era=2014" data-era="2014">2014</a>|
+        <a href="/home?era=2015" data-era="2015">2015</a>
         &nbsp;&middot;&nbsp;Lang:
         <a href="?lang=en" data-lang="en">EN</a>|
         <a href="?lang=fr" data-lang="fr">FR</a>

@@ -222,6 +222,16 @@ try {
       assert.ok(rXml.text.includes('Freaky Fridate'));
     });
 
+    await test('FUNC-07: Machine à remonter le temps — les 6 ères (2010..2015) répondent 200 HTML', async () => {
+      for (const era of ['2010', '2011', '2012', '2013', '2014', '2015']) {
+        const r = await req(`/home?era=${era}`);
+        assert.equal(r.status, 200, `Era ${era} a retourné ${r.status}`);
+        assert.match(r.headers['content-type'], /text\/html/);
+        const sc = Array.isArray(r.headers['set-cookie']) ? r.headers['set-cookie'].join(';') : String(r.headers['set-cookie'] || '');
+        assert.ok(sc.includes(`mh_era=${era}`), `Cookie mh_era=${era} absent`);
+      }
+    });
+
     await test('PERF-03: Streaming HTTP 206 Partial Content (Range) + 416 hors bornes', async () => {
       const r206 = await req('/files/we_are_monster_high.mp3', { headers: { 'Range': 'bytes=0-1023' } });
       assert.equal(r206.status, 206);
