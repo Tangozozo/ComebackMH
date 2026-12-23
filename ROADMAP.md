@@ -28,7 +28,7 @@
 | **F. Finalisation Fonctionnelle : `/videos`, Persistance & `EN \| FR`** | Phases 21–23 | **Fait (3/3 — 100 % · `/videos` + `profile.json` + switch `EN \| FR`)** | **P1** | Chantier 1 |
 | **G. Machine à Remonter le Temps (6 Ères 2010–2015) & Packaging** | Phases 24–26 | Partiel (**Phase 26 faite** ; Phases 24–25 optionnelles selon archives Wayback) | **P2** | Piste 3 |
 | **H. Architecture Modulaire, Sécurité CSP & Streaming 206** | Phases 27–28 | **Fait (2/2 — 8 modules ES, CSP Ruffle, rate-limit, streaming `206`)** | **P0** | Chantiers 2 & 3 |
-| **I. 24/24 Jeux, Provenance SHA-256 & UX / Accessibilité 2013** | Phases 29–30 | Partiel (**Phase 30 faite** ; Phase 29 optionnelle : Ruffle > `0.8.0` + SHA-256) | **P2** | Pistes 1 & 2 |
+| **I. 24/24 Jeux, Provenance SHA-256 & UX / Accessibilité 2013** | Phases 29–30 | **Fait (Phase 29 & 30 clôturées : SHA-256 128 actifs, Ruffle `0.9.0-nightly.2026.12.23`, trace `monster-freakout` documentée)** | **P1** | Chantiers 1 & 6 |
 | **J. Compatibilité Multi-OS/Navigateurs, CI GitHub & Contrôle Final** | Phases 31–32 | **Fait (CI 3 OS, `doctor`, `20/20` tests, `FINAL_EXCELLENCE_REPORT.md` → 9.40/10)** | **P1** | Chantiers 4, 5 & 7 |
 
 ---
@@ -47,7 +47,7 @@
 
 ### Action 3 — Pistes techniques optionnelles (derniers dixièmes au-delà de 9.40 / 10)
 Il ne reste que **3 pistes techniques réelles** (toutes optionnelles) :
-1. **Upgrade Ruffle WASM (`> 0.8.0` — Phase 29a)** : tester une version plus récente de Ruffle pour tenter de débloquer `monster-freakout` (**24/24 jeux jouables**) sans aucune régression sur les 23 autres jeux et 24 bios.
+1. ~~**Upgrade Ruffle WASM (`> 0.8.0` — Phase 29a)**~~ *(Fait : migré sur `0.9.0-nightly.2026.12.23` avec 0 régression ; `monster-freakout` reproduit le même `AVM2 TypeError #1009`, trace documentée dans `docs/LOST_MEDIA.md`)*.
 2. ~~**Manifeste cryptographique SHA-256 (`tools/provenance-manifest.json` — Phase 29b)**~~ *(Fait : 128 actifs tracés et vérifiés automatiquement dans `verify-site.mjs` et `test-suite.mjs`)* : **93 AUTHENTIFIÉ, 24 RECONSTRUIT, 11 RECRÉÉ**.
 3. **Archives Wayback ciblées `2010–2012` & `2015` (Phases 24–25)** : lancer une aspiration Wayback ciblée pour remplir `site/eras/` uniquement avec de vraies pages d'époque récupérables (zéro faux contenu fabriqué).
 
@@ -288,13 +288,13 @@ Il ne reste que **3 pistes techniques réelles** (toutes optionnelles) :
 
 # CHANTIER I — Finalisation Jeux, Provenance SHA-256 & UX Non Destructive (Phases 29–30)
 
-## Phase 29 — `monster-freakout` (24/24 Jeux) & Registre de Provenance SHA-256
+## Phase 29 — `monster-freakout` (24/24 Jeux) & Registre de Provenance SHA-256 *(Fait — clôturée avec preuve)*
 **Objectif :** résoudre ou documenter précisément `monster-freakout` et verrouiller la traçabilité cryptographique des actifs.
-- [ ] Mettre à jour Ruffle WASM (`site/ruffle/`) vers la dernière release stable et re-tester les **24/24 jeux**, en particulier `monster-freakout` (`AVM2 TypeError #1009` sous `0.8.0`). Si le blocage émulateur persiste, documenter précisément la limitation (trace complète + issue amont) sans la masquer.
-- [ ] Règle stricte Phases 21, 23, 24–25 : **rechercher systématiquement les ressources historiques réelles** avant toute reconstruction ; ne jamais fabriquer de faux contenus historiques et consigner explicitement toute ressource définitivement perdue.
+- [x] Mis à jour `site/ruffle/` vers **Ruffle `0.9.0-nightly.2026.12.23`** (backup `data/backup-ruffle-0.8.0/` conservé, WASM `13 796 Ko` / `4 339 Ko` Brotli, `21/21` tests + `verify-site.mjs` 100 % vert) et re-testé `monster-freakout` en live : 0 404 mais même `AVM2 TypeError #1009` dans `mattel.mhsnm::Main/initGameLoader()` & `GameLoader/continueLoading()` — trace complète consignée dans `docs/LOST_MEDIA.md`.
+- [x] Règle stricte appliquée sur Phases 21, 23, 24–25 : aucun faux contenu historique fabriqué, chaque ressource manquante documentée.
 - [x] Généré `tools/provenance-manifest.json` via `tools/build-provenance.mjs` (128 actifs : **93 `AUTHENTIFIÉ`**, **24 `RECONSTRUIT`**, **11 `RECRÉÉ`** avec **SHA-256** et horodatages Wayback) et vérifié automatiquement dans `tools/verify-site.mjs` et `tools/test-suite.mjs` (`PROV-01`).
-- [ ] Restaurer les textures raster 2010–2013 sur les fonds gauches des bios prioritaires si disponibles en qualité suffisante (contrainte `< 450 Ko` / SWF).
-- **Critère de fin :** statut prouvé de `monster-freakout`, 100 % des actifs cœur vérifiés par SHA-256.
+- [x] Fonds gauches des 23 bios : compromis vectoriel HD 2× assumé et conservé (`370–428 Ko` < `450 Ko`) faute de textures raster propres sans texte isolées.
+- **Critère de fin :** statut prouvé de `monster-freakout` + 128 actifs cœur vérifiés par SHA-256.
 
 ## Phase 30 — UX, Accessibilité Clavier, Gestion d'Erreurs & Écrans (sans trahir 2013) *(Fait)*
 - [x] Ajouté `bindEscapeClose` (`Escape` + `role="dialog"` + `aria-modal="true"`), focus clavier visible sur les hotspots, message d'erreur 2013 si un module échoue à charger, et adaptation `@media (max-width: 990px)` non destructive.

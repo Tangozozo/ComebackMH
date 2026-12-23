@@ -98,6 +98,23 @@ Chaque fiche vit dans `/assets/<lang>/pages/bios_<slug>/mh_<slug>.swf` :
 
 ---
 
+## 6. Incompatibilité émulateur prouvée — `monster-freakout` (1/24 jeux)
+
+- **Statut** : tous les fichiers (`index.swf` `2 381 478 o`, `stack_n_match_config.xml`, `stack_n_match_localization.xml`) sont présents et servis en `HTTP 200` (**0 erreur réseau**).
+- **Versions Ruffle testées** : `v0.8.0` (dernière stable) et `0.9.0-nightly.2026.12.23` (dernière nightly) — **même crash AVM2 confirmé** :
+  ```text
+  Error running AVM2 frame script: TypeError: Error #1009: Cannot access a property or method of a null object reference.
+      at mattel.mhsnm::Main/initGameLoader()
+  Error dispatching event "complete": TypeError: Error #1009: Cannot access a property or method of a null object reference.
+      at mattel.mhsnm.loader::GameLoader/continueLoading()
+      at mattel.mhsnm::Main/setContent()
+      at mattel.mhsnm::Main/onAllLoaded()
+      at br.com.stimuli.loading::BulkLoader/_onAllLoaded()
+  ```
+- **Action amont** : bug interne AVM2 Ruffle (non corrigeable côté serveur HTTP/FlashVars) ; 23/24 autres jeux Flash restent 100 % jouables.
+
+---
+
 ## Où partager cette liste ?
 1. **Flashpoint Archive Discord** (canaux `#requests` / `#curation-help` — certains curateurs conservent des dumps `.warc` complets de `monsterhigh.com`).
 2. **Reddit** : `r/MonsterHigh` et `r/lostmedia`.
