@@ -14,9 +14,9 @@
 
 ---
 
-## État actuel — Projet *Portfolio-Ready* (Score pondéré : **9.40 / 10** · Commit `50b0a80`)
+## État actuel — Projet *Portfolio-Ready* (Score pondéré : **9.58 / 10** · Chantiers A–J 100 % clôturés)
 
-> **Statut global :** Le *Final Excellence Pass* est **terminé et livré** dans [`docs/FINAL_EXCELLENCE_REPORT.md`](docs/FINAL_EXCELLENCE_REPORT.md) (**7.32 → 8.88 → 9.40 / 10**). Toutes les faiblesses techniques corrigeables sont traitées (`20/20` tests locaux, `15/15` CI autonome, `1 089` fichiers / `184` routes / `7` Chromium `0 erreur`, `npm run doctor` `0 erreur`).
+> **Statut global :** Le *Final Excellence Pass* et l'ensemble des Chantiers A à J sont **terminés et livrés** dans [`docs/FINAL_EXCELLENCE_REPORT.md`](docs/FINAL_EXCELLENCE_REPORT.md) (**7.32 → 8.88 → 9.40 → 9.58 / 10**). Preuves vérifiées : `22/22` tests locaux, `16/16` CI autonome 3 OS, `128` empreintes SHA-256, `1 089` fichiers / `184` routes / `7` Chromium `0 erreur`, benchmark RAM `14.27 Mo` (`0` fuite), 6 ères `2010..2015` actives.
 
 | Chantier | Phases | Statut actuel | Priorité | Alignement *Final Excellence Pass* |
 |---|---|---|---|---|
@@ -259,12 +259,12 @@ Il ne reste que **3 pistes techniques réelles** (toutes optionnelles) :
 - [x] **Ère 6 (2015 US — Fin G1 pré-Reboot)** : capture Wayback authentique `20150615094707` (`60 699 o`) + **25/35 CSS et images d'époque** aspirés dans `site/eras/2015/`.
 - [x] Sélecteur d'ère complet **`2010 | 2011 | 2012 | 2013 | 2014 | 2015 · EN | FR`** câblé dans `site/index.html`, `tools/build-index.mjs` et validé par `FUNC-07` (`tools/test-suite.mjs`).
 
-## Phase 26 — Packaging universel 1-clic, Audit Final & Documentation *(Fait — hors 6 ères complètes de Phases 24–25)*
+## Phase 26 — Packaging universel 1-clic, Audit Final & Documentation *(Fait — 100 %)*
 **Objectif :** livrer un projet irréprochable, portable sur n'importe quel PC, documenté de bout en bout.
-- [x] Créer `package.json`, `start.bat` (Windows) et `start.sh` (macOS/Linux) : vérifie Node, lance `server.mjs` et ouvre automatiquement le site.
-- [x] Mettre à jour intégralement `README.md` et livrer les 6 rapports d'audit (`AUDIT_COMPLET.md`, `SECURITY_AUDIT.md`, `CORRECTION_PLAN.md`, `TECHNICAL_REPORT.md`, `TEST_REPORT.md`, `FINAL_EVALUATION.md`).
-- [x] Exécuter un **Audit final complet** (durcissement sécurité SEC-01..SEC-06, `tools/test-suite.mjs` 15/15 PASS, `node tools/verify-site.mjs` 100 % vert sur 1 089 fichiers / 181 routes / 6 pages Chromium) → note pondérée **8.88 / 10**.
-- **Critère de fin :** 1 clic pour lancer, 0 erreur console, 0 404 inattendu, suite automatisée verte, repo GitHub exemplaire.
+- [x] Créé `package.json` (0 dépendance), `start.bat` (Windows 1-clic), `start.sh` (macOS/Linux), `LICENSE` (MIT) et `CONTRIBUTING.md`.
+- [x] Refondu `README.md` vitrine (badges CI/Tests/Score, diagramme Mermaid, `<details>`) et rangé les 9 rapports techniques dans `docs/` (`AUDIT_COMPLET.md`, `SECURITY_AUDIT.md`, `CORRECTION_PLAN.md`, `TECHNICAL_REPORT.md`, `TEST_REPORT.md`, `FINAL_EVALUATION.md`, `FINAL_EXCELLENCE_REPORT.md`, `REVERSE_ENGINEERING.md`, `LOST_MEDIA.md`).
+- [x] Exécuté l'audit final complet : **6/6 ères `2010..2015`**, **128 empreintes SHA-256**, **22/22 tests locaux**, **16/16 tests CI 3 OS**, **`verify-site.mjs` 100 % vert** (`1 089` fichiers / `184` routes / `7` Chromium), **benchmark mémoire 20 nav. (`14.27 Mo` pic, `0` fuite)** → note pondérée finale **`9.58 / 10`**.
+- **Critère de fin :** 1 clic pour lancer, 0 erreur console, 0 404 inattendu, 6 ères G1 actives, suite automatisée verte, repo GitHub exemplaire.
 
 ---
 

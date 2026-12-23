@@ -9,7 +9,7 @@
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![Ruffle](https://img.shields.io/badge/Flash%20Runtime-Ruffle%20WASM-ec008c)
 ![Tests](https://img.shields.io/badge/tests-22%2F22%20passing-00a8e1)
-![Audit](https://img.shields.io/badge/audit%20score-9.40%2F10-blueviolet)
+![Audit](https://img.shields.io/badge/audit%20score-9.58%2F10-blueviolet)
 ![License](https://img.shields.io/badge/license-MIT-black)
 
 <br />
@@ -151,7 +151,7 @@ La CI [`.github/workflows/ci.yml`](.github/workflows/ci.yml) valide automatiquem
 
 | Document | Contenu |
 |---|---|
-| [`docs/FINAL_EXCELLENCE_REPORT.md`](docs/FINAL_EXCELLENCE_REPORT.md) | Rapport final *Final Excellence Pass* (**8.88 → 9.40 / 10**) & matrice de compatibilité |
+| [`docs/FINAL_EXCELLENCE_REPORT.md`](docs/FINAL_EXCELLENCE_REPORT.md) | Rapport final *Final Excellence Pass* (**7.32 → 8.88 → 9.58 / 10**) & matrice de compatibilité |
 | [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md) | Architecture détaillée, pipeline HTTP et modèle de provenance |
 | [`docs/SECURITY_AUDIT.md`](docs/SECURITY_AUDIT.md) | Audit OWASP serveur local & preuves des correctifs `SEC-01..06` |
 | [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) | Résultats réels des tests et benchmarks mesurés |
